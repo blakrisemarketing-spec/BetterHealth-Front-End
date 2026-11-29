@@ -213,7 +213,7 @@ export function LabBand() {
 
 /* ── Screening bundles ── */
 
-const BUNDLE_NOTE = "Prices include VAT. Home collection is available as an add-on from GHS 150.";
+const BUNDLE_NOTE = "Prices include VAT. Home collection is available as an add-on for GHS 300.";
 const BUNDLE_PHOTOS = { panorama: panoramaPhoto, alpha: alphaPhoto, empress: empressPhoto };
 
 export function Bundles() {
