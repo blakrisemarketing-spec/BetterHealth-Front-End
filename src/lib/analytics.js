@@ -119,21 +119,70 @@ function stripHealthConcern(meta = {}) {
 }
 
 /**
- * Tool and guide slugs name a condition (`tool:diabetes-risk`,
- * `guide:hepatitis-b`), so only the kind of form leaves the site, for the same
- * reasons as stripHealthConcern. The full slug still reaches our own API with
- * the lead. Waitlist and partner sources carry no condition and are kept.
+ * Tool, guide and programme slugs name a condition (`tool:diabetes-risk`,
+ * `guide:hepatitis-b`, `programme:road-to-remission-2027`), so only the kind of
+ * form leaves the site, for the same reasons as stripHealthConcern. The full
+ * slug still reaches our own API with the lead. Waitlist and partner sources
+ * carry no condition and are kept.
  */
+const CONDITION_SOURCE_KINDS = new Set(["tool", "guide", "programme"]);
+
 function adSafeLeadSource(source) {
   if (!source) return null;
   const kind = source.split(":")[0];
-  return kind === "tool" || kind === "guide" ? kind : source;
+  return CONDITION_SOURCE_KINDS.has(kind) ? kind : source;
 }
 
-export function trackLead({ source } = {}) {
+export function trackLead({ source, variant } = {}) {
   const safe = adSafeLeadSource(source);
   fbq("track", "Lead", safe ? { content_category: safe } : {});
-  dataLayerPush({ event: "generate_lead", lead_source: safe });
+  dataLayerPush({
+    event: "generate_lead",
+    lead_source: safe,
+    ...(variant ? { landing_variant: String(variant).slice(0, 20) } : {}),
+  });
+}
+
+/**
+ * How far a visitor got through a multi-step landing page, for GA4 only.
+ * Step names are positions ("step_2", "details"), never the answers: an answer
+ * there would be a health detail, and a step that only some answers reach
+ * would give the answer away, so outcome screens are not reported at all.
+ */
+export function trackLandingStep({ experiment, variant, step } = {}) {
+  dataLayerPush({
+    event: "landing_step",
+    experiment_id: String(experiment || "").slice(0, 40),
+    variant_id: String(variant || "").slice(0, 20),
+    landing_step: String(step || "").slice(0, 20),
+  });
+}
+
+/**
+ * A landing page quiz was started or finished, for Meta retargeting audiences
+ * ("finished the quiz, did not send the form").
+ *
+ * A caller may hold `QuizCompleted` back for an answer that is not about
+ * health (the programme page sends it only for Greater Accra, Damzi 30
+ * November 2026), but a health answer must never decide whether it fires, and
+ * neither event carries any parameter. An event that only people who pass the
+ * health question fire tells Meta how they answered it, whatever the event is
+ * called: Meta's Business Tools Terms prohibit that (the penalty is losing the
+ * pixel or the ad account), and /privacy says we do not use health data for
+ * advertising. In Ads Manager, exclude Lead from the audience.
+ *
+ * @param {'started'|'completed'} stage
+ */
+const QUIZ_EVENTS = {
+  started: { meta: "QuizStarted", ga: "quiz_start" },
+  completed: { meta: "QuizCompleted", ga: "quiz_complete" },
+};
+
+export function trackQuiz(stage) {
+  const names = QUIZ_EVENTS[stage];
+  if (!names) return;
+  fbq("trackCustom", names.meta);
+  dataLayerPush({ event: names.ga });
 }
 
 /**

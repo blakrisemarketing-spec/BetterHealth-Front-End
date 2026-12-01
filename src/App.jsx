@@ -29,6 +29,7 @@ const ForDoctorsPage = lazy(() => import("./pages/ForDoctors"));
 const ForNutritionistsPage = lazy(() => import("./pages/ForNutritionists"));
 const FoundationPage = lazy(() => import("./pages/Foundation"));
 const WellnessConsultationPage = lazy(() => import("./pages/WellnessConsultation"));
+const RoadToRemissionPage = lazy(() => import("./pages/RoadToRemission"));
 const GuidesPage = lazy(() => import("./pages/Guides"));
 const GuidePage = lazy(() => import("./pages/Guide"));
 const ToolsPage = lazy(() => import("./pages/Tools"));
@@ -163,6 +164,7 @@ export default function App() {
           <Route path="/about" element={<AboutPage />} />
           <Route path="/pricing" element={<RedirectWithSearch to="/book-tests" />} />
           <Route path="/programs" element={<ProgramsPage />} />
+          <Route path="/road-to-remission" element={<RoadToRemissionPage />} />
           <Route path="/book-tests" element={<BookTestPage />} />
           <Route path="/book-tests/:slug" element={<TestDetailPage />} />
           <Route path="/book" element={<RedirectWithSearch to="/book-tests" />} />

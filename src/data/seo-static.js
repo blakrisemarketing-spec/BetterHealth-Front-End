@@ -13,6 +13,7 @@ import {
   pageUrl,
 } from "../components/structured-data.js";
 import { WELLNESS_CONSULTATION_SEO } from "./wellness-consultation-seo.js";
+import { ROAD_TO_REMISSION_SEO } from "./road-to-remission.js";
 import { GUIDES } from "./guides/index.js";
 import { TOOLS } from "./tools/index.js";
 import { getTestDetail } from "./test-details.js";
@@ -330,6 +331,12 @@ const RAW_ROUTE_SEO = {
   ...PANEL_ROUTE_SEO,
   // /test/<slug> for every single test in content.js#singleTests.
   ...SINGLE_TEST_ROUTE_SEO,
+  // The paid 90-day programme. Indexable: it is the one page for this offer,
+  // not one of several ad variants.
+  "road-to-remission": {
+    ...ROAD_TO_REMISSION_SEO,
+    image: DEFAULT_OG_IMAGE,
+  },
   programs: {
     title: "Condition Programs: Diabetes, Hypertension & More | BetterHealth Africa",
     description:
