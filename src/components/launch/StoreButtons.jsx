@@ -25,6 +25,7 @@ export default function StoreButtons({ size = "md", className = "", tone = "dark
   const badges = [
     {
       name: "App Store",
+      store: "ios",
       href: APP_STORE_URL || APP_BETA_URL,
       top: APP_STORE_URL ? "Download on the" : "Join the beta on",
       icon: (
@@ -35,6 +36,7 @@ export default function StoreButtons({ size = "md", className = "", tone = "dark
     },
     {
       name: "Google Play",
+      store: "android",
       href: PLAY_STORE_URL || APP_BETA_URL,
       top: PLAY_STORE_URL ? "Get it on" : "Join the beta on",
       icon: <PlayIcon size={big ? 24 : sm ? 16 : 20} />,
@@ -51,6 +53,7 @@ export default function StoreButtons({ size = "md", className = "", tone = "dark
         <a
           key={b.name}
           href={b.href}
+          data-track-store={b.store}
           target="_blank"
           rel="noopener noreferrer"
           className={`inline-flex items-center no-underline transition-all duration-200 hover:-translate-y-0.5 ${pad} ${colours}`}

@@ -107,7 +107,7 @@ const DPC_CERT = "https://app.dataprotection.org.gh/company/dpdZwcRth19j7oQFxmwo
 
 export function WhyCards() {
   return (
-    <section className="py-24 md:py-32 px-4 sm:px-6">
+    <section data-track-section="why" className="py-24 md:py-32 px-4 sm:px-6">
       <Reveal>
         <Title title="Why BetterHealth?" />
       </Reveal>
@@ -158,7 +158,7 @@ export function LabBand() {
   const pick = (i) => { setStep(i); setCycle((c) => c + 1); };
   const label = "BetterHealth app: book an HbA1c test at home, track the sample collection, then see a year of HbA1c results: one high reading of 6.8%, then four in the usual range down to 5.2%";
   return (
-    <section className="px-3 sm:px-6 pt-24 md:pt-32">
+    <section data-track-section="lab_tests" className="px-3 sm:px-6 pt-24 md:pt-32">
       <div className="max-w-[1240px] mx-auto rounded-[36px] bg-l-band overflow-hidden relative">
         <div aria-hidden="true" className="absolute inset-0 opacity-40" style={{ background: "radial-gradient(50% 60% at 85% 30%, var(--l-band-soft), transparent 70%)" }} />
         <div className="relative grid lg:grid-cols-[1.1fr_1fr] gap-10 items-center px-6 sm:px-12 lg:px-16 pt-16 lg:pt-20">
@@ -224,7 +224,7 @@ export function Bundles() {
   const bundles = withBackendPanelPrices(screeningBundles.bundles, prices);
   const panels = new Map(testPanels.map((p) => [p.slug, p]));
   return (
-    <section className="py-24 md:py-32 px-4 sm:px-6">
+    <section data-track-section="packages" className="py-24 md:py-32 px-4 sm:px-6">
       <Reveal>
         <Title eyebrow="Popular packages" title="Check everything at once." sub="Check everything in your body for a fraction of the price." />
       </Reveal>
@@ -280,7 +280,7 @@ const HOME_TESTIMONIALS = [
 
 export function Testimonials() {
   return (
-    <section className="py-24 md:py-32 px-4 sm:px-6 bg-l-alt">
+    <section data-track-section="testimonials" className="py-24 md:py-32 px-4 sm:px-6 bg-l-alt">
       <Reveal>
         <Title title="What people say about us." sub="From people who have used the app." />
       </Reveal>
@@ -311,7 +311,7 @@ const FOUNDER_QUOTE = "After watching diabetes and hypertension take so many bel
 
 export function Founder() {
   return (
-    <section className="py-24 md:py-32 px-4 sm:px-6">
+    <section data-track-section="founder" className="py-24 md:py-32 px-4 sm:px-6">
       <div className="max-w-[1000px] mx-auto grid md:grid-cols-[320px_1fr] gap-10 md:gap-16 items-center">
         <Reveal>
           <div className="relative w-[260px] md:w-full mx-auto aspect-[4/5] rounded-[32px] overflow-hidden">
@@ -349,7 +349,7 @@ const MORE = [
 
 export function MoreGrid() {
   return (
-    <section className="py-24 md:py-32 px-4 sm:px-6 bg-l-alt">
+    <section data-track-section="more" className="py-24 md:py-32 px-4 sm:px-6 bg-l-alt">
       <Reveal>
         <Title title="And there's more." />
       </Reveal>
@@ -381,7 +381,7 @@ const QA = [
 
 export function LaunchFAQ() {
   return (
-    <section id="faq" className="py-24 md:py-32 px-4 sm:px-6 scroll-mt-20">
+    <section data-track-section="faq" id="faq" className="py-24 md:py-32 px-4 sm:px-6 scroll-mt-20">
       <Reveal>
         <Title title="Questions?" />
       </Reveal>
@@ -411,7 +411,7 @@ export function LaunchFAQ() {
 
 export function LaunchCTA() {
   return (
-    <section className="relative overflow-hidden px-4 sm:px-6 pt-24 md:pt-32 bg-l-alt">
+    <section data-track-section="final_cta" className="relative overflow-hidden px-4 sm:px-6 pt-24 md:pt-32 bg-l-alt">
       <div aria-hidden="true" className="absolute inset-0 pointer-events-none" style={{ background: "radial-gradient(60% 70% at 50% 100%, var(--l-tint), transparent 70%)" }} />
       <Reveal>
         <div className="relative text-center max-w-[720px] mx-auto">

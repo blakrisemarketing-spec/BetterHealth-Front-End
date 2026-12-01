@@ -87,7 +87,7 @@ export default function Nav({ dark = false }) {
     <>
       {/* At the top the bar is a plain full-width strip on the page; once the
           page scrolls it shrinks into the floating pill. */}
-      <nav className={`fixed top-0 left-0 right-0 z-50 transition-[padding] duration-300 ${solid ? "px-3 sm:px-6 pt-3" : "px-0 pt-0"}`}>
+      <nav data-track-area="nav" className={`fixed top-0 left-0 right-0 z-50 transition-[padding] duration-300 ${solid ? "px-3 sm:px-6 pt-3" : "px-0 pt-0"}`}>
         <div
           className={`mx-auto flex items-center justify-between gap-6 border transition-all duration-300 ${
             solid
@@ -149,7 +149,7 @@ export default function Nav({ dark = false }) {
       </nav>
 
       {mobileMenu && (
-        <div className="fixed top-[76px] left-0 right-0 bottom-0 px-5 pt-4 pb-8 flex flex-col lg:hidden z-[9999] overflow-y-auto bg-l-bg">
+        <div data-track-area="nav" className="fixed top-[76px] left-0 right-0 bottom-0 px-5 pt-4 pb-8 flex flex-col lg:hidden z-[9999] overflow-y-auto bg-l-bg">
           {NAV_ITEMS.map((item) =>
             item.children ? (
               <div key={item.label} className="py-4 border-b border-l-line">

@@ -42,7 +42,7 @@ function Checks({ className = "" }) {
 /* Variant A: centred headline, one big phone with two more fanned behind it. */
 function CentredHero() {
   return (
-    <section className="relative overflow-hidden pt-[124px] md:pt-[150px] px-4 sm:px-6">
+    <section data-track-section="hero" className="relative overflow-hidden pt-[124px] md:pt-[150px] px-4 sm:px-6">
       <Sky />
       <div className="relative max-w-[1100px] mx-auto text-center">
         <Pill />
@@ -63,7 +63,7 @@ function CentredHero() {
 /* Variant B: copy on the left, the photo scan on the right. */
 function PhotoHero() {
   return (
-    <section className="relative overflow-hidden pt-[104px] md:pt-[132px] pb-16 md:pb-24 px-4 sm:px-6">
+    <section data-track-section="hero" className="relative overflow-hidden pt-[104px] md:pt-[132px] pb-16 md:pb-24 px-4 sm:px-6">
       <div className="max-w-[1200px] mx-auto grid lg:grid-cols-2 gap-12 lg:gap-14 items-center">
         <div className="text-center lg:text-left">
           <Pill />

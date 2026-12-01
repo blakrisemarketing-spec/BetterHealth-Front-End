@@ -32,7 +32,7 @@ const TRUSTED_BY = [
 
 export function TrustedBy() {
   return (
-    <section className="px-4 sm:px-6 pt-6 pb-4">
+    <section data-track-section="trusted_by" className="px-4 sm:px-6 pt-6 pb-4">
       <p className="text-center text-[14px] font-semibold text-l-muted mb-6">Trusted by</p>
       <div className="max-w-[1240px] mx-auto flex flex-wrap items-center justify-center gap-x-10 gap-y-6">
         {TRUSTED_BY.map((t) => (
@@ -67,7 +67,7 @@ export function Statement() {
     "Most people only see a doctor when something is already wrong. BetterHealth helps you track the daily habits that affect your health, all on your phone, so you can spot changes early.";
   const words = text.split(" ");
   return (
-    <section ref={ref} className="px-5 sm:px-6 py-28 md:py-40">
+    <section data-track-section="statement" ref={ref} className="px-5 sm:px-6 py-28 md:py-40">
       <p className="l-head text-l-ink text-center max-w-[1000px] mx-auto text-[30px] sm:text-[44px] lg:text-[54px] leading-[1.18] !tracking-[-0.03em]">
         {words.map((w, i) => (
           <Word key={i} progress={scrollYProgress} range={[i / words.length, (i + 1) / words.length]}>
@@ -164,7 +164,7 @@ function BentoPhone({ children, label }) {
 
 export function Bento() {
   return (
-    <section id="features" className="py-24 md:py-32 px-3 sm:px-6 scroll-mt-24">
+    <section data-track-section="features" id="features" className="py-24 md:py-32 px-3 sm:px-6 scroll-mt-24">
       <Reveal>
         <div className="text-center max-w-[720px] mx-auto px-2">
           <h2 className="l-head leading-[1.04] text-[38px] sm:text-[52px] lg:text-[60px] text-l-ink">Everything in one place.</h2>
@@ -193,7 +193,7 @@ const LAUNCH_VIDEO = null; // { src: "/video/launch.mp4", poster: "/video/launch
 
 export function DailyThree() {
   return (
-    <section className="pb-24 md:pb-32 px-3 sm:px-6">
+    <section data-track-section="daily_three" className="pb-24 md:pb-32 px-3 sm:px-6">
       <Reveal>
         <div className="max-w-[1180px] mx-auto rounded-[32px] overflow-hidden text-center px-6 sm:px-12 pt-14 sm:pt-16" style={{ background: "linear-gradient(135deg, #E3F4EA, #CDEBDB)" }}>
           <h2 className="l-head text-[#0A0A0A] text-[34px] sm:text-[48px] leading-[1.06] !tracking-[-0.03em] mb-4">Three small things a day.</h2>

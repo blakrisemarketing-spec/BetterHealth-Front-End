@@ -10,6 +10,7 @@ import GradientOrb from "../components/ui/GradientOrb";
 import PhoneField from "../components/ui/PhoneField";
 import { composeE164, defaultPhoneValue, validatePhone } from "../lib/phone";
 import { whatsappUrl } from "../lib/whatsapp";
+import { trackContactClick } from "../lib/analytics";
 
 const CHANNELS = [
   {
@@ -146,6 +147,7 @@ function ContactForm() {
     const url = whatsappUrl(text);
     setWhatsAppUrl(url);
     window.open(url, "_blank");
+    trackContactClick({ method: "whatsapp_form", group: "info", location: "info:contact_form" });
     setSubmitted(true);
   };
 
@@ -159,9 +161,15 @@ function ContactForm() {
         <p className="text-[14px] text-text-secondary leading-relaxed">
           We have opened WhatsApp with your message ready. Press send there and we will
           reply within 24 hours.{" "}
-          <a href={whatsAppUrl} target="_blank" rel="noopener noreferrer" className="text-primary font-semibold underline-offset-2 hover:underline no-underline">
+          {/* A button, not a link: GA4 records the full address of every outbound
+              link clicked, and this one contains what the visitor typed. */}
+          <button
+            type="button"
+            onClick={() => window.open(whatsAppUrl, "_blank", "noopener,noreferrer")}
+            className="text-primary font-semibold underline-offset-2 hover:underline bg-transparent border-none p-0 cursor-pointer text-[14px]"
+          >
             WhatsApp did not open? Tap here
-          </a>
+          </button>
           , or message us directly at{" "}
           <a href={whatsappUrl()} rel="noopener noreferrer" className="text-primary font-semibold underline-offset-2 hover:underline no-underline">
             +233 268 596 410

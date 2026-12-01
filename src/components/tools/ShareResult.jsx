@@ -382,14 +382,15 @@ export default function ShareResult({ spec }) {
             >
               <Download size={16} /> Download the card
             </a>
-            <a
-              href={whatsappHref}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="flex-1 inline-flex items-center justify-center gap-2 rounded-btn bg-primary hover:bg-primary-dark text-white px-4 py-3 text-[14px] font-bold font-heading no-underline transition-all"
+            {/* A button, not a link: GA4 records the full address of every
+                outbound link clicked, and this one contains the result. */}
+            <button
+              type="button"
+              onClick={() => window.open(whatsappHref, "_blank", "noopener,noreferrer")}
+              className="flex-1 inline-flex items-center justify-center gap-2 rounded-btn border-none cursor-pointer bg-primary hover:bg-primary-dark text-white px-4 py-3 text-[14px] font-bold font-heading transition-all"
             >
               <MessageCircle size={16} /> Send on WhatsApp
-            </a>
+            </button>
           </div>
         </div>
       )}

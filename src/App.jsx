@@ -4,6 +4,7 @@ import { captureReferralFromUrl } from "./lib/partner-signup";
 import { captureAttributionFromUrl } from "./lib/attribution";
 import { trackPageView, trackBookingIntent } from "./lib/analytics";
 import ScrollToTop from "./components/ScrollToTop";
+import SiteAnalytics from "./components/SiteAnalytics";
 import RouteErrorBoundary from "./components/RouteErrorBoundary";
 
 const Home = lazy(() => import("./pages/Home"));
@@ -153,6 +154,7 @@ export default function App() {
       <AttributionCapture />
       <RouteAnalytics />
       <BookingClickTracker />
+      <SiteAnalytics />
       <RoutedErrorBoundary>
       <Suspense fallback={<LoadingSpinner />}>
         <Routes>

@@ -2,7 +2,7 @@ import { useState } from "react";
 import { ArrowRight, CheckCircle2, Loader2 } from "lucide-react";
 import { waitlist } from "../data/content";
 import { useWaitlist } from "../context/waitlist-context";
-import { trackLead } from "../lib/analytics";
+import { trackFormError, trackLead } from "../lib/analytics";
 import { submitLead } from "../lib/leads";
 import PhoneField from "./ui/PhoneField";
 import { composeE164, defaultPhoneValue, formatE164ForDisplay, validatePhone } from "../lib/phone";
@@ -45,6 +45,7 @@ export default function WaitlistForm({
     const check = validatePhone(phone);
     if (!check.ok) {
       setPhoneError(check.message);
+      trackFormError({ source: `waitlist:${source}`, reason: "phone" });
       return;
     }
     setPhoneError("");
@@ -66,6 +67,7 @@ export default function WaitlistForm({
       trackLead({ source: `waitlist:${source}` });
     } catch {
       setStatus("error");
+      trackFormError({ source: `waitlist:${source}`, reason: "send" });
     }
   };
 
@@ -95,6 +97,7 @@ export default function WaitlistForm({
   return (
     <div className={className}>
       <form
+        data-track-form={`waitlist:${source}`}
         onSubmit={handleSubmit}
         className={`flex flex-col gap-4 rounded-card p-5 sm:p-7 ${
           isDark

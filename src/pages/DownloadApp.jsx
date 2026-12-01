@@ -81,7 +81,7 @@ export default function DownloadAppPage() {
 
       <main className="bg-bg-light text-text-primary overflow-x-hidden">
         {/* Hero */}
-        <section className="relative pt-36 pb-10 px-6 bg-base text-text-primary overflow-hidden">
+        <section data-track-section="hero" className="relative pt-36 pb-10 px-6 bg-base text-text-primary overflow-hidden">
           <GradientOrb className="top-[-80px] right-[-80px] opacity-30" />
           <GradientOrb className="bottom-[-60px] left-[-60px] opacity-20" size={320} />
           <div className="max-w-[900px] mx-auto flex flex-col items-center text-center gap-12 relative z-10">
@@ -129,7 +129,7 @@ export default function DownloadAppPage() {
 
         {/* Deep dives */}
         {DEEP_DIVES.map((d, i) => (
-          <section key={d.eyebrow} className={`py-20 lg:py-24 px-6 ${i % 2 ? "bg-bg-alt" : "bg-base"}`}>
+          <section key={d.eyebrow} data-track-section={`feature_${i + 1}`} className={`py-20 lg:py-24 px-6 ${i % 2 ? "bg-bg-alt" : "bg-base"}`}>
             <div className={`max-w-[1100px] mx-auto flex flex-col ${i % 2 ? "md:flex-row-reverse" : "md:flex-row"} items-center gap-12 lg:gap-20`}>
               <Reveal direction={i % 2 ? "right" : "left"} className="w-full md:w-[320px] md:flex-shrink-0 flex justify-center">
                 <PhoneFrame screens={[d.screen]} />
@@ -162,7 +162,7 @@ export default function DownloadAppPage() {
         ))}
 
         {/* Free / privacy */}
-        <section className="py-20 px-6 bg-base border-t border-border">
+        <section data-track-section="trust" className="py-20 px-6 bg-base border-t border-border">
           <div className="max-w-[1100px] mx-auto grid md:grid-cols-3 gap-6">
             {TRUST.map((t, i) => (
               <Reveal key={t.title} delay={i * 0.08}>
@@ -177,7 +177,7 @@ export default function DownloadAppPage() {
         </section>
 
         {/* Beta CTA */}
-        <section id="beta" className="py-20 px-6 bg-bg-alt">
+        <section id="beta" data-track-section="beta" className="py-20 px-6 bg-bg-alt">
           <div className="max-w-[600px] mx-auto text-center">
             <Reveal>
               <Smartphone size={36} className="text-primary mx-auto mb-4" />

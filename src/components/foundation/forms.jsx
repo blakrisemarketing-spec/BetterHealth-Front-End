@@ -116,7 +116,7 @@ export function VolunteerForm() {
   }
 
   return (
-    <form onSubmit={handleSubmit} className="flex flex-col gap-4" noValidate>
+    <form data-track-form="partner:foundation_volunteer" onSubmit={handleSubmit} className="flex flex-col gap-4" noValidate>
       <p className="text-[14px] text-text-secondary leading-relaxed font-inter -mt-1">
         Doctors, nurses, and health workers welcome. Tell us a little about you.
       </p>
@@ -172,7 +172,7 @@ export function PartnerForm() {
   }
 
   return (
-    <form onSubmit={handleSubmit} className="flex flex-col gap-4" noValidate>
+    <form data-track-form="partner:foundation_partner" onSubmit={handleSubmit} className="flex flex-col gap-4" noValidate>
       <p className="text-[14px] text-text-secondary leading-relaxed font-inter -mt-1">
         Foundations, companies, and institutions. Let us tell you what prevention can do at scale.
       </p>
@@ -244,7 +244,7 @@ export function ScreeningRequestForm() {
   }
 
   return (
-    <form onSubmit={handleSubmit} className="flex flex-col gap-4" noValidate>
+    <form data-track-form="partner:foundation_screening_request" onSubmit={handleSubmit} className="flex flex-col gap-4" noValidate>
       <p className="text-[14px] text-text-secondary leading-relaxed font-inter -mt-1">
         Tell us who you want to screen. We will come back with a plan, including the lab tests and
         their cost. We bring the doctors, logistics, platform and health education.
@@ -326,7 +326,7 @@ export function ScreeningPartnerForm() {
   }
 
   return (
-    <form onSubmit={handleSubmit} className="flex flex-col gap-4" noValidate>
+    <form data-track-form="partner:foundation_screening_partner" onSubmit={handleSubmit} className="flex flex-col gap-4" noValidate>
       <p className="text-[14px] text-text-secondary leading-relaxed font-inter -mt-1">
         Already running a screening? Tell us about it and we will bring our platform so everyone you
         screen gets clear results and a path to follow-up.
@@ -393,7 +393,7 @@ export function NewsletterForm({ variant = "light" }) {
 
   return (
     <div className="w-full max-w-[520px]">
-      <form onSubmit={handleSubmit} className="flex flex-col sm:flex-row gap-3" noValidate>
+      <form data-track-form="partner:foundation_newsletter" onSubmit={handleSubmit} className="flex flex-col sm:flex-row gap-3" noValidate>
         <label htmlFor="news-email" className="sr-only">Email address</label>
         <input
           id="news-email"
