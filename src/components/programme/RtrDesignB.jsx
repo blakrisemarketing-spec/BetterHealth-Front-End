@@ -4,9 +4,8 @@ import ProgrammeLeadForm from "./ProgrammeLeadForm";
 import RtrCloseBand from "./RtrCloseBand";
 import { RtrBody, RtrHero } from "./RtrSections";
 import { StickyAsk } from "./rtr-shared";
-import { DISPLAY } from "./rtr-helpers";
+import { DISPLAY, openWhatsApp } from "./rtr-helpers";
 import { trackLandingStep, trackQuiz } from "../../lib/analytics";
-import { whatsappUrl } from "../../lib/whatsapp";
 import { FACTS, FIT_CHECK, PRICE } from "../../data/road-to-remission";
 
 // The page visitors get, chosen by Damzi over designs a and c (30 November
@@ -259,14 +258,13 @@ export default function RtrDesignB() {
               )}
 
               {result.whatsapp ? (
-                <a
-                  href={whatsappUrl(result.whatsapp)}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="mt-6 flex min-h-[56px] items-center justify-center gap-2 rounded-full bg-[#1F5C48] text-[16px] font-bold text-white no-underline hover:bg-[#17483A]"
+                <button
+                  type="button"
+                  onClick={() => openWhatsApp(result.whatsapp)}
+                  className="mt-6 flex min-h-[56px] w-full cursor-pointer items-center justify-center gap-2 rounded-full border-none bg-[#1F5C48] text-[16px] font-bold text-white hover:bg-[#17483A]"
                 >
                   <MessageCircle size={18} /> Message us on WhatsApp
-                </a>
+                </button>
               ) : (
                 <div className={sent ? "" : "mt-6"}>
                   <ProgrammeLeadForm

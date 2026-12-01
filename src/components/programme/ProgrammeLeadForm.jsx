@@ -10,7 +10,7 @@ import {
   formatE164ForDisplay,
   validatePhone,
 } from "../../lib/phone";
-import { whatsappUrl } from "../../lib/whatsapp";
+import { openWhatsApp } from "./rtr-helpers";
 import {
   CONTACT_CONSENT,
   LEAD_MAGNET,
@@ -130,14 +130,13 @@ export default function ProgrammeLeadForm({
             </p>
           </div>
         </div>
-        <a
-          href={whatsappUrl(`Hi, I'd like to talk about ${PROGRAMME_NAME}.`)}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="inline-flex items-center gap-2 font-bold text-[#1F5C48] no-underline hover:underline"
+        <button
+          type="button"
+          onClick={() => openWhatsApp(`Hi, I'd like to talk about ${PROGRAMME_NAME}.`)}
+          className="inline-flex cursor-pointer items-center gap-2 border-none bg-transparent p-0 text-left font-bold text-[#1F5C48] hover:underline"
         >
           <MessageCircle size={16} /> Rather talk now? Message us on WhatsApp
-        </a>
+        </button>
       </div>
     );
   }
@@ -247,14 +246,13 @@ export default function ProgrammeLeadForm({
           <p className="mb-3 text-[#4A5753]">
             Please try again. If it keeps failing, message us on WhatsApp and we will call you.
           </p>
-          <a
-            href={whatsappUrl(`Hi, I'd like a call about ${PROGRAMME_NAME}.`)}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 font-bold text-[#1F5C48] no-underline hover:underline"
+          <button
+            type="button"
+            onClick={() => openWhatsApp(`Hi, I'd like a call about ${PROGRAMME_NAME}.`)}
+            className="inline-flex cursor-pointer items-center gap-2 border-none bg-transparent p-0 text-left font-bold text-[#1F5C48] hover:underline"
           >
             <MessageCircle size={16} /> Message us on WhatsApp
-          </a>
+          </button>
         </div>
       )}
     </div>
