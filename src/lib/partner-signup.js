@@ -1,7 +1,7 @@
 // Falls back to the production endpoint on the app host when VITE_PARTNER_API_URL is not
 // provided at build time (e.g. CI without the env var set), so partner and
 // foundation forms still submit. Override via env for staging/local.
-import { trackLead } from "./analytics";
+import { trackFormError, trackLead } from "./analytics";
 
 const ENDPOINT =
   import.meta.env.VITE_PARTNER_API_URL || "https://app.betterhealth.africa/api/partner-signup";
@@ -71,12 +71,14 @@ export async function submitPartnerSignup({ partnerType, ...payload }) {
     });
 
     if (!res.ok) {
+      trackFormError({ source: `partner:${partnerType}`, reason: "send" });
       return { ok: false, error: `Request failed (HTTP ${res.status}).` };
     }
 
     trackLead({ source: `partner:${partnerType}` });
     return { ok: true };
   } catch (err) {
+    trackFormError({ source: `partner:${partnerType}`, reason: "send" });
     return { ok: false, error: err?.message || "Network error" };
   }
 }

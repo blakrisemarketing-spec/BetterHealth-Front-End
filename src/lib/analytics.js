@@ -281,3 +281,88 @@ export function trackExperimentView({ experiment, variant } = {}) {
     variant_id: String(variant || "").slice(0, 40),
   });
 }
+
+/* -------------------------------------------------------------------------
+ * App clicks, contact clicks and page-optimisation events.
+ *
+ * These go to GA4 through gtag, not a dataLayer event push. GTM-MS22RHNF only
+ * forwards five events
+ * (schedule_consultation, booking_step, generate_lead, begin_checkout,
+ * page_view_spa), so any other pushed event never reaches GA4. Do not also add
+ * GTM tags for the names below, or they will be counted twice.
+ *
+ * The parameter names are ones GA4 already reports on (method, content_type,
+ * content_id, percent_scrolled) or that are already registered (lead_source),
+ * so nothing has to be set up in GA4 Admin first. Custom dimensions are not
+ * retroactive, so a new name would lose its data until someone registered it.
+ *
+ * Every value is a fixed label chosen in our code. Never send link text, a
+ * link's URL, a test or panel code, or anything the visitor picked or typed.
+ * Which pages may send them is decided in src/lib/site-tracking.js.
+ * ---------------------------------------------------------------------- */
+
+const GA4_ID = "G-1KTCH9TZLV";
+
+function ga4Event(name, params) {
+  if (!trackingEnabled() || typeof window.gtag !== "function") return;
+  window.gtag("event", name, { ...params, send_to: GA4_ID });
+}
+
+/**
+ * Someone clicked through to get the app: a store listing, or the beta form
+ * until the listings are public. This is the site's main call to action.
+ *
+ * A custom Meta event on purpose. Lead means a form was saved with us and
+ * CompleteRegistration is sent by the app's server, so reusing either would
+ * mix clicks with real sign-ups.
+ *
+ * @param {{ type: 'beta'|'store', method: 'ios'|'android'|'any', location: string }} opts
+ */
+export function trackGetAppClick({ type, method, location }) {
+  fbq("trackCustom", "GetAppClick", { content_category: type, content_name: method });
+  ga4Event("get_app_click", { method, content_type: type, content_id: location });
+}
+
+/**
+ * Someone opened WhatsApp, the phone or an email to reach us. `Contact` is a
+ * Meta standard event. The page group keeps partner enquiries apart from
+ * everyone else's.
+ *
+ * @param {{ method: 'whatsapp'|'whatsapp_form'|'phone'|'email', group: string, location: string }} opts
+ */
+export function trackContactClick({ method, group, location }) {
+  fbq("track", "Contact", { content_category: group, content_name: method });
+  ga4Event("contact_click", { method, content_type: group, content_id: location });
+}
+
+/** A click on any other important link. GA4 only: for reading, not bidding. */
+export function trackCtaClick({ destination, location }) {
+  ga4Event("cta_click", { content_type: destination, content_id: location });
+}
+
+/** A named section stayed in the middle of the screen. GA4 only. */
+export function trackSectionView({ location }) {
+  ga4Event("section_view", { content_type: "section", content_id: location });
+}
+
+/** GA4's own `scroll` event only covers 90%. This adds 25, 50 and 75. */
+export function trackScrollDepth({ percent, group }) {
+  ga4Event("scroll_depth", { percent_scrolled: percent, content_type: group });
+}
+
+/**
+ * Someone started filling in a form, or sending it failed. With generate_lead
+ * this gives start -> error -> sent for each form. GA4 only, and no field
+ * names or values. Same source labels as trackLead, so they line up.
+ */
+export function trackFormStart({ source }) {
+  ga4Event("lead_form_start", { lead_source: adSafeLeadSource(source) });
+}
+
+/** @param {{ source: string, reason: 'phone'|'send' }} opts */
+export function trackFormError({ source, reason }) {
+  ga4Event("lead_form_error", {
+    lead_source: adSafeLeadSource(source),
+    content_type: reason,
+  });
+}

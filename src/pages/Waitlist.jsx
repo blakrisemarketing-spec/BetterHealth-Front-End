@@ -1,5 +1,5 @@
 import { Helmet } from "react-helmet-async";
-import { useSearchParams } from "react-router-dom";
+import { useLocation } from "react-router-dom";
 import Nav from "../components/Nav";
 import Footer from "../components/Footer";
 import WaitlistForm from "../components/WaitlistForm";
@@ -10,8 +10,7 @@ import { WaitlistProvider } from "../context/WaitlistContext";
 import { diseasePrograms, trustedPartners } from "../data/content";
 
 export default function Waitlist() {
-  const [searchParams] = useSearchParams();
-  const selectedSlug = searchParams.get("program");
+  const selectedSlug = useLocation().state?.program;
   const programOptions = diseasePrograms.programs.map((program) => program.name);
   const selectedProgram =
     diseasePrograms.programs.find((program) => program.slug === selectedSlug)?.name || "";

@@ -274,6 +274,7 @@ function RegistrationForm() {
 
   return (
     <form
+      data-track-form="partner:nutritionist"
       onSubmit={handleSubmit}
       className="bg-white border border-border rounded-card p-4 sm:p-8 shadow-sm flex flex-col gap-5"
     >

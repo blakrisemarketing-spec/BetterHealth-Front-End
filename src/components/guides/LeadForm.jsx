@@ -2,7 +2,7 @@ import { useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight, CheckCircle2, Download, Loader2, MessageCircle } from "lucide-react";
 import { submitLead, writeGuideUnlock } from "../../lib/leads";
-import { trackLead } from "../../lib/analytics";
+import { trackFormError, trackLead } from "../../lib/analytics";
 import PhoneField from "../ui/PhoneField";
 import {
   composeE164,
@@ -103,6 +103,7 @@ export default function LeadForm({ guide, healthInterest, answers, onUnlocked })
     const check = validatePhone(phone);
     if (!check.ok) {
       setFieldError(check.message);
+      trackFormError({ source: "guide", reason: "phone" });
       return;
     }
     setFieldError("");
@@ -128,6 +129,7 @@ export default function LeadForm({ guide, healthInterest, answers, onUnlocked })
       onUnlocked(firstName);
     } catch {
       setStatus("error");
+      trackFormError({ source: "guide", reason: "send" });
     }
   };
 
@@ -139,6 +141,7 @@ export default function LeadForm({ guide, healthInterest, answers, onUnlocked })
   return (
     <div>
       <form
+        data-track-form="guide"
         onSubmit={handleSubmit}
         className="flex flex-col gap-4 rounded-card p-5 sm:p-7 bg-card border border-border shadow-sm"
         noValidate

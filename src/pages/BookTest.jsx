@@ -61,7 +61,7 @@ export default function BookTestPage() {
       <main>
 
         {/* ── Hero ── */}
-        <section className="pt-[120px] pb-10 px-6 bg-base relative overflow-hidden">
+        <section data-track-section="hero" className="pt-[120px] pb-10 px-6 bg-base relative overflow-hidden">
           <GradientOrb color="green" size="560px" className="top-[-10%] right-[-8%]" />
           <GradientOrb color="blue" size="360px" className="bottom-[-10%] left-[-5%]" />
           <div className="max-w-[640px] mx-auto text-center relative z-10">
@@ -80,7 +80,7 @@ export default function BookTestPage() {
         <PagePhoto src="/photos/page-book.webp" alt="A BetterHealth phlebotomist taking a blood sample from a woman at her office desk" className="pb-10" />
 
         {/* ── "Not sure? Start here" — Panorama spotlight ── */}
-        <section className="pb-6 px-6 bg-base relative z-10">
+        <section data-track-section="start_here" className="pb-6 px-6 bg-base relative z-10">
           <div className="max-w-[720px] mx-auto">
             <Reveal delay={0.15}>
               <div className="relative rounded-card border-2 border-primary bg-card p-6 sm:p-8 shadow-[0_20px_60px_rgba(13,148,136,0.10)]">
@@ -119,7 +119,7 @@ export default function BookTestPage() {
         </section>
 
         {/* ── "What's on your mind?" — Concern picker ── */}
-        <section className="py-12 lg:py-16 px-6 bg-base">
+        <section data-track-section="concern_picker" className="py-12 lg:py-16 px-6 bg-base">
           <div className="max-w-[720px] mx-auto">
             <Reveal>
               <div className="text-center mb-8">
@@ -212,7 +212,7 @@ export default function BookTestPage() {
         <AllPackages packageRows={packageRows} />
 
         {/* ── Single tests ── */}
-        <section className="py-12 lg:py-16 px-6 bg-base border-t border-border">
+        <section data-track-section="single_tests" className="py-12 lg:py-16 px-6 bg-base border-t border-border">
           <div className="max-w-[720px] mx-auto">
             <Reveal>
               <div className="text-center mb-8">
@@ -262,7 +262,7 @@ export default function BookTestPage() {
         </section>
 
         {/* ── How it works strip ── */}
-        <section className="py-12 px-6 bg-section-alt border-t border-border">
+        <section data-track-section="how_it_works" className="py-12 px-6 bg-section-alt border-t border-border">
           <div className="max-w-[720px] mx-auto">
             <Reveal>
               <h2 className="text-[1.3rem] sm:text-[1.5rem] font-extrabold text-text-primary font-heading tracking-tight text-center mb-6">
@@ -302,7 +302,7 @@ export default function BookTestPage() {
         </section>
 
         {/* ── Bottom CTA ── */}
-        <section className="py-16 lg:py-20 px-6 bg-primary relative overflow-hidden">
+        <section data-track-section="final_cta" className="py-16 lg:py-20 px-6 bg-primary relative overflow-hidden">
           <GradientOrb color="green" size="500px" className="top-[-20%] right-[-10%] opacity-30" />
           <div className="max-w-[520px] mx-auto text-center relative z-10">
             <Reveal>
@@ -343,7 +343,7 @@ export default function BookTestPage() {
 
 function AllPackages({ packageRows }) {
   return (
-    <section className="py-12 lg:py-14 bg-base overflow-hidden">
+    <section data-track-section="packages" className="py-12 lg:py-14 bg-base overflow-hidden">
       <Reveal>
         <div className="max-w-[720px] mx-auto text-center px-6 mb-7">
           <span className="inline-block text-[12px] font-bold text-primary uppercase tracking-[0.12em] mb-2">

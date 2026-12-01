@@ -36,7 +36,7 @@ export default function FoundationFooter({ onVolunteer, onPartner, onSupport }) 
     "text-[14px] text-text-secondary hover:text-accent-ink transition-colors font-inter no-underline bg-transparent border-none p-0 cursor-pointer text-left";
 
   return (
-    <footer className="bg-base border-t border-border px-6 pt-16 pb-10">
+    <footer data-track-area="footer" className="bg-base border-t border-border px-6 pt-16 pb-10">
       <div className="max-w-[1100px] mx-auto">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-10 mb-12">
           {/* Brand */}

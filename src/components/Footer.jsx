@@ -31,7 +31,7 @@ const EXTERNAL_MAP = {
 
 export default function Footer() {
   return (
-    <footer className="pt-16 pb-8 px-4 sm:px-6 bg-l-bg text-l-muted border-t border-l-line">
+    <footer data-track-area="footer" className="pt-16 pb-8 px-4 sm:px-6 bg-l-bg text-l-muted border-t border-l-line">
       <div className="max-w-[1280px] mx-auto">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 mb-12">
           {/* Brand */}

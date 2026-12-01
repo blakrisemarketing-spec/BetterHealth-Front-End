@@ -7,8 +7,8 @@ const PLAY_PATH = "M3.18 23.76c.3.17.64.22.98.14l11.65-11.65L12.1 9.54 3.18 23.7
 // src/data/app.js, its button opens the beta sign-up form instead.
 export default function StoreBadges({ dark = true, className = "" }) {
   const badges = [
-    { href: APP_STORE_URL || APP_BETA_URL, path: APPLE_PATH, top: APP_STORE_URL ? "Download on the" : "Beta on", name: "App Store" },
-    { href: PLAY_STORE_URL || APP_BETA_URL, path: PLAY_PATH, top: PLAY_STORE_URL ? "Get it on" : "Beta on", name: "Google Play" },
+    { href: APP_STORE_URL || APP_BETA_URL, path: APPLE_PATH, top: APP_STORE_URL ? "Download on the" : "Beta on", name: "App Store", store: "ios" },
+    { href: PLAY_STORE_URL || APP_BETA_URL, path: PLAY_PATH, top: PLAY_STORE_URL ? "Get it on" : "Beta on", name: "Google Play", store: "android" },
   ];
   const tone = dark
     ? "bg-white/10 border-white/20 text-white hover:bg-white/20"
@@ -19,6 +19,7 @@ export default function StoreBadges({ dark = true, className = "" }) {
         <a
           key={b.name}
           href={b.href}
+          data-track-store={b.store}
           target="_blank"
           rel="noopener noreferrer"
           className={`flex items-center gap-3 px-5 py-3 rounded-card border font-semibold text-sm transition-colors no-underline ${tone}`}

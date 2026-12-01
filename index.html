@@ -36,6 +36,15 @@
       window.__BH_TRACKING_ENABLED__ =
         location.hostname === 'betterhealth.africa' ||
         location.hostname === 'www.betterhealth.africa';
+
+      // Old /waitlist?program=<condition> links name a condition. Meta and Google
+      // read the page address, so drop it before either one loads.
+      (function () {
+        var url = new URL(location.href);
+        if (!url.searchParams.has('program')) return;
+        url.searchParams.delete('program');
+        history.replaceState(history.state, '', url);
+      })();
     </script>
     <!-- Google tag (gtag.js) + Google Tag Manager + Meta Pixel -->
     <script>

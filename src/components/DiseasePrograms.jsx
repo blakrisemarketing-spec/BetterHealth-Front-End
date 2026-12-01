@@ -64,7 +64,9 @@ export default function DiseasePrograms({ showHeader = true, compact = false }) 
                   )}
 
                   <Link
-                    to={`/waitlist?program=${encodeURIComponent(p.slug)}`}
+                    to="/waitlist"
+                    // Not in the URL: it names a condition, and the URL goes to Meta and Google.
+                    state={{ program: p.slug }}
                     className="mt-auto w-full py-3 rounded-btn text-[14px] font-bold font-heading text-center no-underline bg-primary hover:bg-primary-dark text-white transition-all hover:-translate-y-0.5 inline-flex items-center justify-center gap-2"
                   >
                     {cta} <ArrowRight size={15} />
