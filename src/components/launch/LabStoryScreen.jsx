@@ -252,6 +252,3 @@ export default function LabStoryScreen({ step }) {
     </div>
   );
 }
-
-/* How long each step stays on screen, in ms. */
-export const LAB_STEP_MS = [3400, 3800, 5000];

@@ -507,7 +507,7 @@ export const screeningBundles = {
       price: "from GHS 400",
     },
   ],
-  note: "Prices exclude VAT and vary by location. You\u2019ll see the exact price for your area before you pay. Home collection is available as an add-on from GHS 150.",
+  note: "Prices vary by location. You\u2019ll see the exact price for your area before you pay. Home collection is available as an add-on for GHS 300.",
   cta: "Book a bundle",
 };
 
@@ -1204,7 +1204,7 @@ export const aboutPage = {
     milestones: [
       { year: "2026", text: "Launch in Greater Accra, Ashanti Region, Eastern & Central Regions" },
       { year: "2026", text: "Expand home collection to all major Ghanaian cities" },
-      { year: "2027", text: "Launch mobile app (iOS & Android)" },
+      { year: "2026", text: "Launch mobile app (iOS & Android)" },
       { year: "2027", text: "Expand to Nigeria and Kenya" },
       { year: "2027", text: "Introduce AI-powered health insights" },
       { year: "2028", text: "Pan-African availability across 10+ countries" },
@@ -1232,7 +1232,7 @@ export const pricingPage = {
     headline: "Start with the test you need.",
     subheadline: "Book a single test or a focused panel, get doctor-reviewed results, and see clear explanations in the app. No referrals, no hidden fees, no surprises.",
   },
-  valueAnchor: "Panorama is the BetterHealth full-body check. Use it as the benchmark when comparing the cost of a broad private-hospital checkup. Prices exclude VAT.",
+  valueAnchor: "Panorama is the BetterHealth full-body check. Use it as the benchmark when comparing the cost of a broad private-hospital checkup.",
   hospitalComparison: {
     headline: "Compare Panorama with a broad hospital checkup",
     body: "A broad private-hospital checkup can cost several thousand cedis once the individual tests, review, and nutrition support are added. Panorama gives you a full-body BetterHealth check in one booking.",
@@ -1251,7 +1251,7 @@ export const pricingPage = {
       { test: "Nutritional plan", hospital: "GHS 1,500-3,500", bh: "Offered twice" },
       { test: "BetterHealth Panorama", hospital: "GHS 2,970-6,250", bh: "Panorama price", isTotals: true },
     ],
-    footnote: "Panorama pricing updates from the live catalogue where available. BetterHealth prices exclude VAT.",
+    footnote: "Panorama pricing updates from the live catalogue where available.",
   },
   singleTests: {
     headline: "Pay only for what you need.",
@@ -1265,7 +1265,7 @@ export const pricingPage = {
       { slug: "thyroid-function", name: "Thyroid Panel", price: "from GHS 180" },
     ],
     cta: "Browse all tests & book",
-    note: "Prices exclude VAT and vary by location. You’ll see the exact price for your area before you pay. Home collection may be available as an add-on.",
+    note: "Prices vary by location. You’ll see the exact price for your area before you pay. Home collection may be available as an add-on.",
   },
   faqs: [
     {
@@ -1303,10 +1303,10 @@ export const pricingPage = {
 export const waitlist = {
   placeholder: "Enter your email address",
   buttonText: "Join the Waitlist",
-  successMessage: "You\u2019re on the list! We\u2019ll notify you when BetterHealth Africa launches.",
+  successMessage: "You\u2019re on the list! We\u2019ll tell you when your program opens.",
   duplicateMessage: "You\u2019re already on the list! We\u2019ll be in touch soon.",
   errorMessage: "Something went wrong. Please try again.",
-  privacyNote: "We\u2019ll only email you about launch updates. No spam, ever.",
+  privacyNote: "We\u2019ll only contact you about the program you choose. No spam, ever.",
 };
 
 export const faqSections = [

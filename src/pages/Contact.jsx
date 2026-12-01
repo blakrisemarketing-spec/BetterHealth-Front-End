@@ -310,7 +310,7 @@ export default function ContactPage() {
                       {ch.details.map((d, di) => (
                         <div key={di} className="flex gap-1.5 text-[12px]">
                           <span className="text-text-muted shrink-0">{d.key}:</span>
-                          <span className="text-text-secondary font-medium">{d.val}</span>
+                          <span className="text-text-secondary font-medium min-w-0 [overflow-wrap:anywhere]">{d.val}</span>
                         </div>
                       ))}
                     </div>

@@ -7,7 +7,7 @@ import {
 } from "lucide-react";
 import Reveal from "../ui/Reveal";
 import Phone from "./Phone";
-import LabStoryScreen, { LAB_STEP_MS } from "./LabStoryScreen";
+import LabStoryScreen from "./LabStoryScreen";
 import StoreButtons from "./StoreButtons";
 import { HomeScreen, FoodScreen, ReadingsScreen, ResultsScreen, MedicinesScreen } from "../app/AppScreenMockups";
 import { appDisclaimer } from "../../data/app";
@@ -29,6 +29,9 @@ function Title({ eyebrow, title, sub, className = "" }) {
 }
 
 /* ── Feature tour: pick a card, the phone shows that screen ── */
+
+// How long each LabStoryScreen step stays on screen, in ms.
+const LAB_STEP_MS = [3400, 3800, 5000];
 
 const TOUR = [
   { icon: HomeIcon, tint: "#E1EEE7", fg: "#1F5C48", title: "Three small things a day", desc: "Move, eat, drink water. Tick them off and keep your streak.", screen: <HomeScreen />, label: "Home screen with food, water and exercise rings" },
@@ -213,7 +216,7 @@ export function LabBand() {
 
 /* ── Screening bundles ── */
 
-const BUNDLE_NOTE = "Prices include VAT. Home collection is available as an add-on from GHS 150.";
+const BUNDLE_NOTE = "Home collection is available as an add-on for GHS 300.";
 const BUNDLE_PHOTOS = { panorama: panoramaPhoto, alpha: alphaPhoto, empress: empressPhoto };
 
 export function Bundles() {

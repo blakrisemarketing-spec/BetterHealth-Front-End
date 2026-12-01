@@ -3,6 +3,7 @@ import { ArrowRight, CheckCircle2, Loader2 } from "lucide-react";
 import { waitlist } from "../data/content";
 import { useWaitlist } from "../context/waitlist-context";
 import { trackLead } from "../lib/analytics";
+import { submitLead } from "../lib/leads";
 import PhoneField from "./ui/PhoneField";
 import { composeE164, defaultPhoneValue, formatE164ForDisplay, validatePhone } from "../lib/phone";
 
@@ -32,10 +33,8 @@ export default function WaitlistForm({
   // whichever local format the visitor happens to type.
   const [phone, setPhone] = useState(() => defaultPhoneValue());
   const [phoneError, setPhoneError] = useState("");
-  const [status, setStatus] = useState("idle"); // idle | loading | success | duplicate | error
+  const [status, setStatus] = useState("idle"); // idle | loading | success | error
   const { submitted, markSubmitted } = useWaitlist();
-
-  const apiUrl = import.meta.env.VITE_WAITLIST_API_URL;
 
   const update = (field) => (e) => setForm({ ...form, [field]: e.target.value });
 
@@ -53,31 +52,18 @@ export default function WaitlistForm({
     setStatus("loading");
 
     try {
-      const res = await fetch(apiUrl, {
-        method: "POST",
-        headers: { "Content-Type": "text/plain" },
-        body: JSON.stringify({
-          name: form.name.trim(),
-          email: form.email.trim().toLowerCase(),
-          whatsapp: composeE164(phone),
-          healthInterest: form.healthInterest,
-          programInterest: form.healthInterest,
-          source,
-        }),
+      // Throws on any failure, so reaching the next line means it was saved.
+      await submitLead({
+        leadMagnet: source,
+        fullName: form.name.trim(),
+        whatsapp: composeE164(phone),
+        email: form.email.trim().toLowerCase(),
+        healthInterest: form.healthInterest,
+        source: `waitlist:${source}`,
       });
-
-      const data = await res.json();
-
-      if (data.result === "duplicate") {
-        setStatus("duplicate");
-        markSubmitted();
-      } else if (data.result === "success") {
-        setStatus("success");
-        markSubmitted();
-        trackLead({ source: `waitlist:${source}` });
-      } else {
-        setStatus("error");
-      }
+      setStatus("success");
+      markSubmitted();
+      trackLead({ source: `waitlist:${source}` });
     } catch {
       setStatus("error");
     }
@@ -93,7 +79,7 @@ export default function WaitlistForm({
 
   const labelClass = `block text-[13px] font-semibold mb-1.5 ${isDark ? "text-white/80" : "text-text-primary"}`;
 
-  if (status === "success" || status === "duplicate" || submitted) {
+  if (status === "success" || submitted) {
     return (
       <div className={`flex items-center gap-3 ${className}`}>
         <div className={`w-10 h-10 rounded-full flex items-center justify-center shrink-0 ${isDark ? "bg-white/10" : "bg-green-100"}`}>

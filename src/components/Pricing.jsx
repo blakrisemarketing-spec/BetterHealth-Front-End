@@ -55,7 +55,7 @@ export default function Pricing() {
                 <p className="text-[34px] sm:text-[42px] font-extrabold font-heading leading-none">
                   {panorama?.price || "GHS 1,100"}
                 </p>
-                <p className="text-[12px] text-white/70 mt-2">Prices exclude VAT. Final price is shown before payment.</p>
+                <p className="text-[12px] text-white/70 mt-2">Final price is shown before payment.</p>
               </div>
             </div>
 

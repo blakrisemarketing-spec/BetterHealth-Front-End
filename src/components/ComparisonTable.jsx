@@ -26,7 +26,6 @@ export default function ComparisonTable() {
             <p className="text-[17px] md:text-[20px] font-semibold text-text-primary leading-snug font-heading">
               Compare a broad private-hospital checkup with a BetterHealth full-body test before you pay.
             </p>
-            <p className="text-[12px] text-text-muted mt-2">BetterHealth prices exclude VAT.</p>
           </div>
         </Reveal>
 
