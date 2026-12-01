@@ -1204,7 +1204,7 @@ export const aboutPage = {
     milestones: [
       { year: "2026", text: "Launch in Greater Accra, Ashanti Region, Eastern & Central Regions" },
       { year: "2026", text: "Expand home collection to all major Ghanaian cities" },
-      { year: "2027", text: "Launch mobile app (iOS & Android)" },
+      { year: "2026", text: "Launch mobile app (iOS & Android)" },
       { year: "2027", text: "Expand to Nigeria and Kenya" },
       { year: "2027", text: "Introduce AI-powered health insights" },
       { year: "2028", text: "Pan-African availability across 10+ countries" },
@@ -1303,10 +1303,10 @@ export const pricingPage = {
 export const waitlist = {
   placeholder: "Enter your email address",
   buttonText: "Join the Waitlist",
-  successMessage: "You\u2019re on the list! We\u2019ll notify you when BetterHealth Africa launches.",
+  successMessage: "You\u2019re on the list! We\u2019ll tell you when your program opens.",
   duplicateMessage: "You\u2019re already on the list! We\u2019ll be in touch soon.",
   errorMessage: "Something went wrong. Please try again.",
-  privacyNote: "We\u2019ll only email you about launch updates. No spam, ever.",
+  privacyNote: "We\u2019ll only contact you about the program you choose. No spam, ever.",
 };
 
 export const faqSections = [
