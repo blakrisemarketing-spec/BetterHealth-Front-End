@@ -94,7 +94,7 @@ function BookScreen() {
         >
           Book test
         </motion.div>
-        <p className="text-center text-[11px] font-medium mt-2.5" style={{ color: C.muted }}>Results in 48 to 72 hours</p>
+        <p className="text-center text-[11px] font-medium mt-2.5" style={{ color: C.muted }}>Results in 24 to 48 hours</p>
       </div>
 
       {/* finger tap */}

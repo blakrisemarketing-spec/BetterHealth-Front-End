@@ -75,7 +75,7 @@ const details = {
     ],
     preparation: "No fasting required, which is the nice part of this test. Eat normally and come any time.",
     sampleType: "Blood",
-    turnaround: "48-72 hours",
+    turnaround: "24-48 hours",
     faqs: [
       { q: "Why is HbA1c better than fasting blood sugar alone?", a: "Your fasting blood sugar can read normal in the morning even when your sugar spikes during the day. HbA1c catches those hidden spikes by showing the full three-month average." },
       { q: "Can HbA1c be wrong?", a: "In rare cases, yes. Sickle cell trait, which is common in Ghana, recent blood loss, or pregnancy can all affect the reading. Your clinician will take these into account." },
@@ -191,7 +191,7 @@ const details = {
     ],
     preparation: "No fasting required. Best done in the morning. If you take thyroid medication, do the test before your morning dose.",
     sampleType: "Blood",
-    turnaround: "48-72 hours",
+    turnaround: "24-48 hours",
     faqs: [
       { q: "What are the symptoms of thyroid problems?", a: "When underactive: fatigue, weight gain, feeling cold, constipation, dry skin, thinning hair, low mood. When overactive: weight loss, anxiety, tremors, fast heartbeat, sweating, trouble sleeping. Many people live with mild symptoms for years." },
       { q: "Are thyroid problems treatable?", a: "Yes. An underactive thyroid is treated with a daily tablet, levothyroxine, that replaces the missing hormone. An overactive thyroid has several treatment options. Both are very manageable once diagnosed." },

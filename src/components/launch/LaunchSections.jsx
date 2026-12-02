@@ -143,7 +143,7 @@ export function LabBand() {
   const points = [
     { icon: Smartphone, title: "Book in the app", desc: "Single tests or packages" },
     { icon: Truck, title: "Home or partner lab", desc: "We come to you, or walk in" },
-    { icon: Clock, title: "Results in 48 to 72 hours", desc: "Read by a clinician first" },
+    { icon: Clock, title: "Results in 24 to 48 hours", desc: "Read by a clinician first" },
   ];
   const reduce = useReducedMotion();
   const phoneRef = useRef(null);
@@ -374,7 +374,7 @@ const QA = [
   { q: "Is the app free?", a: "Yes, it is free to download and use. You only pay when you book a lab test, by Mobile Money or card." },
   { q: "Which phones does it work on?", a: "iPhone and Android. Steps, sleep and resting heart rate can come in from Apple Health or Health Connect." },
   { q: "Will it understand my food?", a: "Yes. Search over 480 Ghanaian, Nigerian and West African foods by the names you use, such as TZ or gob3. Or snap a photo, describe your plate, or scan a barcode." },
-  { q: "How do lab tests work?", a: "Choose a test in the app, pick home collection or a partner lab, and pay. A clinician reads your result before it reaches you, usually within 48 to 72 hours." },
+  { q: "How do lab tests work?", a: "Choose a test in the app, pick home collection or a partner lab, and pay. A clinician reads your result before it reaches you, usually within 24 to 48 hours." },
   { q: "Who can see my health data?", a: "You decide. We are certified by the Ghana Data Protection Commission under Act 843, and you choose what each family member or your wellness consultant can see." },
   { q: "Does the app replace my doctor?", a: appDisclaimer },
 ];

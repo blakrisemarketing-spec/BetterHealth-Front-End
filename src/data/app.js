@@ -21,7 +21,7 @@ export const GET_APP_URL = APP_STORE_URL || PLAY_STORE_URL || APP_BETA_URL;
 export const appHeroStats = [
   { value: "Free", label: "To download and use" },
   { value: "480+", label: "Local foods to log" },
-  { value: "48-72h", label: "Lab results" },
+  { value: "24-48h", label: "Lab results" },
 ];
 
 // From the app's own onboarding (mobile/src/onboarding/copy.ts).

@@ -14,7 +14,7 @@ const details = {
     ],
     preparation: "Fast for 8 to 12 hours before the test. Water is fine. A morning appointment works best.",
     sampleType: "Blood + Urine",
-    turnaround: "48-72 hours",
+    turnaround: "24-48 hours",
     testDetails: [
       { name: "Full Blood Count", measures: "Red cells, white cells, platelets, haemoglobin, and more", why: "The base of any health check. Picks up anaemia, infections, and blood disorders." },
       { name: "HbA1c", measures: "3-month blood sugar average", why: "The standard for diabetes screening. One reading tells a three-month story." },
@@ -71,7 +71,7 @@ const details = {
     ],
     preparation: "Fast for 8 to 12 hours before the test for the most accurate results. Water is fine.",
     sampleType: "Blood",
-    turnaround: "48-72 hours",
+    turnaround: "24-48 hours",
     testDetails: [
       { name: "Full Blood Count", measures: "Red cells, white cells, platelets, haemoglobin", why: "Anaemia and other blood problems add strain to the heart. This checks the foundation." },
       { name: "Fasting/Random Blood Sugar", measures: "Your blood sugar level", why: "High blood sugar damages blood vessels and raises your heart attack and stroke risk." },
@@ -98,7 +98,7 @@ const details = {
     ],
     preparation: "Fast for 8 to 12 hours before the test. Water is fine. Take any regular medication as normal.",
     sampleType: "Blood",
-    turnaround: "48-72 hours",
+    turnaround: "24-48 hours",
     testDetails: [
       { name: "Kidney Function", measures: "Creatinine, urea, and electrolytes", why: "Your kidneys filter waste day and night. This checks whether they're keeping up." },
       { name: "Liver Function", measures: "ALT, AST, ALP, bilirubin, albumin, total protein", why: "Catches liver stress from alcohol, medications, fatty liver, or hepatitis." },
@@ -124,7 +124,7 @@ const details = {
     ],
     preparation: "No fasting or special preparation needed. Walk in any time.",
     sampleType: "Blood + Swab",
-    turnaround: "48-72 hours (HIV rapid result available same day)",
+    turnaround: "24-48 hours (HIV rapid result available same day)",
     testDetails: [
       { name: "HIV", measures: "HIV-1 and HIV-2 antibodies and antigens", why: "Finding it early means starting treatment early, and with today's medicine, a normal life expectancy." },
       { name: "Syphilis (VDRL)", measures: "Antibodies to the syphilis bacterium", why: "Syphilis treats easily with antibiotics when caught early, but it's dangerous if left alone." },
@@ -154,7 +154,7 @@ const details = {
     ],
     preparation: "Fast for 8 to 12 hours before the test. Avoid hard exercise and ejaculation for 24 hours beforehand, since both can affect PSA accuracy.",
     sampleType: "Blood + Urine",
-    turnaround: "48-72 hours",
+    turnaround: "24-48 hours",
     testDetails: [
       { name: "PSA", measures: "Prostate-Specific Antigen level", why: "The standard screening marker for prostate health. A raised PSA calls for a closer look, and catching trouble early saves lives." },
       { name: "Testosterone", measures: "Total testosterone level", why: "Drives energy, muscle, mood, and libido. Low testosterone is common after 40 and very treatable." },
@@ -185,7 +185,7 @@ const details = {
     ],
     preparation: "Fast for 8 to 12 hours for the most accurate cholesterol reading. Water is fine.",
     sampleType: "Blood + Urine",
-    turnaround: "48-72 hours",
+    turnaround: "24-48 hours",
     testDetails: [
       { name: "Full Blood Count", measures: "Red cells, white cells, platelets, haemoglobin", why: "Picks up anaemia, which is common in women, along with infections and blood disorders." },
       { name: "HbA1c", measures: "3-month blood sugar average", why: "Catches diabetes and pre-diabetes, and tracks control if you already have it." },
@@ -213,7 +213,7 @@ const details = {
     ],
     preparation: "Preparation varies by test. For sperm analysis, 2 to 5 days without ejaculation is recommended. Your clinician will time the female hormone tests to the right point in the cycle.",
     sampleType: "Blood + Semen + Ultrasound",
-    turnaround: "48-72 hours (ultrasound reviewed same day)",
+    turnaround: "24-48 hours (ultrasound reviewed same day)",
     testDetails: [
       { name: "Thyroid Function", measures: "TSH, Free T3, Free T4", why: "Thyroid imbalance is a common and treatable cause of trouble conceiving and of irregular cycles." },
       { name: "Progesterone", measures: "Progesterone hormone level", why: "Confirms whether ovulation happened and supports early pregnancy. Low progesterone is a common cause of cycle problems." },
