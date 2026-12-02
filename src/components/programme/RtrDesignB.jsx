@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { ArrowLeft, ArrowRight, Check, MessageCircle } from "lucide-react";
 import ProgrammeLeadForm from "./ProgrammeLeadForm";
 import RtrCloseBand from "./RtrCloseBand";
@@ -26,6 +26,39 @@ const VARIANT = "b";
 const Q = FIT_CHECK.questions;
 // The bottom bar on phones hides while one of these shows its own button.
 const WATCH = ["#rtr-b-check", "#rtr-join"];
+
+/**
+ * Fades each [data-rise] element up as it nears the screen (see `rise`).
+ *
+ * The root only gets the class that hides them once an observer is watching,
+ * and before the first paint, so without IntersectionObserver, or with reduced
+ * motion turned on, everything simply shows. The reveal starts 40px before an
+ * element reaches the screen and lasts half a second, so a reader flicking
+ * down this long page does not meet blank cream.
+ */
+function useRise(rootRef) {
+  useLayoutEffect(() => {
+    const root = rootRef.current;
+    if (!root || typeof IntersectionObserver === "undefined") return;
+    if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return;
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((e) => {
+          if (!e.isIntersecting) return;
+          e.target.classList.add("rtr-in");
+          io.unobserve(e.target);
+        });
+      },
+      { rootMargin: "0px 0px 40px 0px" },
+    );
+    root.querySelectorAll("[data-rise]").forEach((n) => io.observe(n));
+    root.classList.add("rtr-rising");
+    return () => {
+      io.disconnect();
+      root.classList.remove("rtr-rising");
+    };
+  }, [rootRef]);
+}
 
 function outcomeOf(answers) {
   if (answers.notThisCohort === "yes") return "notThisCohort";
@@ -56,6 +89,8 @@ export default function RtrDesignB() {
   const cardRef = useRef(null);
   const advanceTimer = useRef(null);
   const reported = useRef({});
+  const rootRef = useRef(null);
+  useRise(rootRef);
 
   useEffect(() => () => clearTimeout(advanceTimer.current), []);
 
@@ -120,11 +155,15 @@ export default function RtrDesignB() {
   };
 
   return (
-    <div className="min-h-screen overflow-x-clip bg-[#F3EFE4] font-[Inter,sans-serif] text-[#1E2A27]">
+    <div ref={rootRef} className="min-h-screen overflow-x-clip bg-[#F3EFE4] font-[Inter,sans-serif] text-[#1E2A27]">
       <style>{`
         @keyframes rtrB-in { from { transform: translateX(18px) } to { transform: none } }
         .rtrB-in { animation: rtrB-in .38s cubic-bezier(.2,.7,.2,1) both }
-        @media (prefers-reduced-motion: reduce) { .rtrB-in { animation: none } }
+        @keyframes rtr-up { from { opacity: 0; transform: translateY(18px) } to { opacity: 1; transform: none } }
+        .rtr-load { animation: rtr-up .6s cubic-bezier(.16,1,.3,1) var(--rise-delay, 0ms) both }
+        .rtr-rising [data-rise] { transition: opacity .5s cubic-bezier(.16,1,.3,1) var(--rise-delay, 0ms), transform .5s cubic-bezier(.16,1,.3,1) var(--rise-delay, 0ms) }
+        .rtr-rising [data-rise]:not(.rtr-in) { opacity: 0; transform: translateY(18px) }
+        @media (prefers-reduced-motion: reduce) { .rtrB-in, .rtr-load { animation: none } }
       `}</style>
 
       <RtrHero cardRef={cardRef} cardId="rtr-b-check">

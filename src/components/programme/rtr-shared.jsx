@@ -74,9 +74,9 @@ export function StickyAsk({ watch = [], label = "Ask for a call", sub, onClick, 
   );
 }
 
-export function FaqList({ items, className = "", qClass = "", aClass = "", lineClass = "border-black/10" }) {
+export function FaqList({ items, className = "", qClass = "", aClass = "", lineClass = "border-black/10", ...rest }) {
   return (
-    <div className={className}>
+    <div {...rest} className={className}>
       {items.map((f) => (
         <details key={f.q} className={`group border-b py-4 ${lineClass}`}>
           <summary className={`flex cursor-pointer list-none items-center justify-between gap-4 ${qClass}`}>

@@ -25,3 +25,12 @@ export const DISPLAY = { fontFamily: "Quicksand, Inter, sans-serif" };
 export function openWhatsApp(text) {
   window.open(whatsappUrl(text), "_blank", "noopener,noreferrer");
 }
+
+/**
+ * Props that make an element fade up as it scrolls into view (see useRise in
+ * RtrDesignB). `i` staggers a list: each item starts 60ms after the one above,
+ * up to the fifth, so even a long list has finished within 0.75 seconds.
+ */
+export function rise(i = 0) {
+  return { "data-rise": "", style: { "--rise-delay": `${Math.min(i, 4) * 60}ms` } };
+}

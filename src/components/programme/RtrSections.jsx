@@ -1,7 +1,7 @@
 import { useId, useState } from "react";
 import { ArrowRight, Check, Minus, Plus, X } from "lucide-react";
 import { FaqList, Masthead } from "./rtr-shared";
-import { DISPLAY, ICONS } from "./rtr-helpers";
+import { DISPLAY, ICONS, rise } from "./rtr-helpers";
 import {
   BIG_ASK,
   CALL_TOPICS,
@@ -68,10 +68,10 @@ export function RtrHero({ cardRef, cardId, children }) {
         />
         <Masthead dark note={`${FACTS.seats} · ${FACTS.where} · ${FACTS.starts}`} noteClass="hidden sm:inline" />
         <div className="mx-auto w-full max-w-[820px] px-4 text-center sm:mt-16 sm:px-8">
-          <p className="mb-0.5 text-[12.5px] font-semibold text-[#E9CE97] [text-shadow:0_1px_10px_rgba(0,0,0,0.5)] sm:mb-4 sm:font-bold sm:uppercase sm:tracking-[0.18em]">
+          <p className="rtr-load mb-0.5 text-[12.5px] font-semibold text-[#E9CE97] [text-shadow:0_1px_10px_rgba(0,0,0,0.5)] sm:mb-4 sm:font-bold sm:uppercase sm:tracking-[0.18em]">
             {PROGRAMME_NAME}
           </p>
-          <h1 style={DISPLAY} className="text-[clamp(1.25rem,6.4vw,2.5rem)] font-bold leading-[1.06] tracking-[-0.02em] [text-shadow:0_2px_24px_rgba(0,0,0,0.4)] [text-wrap:balance] sm:text-[3.5rem]">
+          <h1 style={{ ...DISPLAY, "--rise-delay": "90ms" }} className="rtr-load text-[clamp(1.25rem,6.4vw,2.5rem)] font-bold leading-[1.06] tracking-[-0.02em] [text-shadow:0_2px_24px_rgba(0,0,0,0.4)] [text-wrap:balance] sm:text-[3.5rem]">
             {HEADLINE}
           </h1>
         </div>
@@ -81,7 +81,8 @@ export function RtrHero({ cardRef, cardId, children }) {
           <div
             ref={cardRef}
             id={cardId}
-            className="scroll-mt-4 rounded-[12px] bg-white px-4 pb-5 pt-[22px] shadow-[0_30px_80px_-30px_rgba(15,46,37,0.45)] sm:rounded-[28px] sm:p-8"
+            style={{ "--rise-delay": "180ms" }}
+            className="rtr-load scroll-mt-4 rounded-[12px] bg-white px-4 pb-5 pt-[22px] shadow-[0_30px_80px_-30px_rgba(15,46,37,0.45)] sm:rounded-[28px] sm:p-8"
           >
             {children}
           </div>
@@ -93,7 +94,7 @@ export function RtrHero({ cardRef, cardId, children }) {
 
 function Heading({ kicker, title, sub }) {
   return (
-    <div className="mb-8 max-w-[680px]">
+    <div {...rise()} className="mb-8 max-w-[680px]">
       {kicker && <p className="mb-2 text-[12.5px] font-bold uppercase tracking-[0.16em] text-[#8A5A0A]">{kicker}</p>}
       <h2 style={DISPLAY} className="text-[1.6rem] font-bold leading-[1.1] tracking-tight sm:text-[2.5rem] sm:leading-tight">
         {title}
@@ -109,6 +110,7 @@ function AskButton({ label, onClick }) {
     <button
       type="button"
       onClick={onClick}
+      {...rise()}
       className="mt-10 inline-flex min-h-[54px] cursor-pointer items-center gap-2 rounded-full border-none bg-[#1F5C48] px-7 text-[16px] font-bold text-white transition-colors hover:bg-[#17483A]"
     >
       {label} <ArrowRight size={18} />
@@ -121,10 +123,10 @@ function AskButton({ label, onClick }) {
  * can slide open (grid rows 0fr to 1fr) and stays out of the tab order and
  * screen readers while shut (inert).
  */
-function FoldRow({ lead, eyebrow, title, open, onToggle, children }) {
+function FoldRow({ lead, eyebrow, title, open, onToggle, index = 0, children }) {
   const id = useId();
   return (
-    <li className="border-t border-[#1E2A27]/12 last:border-b">
+    <li {...rise(index)} className="border-t border-[#1E2A27]/12 last:border-b">
       <button
         type="button"
         aria-expanded={open}
@@ -193,7 +195,7 @@ function Included() {
   };
   return (
     <div className="lg:grid lg:grid-cols-[0.82fr_1fr] lg:items-start lg:gap-16">
-      <div aria-hidden className="sticky top-8 hidden aspect-[5/6] overflow-hidden rounded-[28px] bg-[#E1EEE7] lg:block">
+      <div aria-hidden {...rise()} className="sticky top-8 hidden aspect-[5/6] overflow-hidden rounded-[28px] bg-[#E1EEE7] lg:block">
         {INCLUDED.map(
           (g, i) =>
             seen.includes(i) && (
@@ -214,6 +216,7 @@ function Included() {
           return (
             <FoldRow
               key={g.title}
+              index={i}
               lead={<Icon aria-hidden strokeWidth={1.75} className="h-8 w-8 sm:h-10 sm:w-10" />}
               title={g.title}
               open={open.includes(i)}
@@ -270,7 +273,7 @@ function BigAsk({ ask }) {
         />
       </div>
       <div className="relative mx-auto -mt-32 w-full max-w-[1120px] px-5 pb-16 sm:-mt-14 sm:px-8 lg:mt-0 lg:py-24">
-        <div className="lg:max-w-[430px]">
+        <div {...rise()} className="lg:max-w-[430px]">
           <h2 style={DISPLAY} className="text-[2.5rem] font-bold leading-[1.05] tracking-[-0.02em] [text-wrap:balance] lg:text-[4rem]">
             {BIG_ASK.heading}
           </h2>
@@ -307,7 +310,7 @@ export function RtrBody({ ask, close }) {
         />
         <ol className="list-none p-0">
           {PHASES.map((p, i) => (
-            <Fold key={p.name} lead={i} eyebrow={`${p.label} · ${p.dates}`} title={p.name}>
+            <Fold key={p.name} index={i} lead={i} eyebrow={`${p.label} · ${p.dates}`} title={p.name}>
               <ul className="grid gap-x-8 gap-y-2.5 md:grid-cols-2">
                 {p.points.map((pt) => (
                   <li key={pt} className="flex gap-2 text-[15px] leading-snug text-[#33413D]">
@@ -320,7 +323,7 @@ export function RtrBody({ ask, close }) {
           ))}
         </ol>
 
-        <div className="mt-10 rounded-[22px] bg-[#143D31] p-6 text-[#F7F4EC] sm:p-8">
+        <div {...rise()} className="mt-10 rounded-[22px] bg-[#143D31] p-6 text-[#F7F4EC] sm:p-8">
           <p style={DISPLAY} className="text-[1.35rem] font-bold">Daily Activities</p>
           <p className="mb-5 mt-1 text-[15px] text-white/70">These are things you will do daily during the 90 Days Programme</p>
           <dl className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
@@ -345,7 +348,7 @@ export function RtrBody({ ask, close }) {
             ))}
           </ol>
         </Fold>
-        <Fold lead={SATURDAYS.length} eyebrow="Saturday mornings · Accra" title="Saturday activities in Accra">
+        <Fold index={1} lead={SATURDAYS.length} eyebrow="Saturday mornings · Accra" title="Saturday activities in Accra">
           <ul className="divide-y divide-black/[0.06]">
             {SATURDAYS.map((d) => (
               <li key={d.date} className="grid grid-cols-[64px_1fr] gap-3 py-3 text-[14.5px] sm:grid-cols-[80px_1fr]">
@@ -366,7 +369,7 @@ export function RtrBody({ ask, close }) {
           <Heading kicker="What you get" title={`What your ${PRICE.single} investment covers`} />
           <Included />
 
-          <div className="mt-12 grid gap-5 rounded-[28px] bg-[#F3EFE4] p-6 sm:p-10 lg:mt-16 lg:grid-cols-[0.82fr_1fr] lg:gap-16">
+          <div {...rise()} className="mt-12 grid gap-5 rounded-[28px] bg-[#F3EFE4] p-6 sm:p-10 lg:mt-16 lg:grid-cols-[0.82fr_1fr] lg:gap-16">
             <p style={DISPLAY} className="text-[1.35rem] font-bold leading-tight sm:text-[1.6rem]">Not included in the price</p>
             <ul className="space-y-4">
               {NOT_INCLUDED.map((n) => (
@@ -384,10 +387,10 @@ export function RtrBody({ ask, close }) {
       {/* Who it is for */}
       <section className="mx-auto max-w-[1120px] px-5 py-20 sm:px-8 sm:py-24">
         <Heading title="Who can join the January cohort" />
-        <div className="overflow-hidden rounded-[28px] lg:grid lg:grid-cols-[1.25fr_1fr]">
+        <div {...rise()} className="overflow-hidden rounded-[28px] lg:grid lg:grid-cols-[1.25fr_1fr]">
           <ul className="list-none bg-[#143D31] px-6 py-3 text-[#F7F4EC] sm:px-10 sm:py-6">
-            {WHO.map((w) => (
-              <li key={w} className="flex items-center gap-5 border-b border-white/15 py-6 last:border-b-0 sm:gap-7 sm:py-8">
+            {WHO.map((w, i) => (
+              <li key={w} {...rise(i + 1)} className="flex items-center gap-5 border-b border-white/15 py-6 last:border-b-0 sm:gap-7 sm:py-8">
                 <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-[#D4A24E] text-[#143D31] sm:h-14 sm:w-14">
                   <Check aria-hidden strokeWidth={3} className="h-5 w-5 sm:h-6 sm:w-6" />
                 </span>
@@ -421,14 +424,14 @@ export function RtrBody({ ask, close }) {
             <Heading title="Our 8 house rules" sub="You agree to these when you sign up." />
             <ol className="list-none p-0">
               {RULES.map((r, i) => (
-                <li key={r} className="grid grid-cols-[2.5rem_1fr] items-center gap-4 border-t border-[#1F5C48]/15 py-4 last:border-b sm:grid-cols-[3.5rem_1fr] sm:gap-6">
+                <li key={r} {...rise(i)} className="grid grid-cols-[2.5rem_1fr] items-center gap-4 border-t border-[#1F5C48]/15 py-4 last:border-b sm:grid-cols-[3.5rem_1fr] sm:gap-6">
                   <span style={DISPLAY} className="text-[2.2rem] font-bold leading-none text-[#1F5C48] sm:text-[2.8rem]">{i + 1}</span>
                   <span className="text-[16px] font-medium leading-snug sm:text-[17px]">{r}</span>
                 </li>
               ))}
             </ol>
           </div>
-          <picture className="order-first lg:order-none">
+          <picture {...rise()} className="order-first block lg:order-none">
             <source media="(min-width: 1024px)" srcSet="/photos/rtr-plate-tall.webp" />
             <img
               src="/photos/rtr-plate.webp"
@@ -446,7 +449,7 @@ export function RtrBody({ ask, close }) {
 
       <section className="mx-auto max-w-[760px] px-5 py-20 sm:px-8 sm:py-24">
         <Heading title="Frequently asked questions" />
-        <FaqList items={FAQ} qClass="text-[16.5px] font-bold" aClass="text-[15px] leading-relaxed text-[#4A5753]" />
+        <FaqList {...rise()} items={FAQ} qClass="text-[16.5px] font-bold" aClass="text-[15px] leading-relaxed text-[#4A5753]" />
       </section>
 
       {close}
