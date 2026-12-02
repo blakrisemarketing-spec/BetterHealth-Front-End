@@ -17,8 +17,8 @@ const valueProps = [
     desc: "Accredited partner laboratories run your tests, and a clinician reads each result before it reaches you.",
   },
   {
-    title: "Results in 48 to 72 hours",
-    desc: "Your results arrive in the app within 48 to 72 hours of collection, with a notification when they are ready.",
+    title: "Results in 24 to 48 hours",
+    desc: "Your results arrive in the app within 24 to 48 hours of collection, with a notification when they are ready.",
   },
   {
     title: "Private & confidential",

@@ -54,7 +54,7 @@ const DEEP_DIVES = [
     screen: APP_SCREENS.results,
     eyebrow: "Lab tests",
     title: "Book a test and read the result in the app",
-    body: "Pick a package or a single test, choose home collection or a partner lab, and pay with Mobile Money or card. Your results arrive in 48 to 72 hours, after a clinician has read them.",
+    body: "Pick a package or a single test, choose home collection or a partner lab, and pay with Mobile Money or card. Your results arrive in 24 to 48 hours, after a clinician has read them.",
     points: [
       "Results grouped by organ, each against its normal range",
       "What each result measures and what helps",

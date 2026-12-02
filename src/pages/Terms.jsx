@@ -16,7 +16,7 @@ const SECTIONS = [
     title: "3. Our Service",
     body: `BetterHealth Africa provides:
 
-- Comprehensive blood screening with 127 health indicators via accredited partner laboratories
+- Comprehensive blood screening with 69 health indicators via accredited partner laboratories
 - A personal health dashboard showing your results, trends, and AI-assisted insights
 - Home sample collection scheduling and logistics
 - Health education content and personalised recommendations
@@ -42,7 +42,7 @@ We reserve the right to suspend accounts that provide false information or viola
   },
   {
     title: "6. Sample Collection & Lab Results",
-    body: "Results are usually delivered to your dashboard within 48 to 72 hours of sample collection. We partner with accredited laboratories in Ghana. If a sample fails, we will reschedule collection at no charge. BetterHealth is not liable for delays caused by force majeure or laboratory processing issues outside our control.",
+    body: "Results are usually delivered to your dashboard within 24 to 48 hours of sample collection. We partner with accredited laboratories in Ghana. If a sample fails, we will reschedule collection at no charge. BetterHealth is not liable for delays caused by force majeure or laboratory processing issues outside our control.",
   },
   {
     title: "7. Health Data & Disclaimers",

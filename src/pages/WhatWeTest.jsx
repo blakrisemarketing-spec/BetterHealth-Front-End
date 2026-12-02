@@ -1,7 +1,7 @@
 import Seo from "../components/Seo";
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion } from "framer-motion";
 import {
   ArrowRight, ChevronDown, Lightbulb,
   Heart, Activity, Droplets, Gauge, Waves, Sun, Droplet, Radio,
@@ -10,6 +10,7 @@ import {
 import Nav from "../components/Nav";
 import Footer from "../components/Footer";
 import PagePhoto from "../components/ui/PagePhoto";
+import Collapse from "../components/ui/Collapse";
 import Reveal from "../components/ui/Reveal";
 import GradientOrb from "../components/ui/GradientOrb";
 import { whatWeTestPage } from "../data/content";
@@ -75,50 +76,40 @@ function SystemCard({ system, index }) {
         </button>
 
         {/* Expanded content */}
-        <AnimatePresence>
-          {open && (
-            <motion.div
-              initial={{ height: 0, opacity: 0 }}
-              animate={{ height: "auto", opacity: 1 }}
-              exit={{ height: 0, opacity: 0 }}
-              transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
-              className="overflow-hidden"
-            >
-              <div className="px-6 pb-6 flex flex-col gap-5">
-                {/* Why it matters — full */}
-                <p className="text-[14px] text-text-secondary leading-relaxed">{system.why}</p>
+        <Collapse open={open}>
+          <div className="px-6 pb-6 flex flex-col gap-5">
+            {/* Why it matters — full */}
+            <p className="text-[14px] text-text-secondary leading-relaxed">{system.why}</p>
 
-                {/* Markers list */}
-                <div>
-                  <p className="text-[11px] font-bold text-text-muted uppercase tracking-[0.12em] mb-3">Health indicators tested</p>
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                    {system.markers.map((m, i) => (
-                      <div key={i} className="flex items-start gap-2">
-                        <div className="w-5 h-5 rounded-full bg-primary flex items-center justify-center mt-0.5 shrink-0">
-                          <Check size={10} className="text-white" strokeWidth={3} />
-                        </div>
-                        <div>
-                          <span className="text-[13px] font-semibold text-text-primary">{m.name}</span>
-                          {m.note && (
-                            <span className="text-[12px] text-text-muted ml-1">({m.note})</span>
-                          )}
-                        </div>
-                      </div>
-                    ))}
+            {/* Markers list */}
+            <div>
+              <p className="text-[11px] font-bold text-text-muted uppercase tracking-[0.12em] mb-3">Health indicators tested</p>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                {system.markers.map((m, i) => (
+                  <div key={i} className="flex items-start gap-2">
+                    <div className="w-5 h-5 rounded-full bg-primary flex items-center justify-center mt-0.5 shrink-0">
+                      <Check size={10} className="text-white" strokeWidth={3} />
+                    </div>
+                    <div>
+                      <span className="text-[13px] font-semibold text-text-primary">{m.name}</span>
+                      {m.note && (
+                        <span className="text-[12px] text-text-muted ml-1">({m.note})</span>
+                      )}
+                    </div>
                   </div>
-                </div>
-
-                {/* Callout */}
-                {system.callout && (
-                  <div className="bg-white border border-primary/15 rounded-card p-4 flex gap-3">
-                    <Lightbulb size={18} className="text-primary shrink-0 mt-0.5" />
-                    <p className="text-[13px] text-text-secondary leading-relaxed m-0">{system.callout}</p>
-                  </div>
-                )}
+                ))}
               </div>
-            </motion.div>
-          )}
-        </AnimatePresence>
+            </div>
+
+            {/* Callout */}
+            {system.callout && (
+              <div className="bg-white border border-primary/15 rounded-card p-4 flex gap-3">
+                <Lightbulb size={18} className="text-primary shrink-0 mt-0.5" />
+                <p className="text-[13px] text-text-secondary leading-relaxed m-0">{system.callout}</p>
+              </div>
+            )}
+          </div>
+        </Collapse>
       </div>
     </Reveal>
   );
@@ -147,9 +138,9 @@ export default function WhatWeTestPage() {
           <Reveal delay={0.1}>
             <h1 className="text-[2.6rem] md:text-[3.4rem] font-extrabold font-heading leading-[1.08] text-text-primary mb-5">
               <span className="text-primary">
-                127 health indicators
+                69 health indicators
               </span>{" "}
-              across 17 body systems, in{" "}
+              across 8 body systems, in{" "}
               <span className="italic">one clear picture.</span>
             </h1>
           </Reveal>

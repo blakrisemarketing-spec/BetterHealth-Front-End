@@ -99,7 +99,7 @@ export default function BookTestPage() {
                     </p>
                     <div className="flex flex-wrap gap-x-4 gap-y-1 mb-1">
                       <span className="text-[13px] text-text-muted">{panorama.tests.length} tests included</span>
-                      <span className="text-[13px] text-text-muted">Results in 48 to 72 hours</span>
+                      <span className="text-[13px] text-text-muted">Results in 24 to 48 hours</span>
                       <span className="text-[13px] text-text-muted">Home collection available</span>
                     </div>
                   </div>
@@ -274,7 +274,7 @@ export default function BookTestPage() {
                 {[
                   { num: "1", title: "Pick a test", desc: "Choose a package above or a single test." },
                   { num: "2", title: "Get tested", desc: "Visit a partner lab or book home collection." },
-                  { num: "3", title: "See results", desc: "A doctor reviews your results, ready in 48 to 72 hours." },
+                  { num: "3", title: "See results", desc: "A doctor reviews your results, ready in 24 to 48 hours." },
                 ].map((s) => (
                   <div key={s.num} className="flex gap-3 items-start bg-card border border-border rounded-card p-4">
                     <span className="w-7 h-7 rounded-full bg-primary flex items-center justify-center shrink-0 text-white text-[12px] font-bold">

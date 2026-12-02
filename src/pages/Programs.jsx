@@ -71,6 +71,25 @@ export default function ProgramsPage() {
         </section>
         <PagePhoto src="/photos/page-programs.webp" alt="A morning walking group on a quiet road in Accra" className="pb-6" />
 
+        {/* ── The programme that is already taking people ── */}
+        <section className="px-6 pb-10">
+          <div className="max-w-[960px] mx-auto bg-primary-bg border border-primary/25 rounded-card p-6 sm:p-8 flex flex-col sm:flex-row sm:items-center gap-5 sm:gap-8">
+            <div className="flex-1">
+              <h2 className="text-[1.4rem] font-extrabold text-text-primary font-heading mb-2">Road to Remission 2027</h2>
+              <p className="text-[15px] text-text-secondary leading-relaxed m-0">
+                Our 13-week programme in Greater Accra for people diagnosed with pre-diabetes, type 2 diabetes or
+                hypertension. Starts 18 January 2027.
+              </p>
+            </div>
+            <Link
+              to="/road-to-remission"
+              className="shrink-0 inline-flex items-center gap-2 text-[15px] font-bold font-heading text-primary hover:text-primary-dark no-underline"
+            >
+              See the programme <ArrowRight size={18} />
+            </Link>
+          </div>
+        </section>
+
         {/* ── Programs grid (page provides its own hero, so hide the section header) ── */}
         <DiseasePrograms showHeader={false} />
 

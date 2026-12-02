@@ -57,9 +57,9 @@ export default function WhatWeTest() {
               What We Test
             </p>
             <h2 className="text-h2 font-extrabold text-text-primary font-heading tracking-tight">
-              127 health indicators across{" "}
+              69 health indicators across{" "}
               <span className="text-primary tracking-normal">
-                17 body systems
+                8 body systems
               </span>
             </h2>
           </div>

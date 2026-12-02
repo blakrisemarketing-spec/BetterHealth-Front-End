@@ -1,5 +1,5 @@
-import { Helmet } from "react-helmet-async";
 import { useLocation } from "react-router-dom";
+import Seo from "../components/Seo";
 import Nav from "../components/Nav";
 import Footer from "../components/Footer";
 import WaitlistForm from "../components/WaitlistForm";
@@ -18,10 +18,7 @@ export default function Waitlist() {
   return (
     <WaitlistProvider>
       <div className="bg-base min-h-screen">
-        <Helmet>
-          <title>Join the Program Waitlist | BetterHealth Africa</title>
-          <meta name="description" content="Join the BetterHealth condition program waitlist and tell us which program you want first: diabetes, hypertension, kidney, heart, liver, fertility, or PCOS." />
-        </Helmet>
+        <Seo route="waitlist" />
         <Nav />
         <main>
           {/* Hero section */}

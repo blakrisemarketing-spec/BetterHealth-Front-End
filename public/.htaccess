@@ -62,6 +62,8 @@
   # Client-only routes with no prerendered file (they exist only in the React
   # router): serve the SPA shell with a 200 so direct entry / hard refresh works.
   # Keep this list in sync with the non-ROUTE_SEO <Route>s in src/App.jsx.
+  # /waitlist is now prerendered (noindex), so the real-directory rule above
+  # serves it first; its entry here is only a fallback if that file is missing.
   RewriteRule ^(waitlist|deleteme|ref/.*)/?$ /index.html [L]
 
   # Everything else is genuinely not found. Return a real 404 status; the

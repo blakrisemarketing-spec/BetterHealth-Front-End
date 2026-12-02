@@ -1,4 +1,4 @@
-import { Helmet } from "react-helmet-async";
+import Seo from "../components/Seo";
 import Nav from "../components/Nav";
 import Footer from "../components/Footer";
 import Reveal from "../components/ui/Reveal";
@@ -66,14 +66,16 @@ These retained records cannot be used to re-identify you and are not shared with
   },
 ];
 
+const DELETE_ME_SEO = {
+  title: "Delete My Account | BetterHealth Africa",
+  description: "How to request deletion of your BetterHealth Africa account and personal health data.",
+  noindex: true,
+};
+
 export default function DeleteMePage() {
   return (
     <div className="bg-base min-h-screen overflow-x-hidden">
-      <Helmet>
-        <title>Delete My Account | BetterHealth Africa</title>
-        <meta name="description" content="How to request deletion of your BetterHealth Africa account and personal health data." />
-        <meta name="robots" content="noindex, nofollow" />
-      </Helmet>
+      <Seo seo={DELETE_ME_SEO} />
       <Nav />
       <main>
 

@@ -2,6 +2,9 @@ import { singleTests, testPanels } from "./content";
 
 const details = {
   fbc: {
+    seoTitle: "Full Blood Count (FBC) Test in Ghana",
+    seoDescription:
+      "An FBC measures your red cells, white cells, platelets and haemoglobin. Ideal for anyone feeling tired or weak, and as a yearly check.",
     subtitle: "The base of any health check",
     description:
       "A Full Blood Count is the most basic blood test in medicine. It measures your red blood cells, white blood cells, platelets, and haemoglobin, giving a broad view of your overall health in one go. Doctors often order it first because it shows so much.",
@@ -29,6 +32,9 @@ const details = {
   },
 
   "fasting-blood-sugar": {
+    seoTitle: "Fasting Blood Sugar Test in Ghana",
+    seoDescription:
+      "Checks the sugar in your blood after at least 8 hours without food. Ideal for adults aged 35+ or anyone with diabetes in the family.",
     subtitle: "Your current blood sugar level",
     description:
       "A fasting blood sugar test measures the glucose in your blood after you've gone at least 8 hours without eating. It's the simplest way to screen for diabetes and pre-diabetes, conditions that affect millions of Ghanaians, many without knowing.",
@@ -52,6 +58,9 @@ const details = {
   },
 
   hba1c: {
+    seoTitle: "HbA1c Test in Ghana",
+    seoDescription:
+      "HbA1c shows your average blood sugar over about three months. Ideal for those with pre-diabetes, diabetes or diabetes in the family.",
     subtitle: "Your 3-month blood sugar average",
     description:
       "HbA1c, or glycated haemoglobin, measures the share of your red blood cells that have sugar stuck to them. Since red blood cells live for about three months, this test shows your average blood sugar over that whole stretch. No single good or bad day can fool it.",
@@ -66,7 +75,7 @@ const details = {
     ],
     preparation: "No fasting required, which is the nice part of this test. Eat normally and come any time.",
     sampleType: "Blood",
-    turnaround: "48-72 hours",
+    turnaround: "24-48 hours",
     faqs: [
       { q: "Why is HbA1c better than fasting blood sugar alone?", a: "Your fasting blood sugar can read normal in the morning even when your sugar spikes during the day. HbA1c catches those hidden spikes by showing the full three-month average." },
       { q: "Can HbA1c be wrong?", a: "In rare cases, yes. Sickle cell trait, which is common in Ghana, recent blood loss, or pregnancy can all affect the reading. Your clinician will take these into account." },
@@ -75,6 +84,9 @@ const details = {
   },
 
   "lipid-panel": {
+    seoTitle: "Lipid Profile (Cholesterol Test) in Ghana",
+    seoDescription:
+      "A lipid profile measures total cholesterol, LDL, HDL and triglycerides. Ideal for adults aged 40+, or 30+ with heart risk factors.",
     subtitle: "Your full cholesterol and heart risk profile",
     description:
       "A lipid panel measures the fats in your blood: total cholesterol, LDL (the 'bad' one), HDL (the 'good' one), and triglycerides. These numbers point to your risk of heart attack and stroke years before symptoms show. Heart disease is Ghana's leading cause of death, and this test is your early warning.",
@@ -101,6 +113,9 @@ const details = {
   },
 
   "liver-function": {
+    seoTitle: "Liver Function Test (LFT) in Ghana",
+    seoDescription:
+      "Measures the enzymes, proteins and bilirubin your liver makes. Ideal for those who drink alcohol or take herbal or long-term medicines.",
     subtitle: "How healthy is your liver?",
     description:
       "A liver function test measures the enzymes, proteins, and bilirubin your liver makes. Your liver handles everything you eat, drink, and breathe, plus every medication you take. It rarely complains until the damage is serious, so testing is the only way to catch problems early.",
@@ -128,6 +143,9 @@ const details = {
   },
 
   "kidney-function": {
+    seoTitle: "Kidney Function Test in Ghana",
+    seoDescription:
+      "Shows how well your kidneys clear waste from your blood. Ideal for those with diabetes, high blood pressure or kidney disease in the family.",
     subtitle: "Are your kidneys keeping up?",
     description:
       "Your kidneys filter about 180 litres of blood every day, clearing waste and balancing your body's water and minerals. A kidney function test shows how well they're doing that job, and it catches problems that build up quietly for years before symptoms show.",
@@ -154,6 +172,9 @@ const details = {
   },
 
   "thyroid-function": {
+    seoTitle: "Thyroid Function Test in Ghana",
+    seoDescription:
+      "Measures the hormones that show how your thyroid is working. Ideal for those with unexplained weight change, lasting tiredness or irregular periods.",
     subtitle: "The gland that controls your metabolism",
     description:
       "Your thyroid is a small butterfly-shaped gland in your neck, yet it controls your metabolism, energy, mood, weight, heart rate, and body temperature. When it's even a little off, everything can feel wrong. This test measures the hormones that tell the full story.",
@@ -170,7 +191,7 @@ const details = {
     ],
     preparation: "No fasting required. Best done in the morning. If you take thyroid medication, do the test before your morning dose.",
     sampleType: "Blood",
-    turnaround: "48-72 hours",
+    turnaround: "24-48 hours",
     faqs: [
       { q: "What are the symptoms of thyroid problems?", a: "When underactive: fatigue, weight gain, feeling cold, constipation, dry skin, thinning hair, low mood. When overactive: weight loss, anxiety, tremors, fast heartbeat, sweating, trouble sleeping. Many people live with mild symptoms for years." },
       { q: "Are thyroid problems treatable?", a: "Yes. An underactive thyroid is treated with a daily tablet, levothyroxine, that replaces the missing hormone. An overactive thyroid has several treatment options. Both are very manageable once diagnosed." },
@@ -179,6 +200,9 @@ const details = {
   },
 
   "urine-re": {
+    seoTitle: "Urine Test (Urine R/E) in Ghana",
+    seoDescription:
+      "Checks your urine for sugar, protein, blood and bacteria. Ideal for those with burning when passing urine, diabetes or high blood pressure.",
     subtitle: "A simple sample that reveals a lot",
     description:
       "A urine routine examination checks your urine for sugar, protein, blood, bacteria, and other markers. It's one of the simplest and cheapest tests in medicine, yet it can reveal kidney disease, urinary tract infections, diabetes spilling into the urine, and more, often before you feel anything.",
@@ -206,6 +230,9 @@ const details = {
   },
 
   "malaria-rdt": {
+    seoTitle: "Malaria Test (RDT) in Ghana",
+    seoDescription:
+      "A rapid test that checks your blood for malaria in 15 to 20 minutes. Ideal for anyone with a fever, chills or headache lasting over a day.",
     subtitle: "Fast, accurate malaria detection",
     description:
       "A malaria rapid diagnostic test picks up malaria parasites in your blood within 15 to 20 minutes. Malaria is still one of the biggest health threats in Ghana, and getting the diagnosis right matters. Treating the wrong infection wastes time and money, and delaying malaria treatment can be dangerous.",
@@ -230,6 +257,9 @@ const details = {
   },
 
   hiv: {
+    seoTitle: "HIV Test in Ghana",
+    seoDescription:
+      "A confidential test for HIV. Results go only to your private dashboard. Ideal for everyone at least once, and before a new relationship.",
     subtitle: "Know your status, fully confidential",
     description:
       "An HIV screening test looks for antibodies and antigens that show HIV infection. Knowing your status puts you in control. If you're negative, you can take steps to stay that way. If you're positive, early treatment means a normal life expectancy. All results are fully confidential and go only to your personal dashboard.",
@@ -254,6 +284,9 @@ const details = {
   },
 
   "hepatitis-b": {
+    seoTitle: "Hepatitis B Test (HBsAg) in Ghana",
+    seoDescription:
+      "The HBsAg test checks for hepatitis B, a virus that attacks the liver. Ideal for anyone never vaccinated against it, and for pregnant women.",
     subtitle: "One of Ghana's most common infections",
     description:
       "Hepatitis B is a viral infection that attacks the liver. Ghana has one of the highest rates in the world. Roughly 1 in 8 Ghanaians carry the virus, most without knowing. It spreads through blood, sex, and from mother to child. The good news is that a vaccine prevents it and monitoring keeps it in check.",
@@ -278,6 +311,9 @@ const details = {
   },
 
   "uric-acid": {
+    seoTitle: "Uric Acid Test in Ghana",
+    seoDescription:
+      "High uric acid can form crystals in your joints and cause gout. Ideal for those with joint pain, kidney stones or high blood pressure.",
     subtitle: "Gout, kidney health, and metabolic stress",
     description:
       "Uric acid is a waste product your body makes when it breaks down purines, which are found in certain foods and in your own cells. Normally your kidneys clear it out, but when it builds up it can form crystals in your joints, causing gout, or damage your kidneys. It also says something about your overall metabolic health.",

@@ -28,7 +28,7 @@ export default function ProductShowcase() {
               </span>
             </h2>
             <p className="text-[17px] leading-[1.7] text-text-secondary font-body mb-8">
-              Book a test in the app, give your sample at home or at a partner lab, and get your results in 48 to 72 hours. A clinician reads every result before you see it. Each one sits next to its normal range with a plain explanation, and next to the readings and habits you track every day.
+              Book a test in the app, give your sample at home or at a partner lab, and get your results in 24 to 48 hours. A clinician reads every result before you see it. Each one sits next to its normal range with a plain explanation, and next to the readings and habits you track every day.
             </p>
           </Reveal>
 

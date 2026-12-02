@@ -2,6 +2,8 @@ import { testPanels } from "./content";
 
 const details = {
   panorama: {
+    seoDescription:
+      "If you have to do one test a year, this is it. Covers all vital body organs and more. Get a full picture of your health in one affordable test.",
     description:
       "The most complete health screening we offer. Panorama checks your blood sugar, heart health, liver, kidneys, blood count, uric acid and more in a single visit. If you do only one lab test this year, make it this one.",
     whoShouldTest: [
@@ -12,7 +14,7 @@ const details = {
     ],
     preparation: "Fast for 8 to 12 hours before the test. Water is fine. A morning appointment works best.",
     sampleType: "Blood + Urine",
-    turnaround: "48-72 hours",
+    turnaround: "24-48 hours",
     testDetails: [
       { name: "Full Blood Count", measures: "Red cells, white cells, platelets, haemoglobin, and more", why: "The base of any health check. Picks up anaemia, infections, and blood disorders." },
       { name: "HbA1c", measures: "3-month blood sugar average", why: "The standard for diabetes screening. One reading tells a three-month story." },
@@ -32,6 +34,8 @@ const details = {
   },
 
   dialics: {
+    seoDescription:
+      "Three tests that show how your body is handling sugar: HbA1c, blood sugar and a urine test. Ideal for those with Pre-Diabetes or Diabetes.",
     description:
       "See how well your body is keeping sugar under control. Good for spotting diabetes early, and just as useful when you already have it and want to know your levels are holding steady.",
     whoShouldTest: [
@@ -55,6 +59,8 @@ const details = {
   },
 
   cardion: {
+    seoDescription:
+      "Five tests linked to heart health: cholesterol, blood sugar, uric acid, CRP and a full blood count. Ideal for adults aged 35+",
     description:
       "The key numbers behind your heart and circulation, cholesterol included. Whether you're checking your risk or living with a heart condition, it shows you exactly where you stand.",
     whoShouldTest: [
@@ -65,7 +71,7 @@ const details = {
     ],
     preparation: "Fast for 8 to 12 hours before the test for the most accurate results. Water is fine.",
     sampleType: "Blood",
-    turnaround: "48-72 hours",
+    turnaround: "24-48 hours",
     testDetails: [
       { name: "Full Blood Count", measures: "Red cells, white cells, platelets, haemoglobin", why: "Anaemia and other blood problems add strain to the heart. This checks the foundation." },
       { name: "Fasting/Random Blood Sugar", measures: "Your blood sugar level", why: "High blood sugar damages blood vessels and raises your heart attack and stroke risk." },
@@ -80,6 +86,8 @@ const details = {
   },
 
   metabolix: {
+    seoDescription:
+      "A routine check of your kidneys, liver, blood count and HbA1c. Ideal for those seeking a general overview of their key body functions.",
     description:
       "An everyday look at the organs doing the heavy lifting: your kidneys, liver, blood and sugar. A dependable routine check, and a simple way to keep tabs on a condition you're already managing.",
     whoShouldTest: [
@@ -90,7 +98,7 @@ const details = {
     ],
     preparation: "Fast for 8 to 12 hours before the test. Water is fine. Take any regular medication as normal.",
     sampleType: "Blood",
-    turnaround: "48-72 hours",
+    turnaround: "24-48 hours",
     testDetails: [
       { name: "Kidney Function", measures: "Creatinine, urea, and electrolytes", why: "Your kidneys filter waste day and night. This checks whether they're keeping up." },
       { name: "Liver Function", measures: "ALT, AST, ALP, bilirubin, albumin, total protein", why: "Catches liver stress from alcohol, medications, fatty liver, or hepatitis." },
@@ -104,6 +112,8 @@ const details = {
   },
 
   privara: {
+    seoDescription:
+      "A confidential check for HIV, syphilis, hepatitis B and C, chlamydia and gonorrhoea. Home sample collection available. Get your results discreetly.",
     description:
       "A confidential screen for the most common sexually transmitted infections. Get tested, or confirm you're in the clear after treatment. Private results, no judgment.",
     whoShouldTest: [
@@ -114,7 +124,7 @@ const details = {
     ],
     preparation: "No fasting or special preparation needed. Walk in any time.",
     sampleType: "Blood + Swab",
-    turnaround: "48-72 hours (HIV rapid result available same day)",
+    turnaround: "24-48 hours (HIV rapid result available same day)",
     testDetails: [
       { name: "HIV", measures: "HIV-1 and HIV-2 antibodies and antigens", why: "Finding it early means starting treatment early, and with today's medicine, a normal life expectancy." },
       { name: "Syphilis (VDRL)", measures: "Antibodies to the syphilis bacterium", why: "Syphilis treats easily with antibiotics when caught early, but it's dangerous if left alone." },
@@ -132,6 +142,8 @@ const details = {
   },
 
   alpha: {
+    seoDescription:
+      "An affordable men's health check with PSA, testosterone, cholesterol, HbA1c, blood count and more. Ideal for men aged 30+",
     description:
       "A full men's screen across prostate, hormones, heart and general wellbeing. Made to catch problems early and to help you stay on top of any you're already treating.",
     whoShouldTest: [
@@ -142,7 +154,7 @@ const details = {
     ],
     preparation: "Fast for 8 to 12 hours before the test. Avoid hard exercise and ejaculation for 24 hours beforehand, since both can affect PSA accuracy.",
     sampleType: "Blood + Urine",
-    turnaround: "48-72 hours",
+    turnaround: "24-48 hours",
     testDetails: [
       { name: "PSA", measures: "Prostate-Specific Antigen level", why: "The standard screening marker for prostate health. A raised PSA calls for a closer look, and catching trouble early saves lives." },
       { name: "Testosterone", measures: "Total testosterone level", why: "Drives energy, muscle, mood, and libido. Low testosterone is common after 40 and very treatable." },
@@ -161,6 +173,8 @@ const details = {
   },
 
   empress: {
+    seoDescription:
+      "A women's health check with thyroid, HbA1c, cholesterol, calcium, blood count and urine tests. Ideal for women aged 30+",
     description:
       "A full women's screen across hormones, thyroid, blood health and general wellbeing, whether you're staying ahead of issues or managing ones you already know about.",
     whoShouldTest: [
@@ -171,7 +185,7 @@ const details = {
     ],
     preparation: "Fast for 8 to 12 hours for the most accurate cholesterol reading. Water is fine.",
     sampleType: "Blood + Urine",
-    turnaround: "48-72 hours",
+    turnaround: "24-48 hours",
     testDetails: [
       { name: "Full Blood Count", measures: "Red cells, white cells, platelets, haemoglobin", why: "Picks up anaemia, which is common in women, along with infections and blood disorders." },
       { name: "HbA1c", measures: "3-month blood sugar average", why: "Catches diabetes and pre-diabetes, and tracks control if you already have it." },
@@ -187,6 +201,8 @@ const details = {
   },
 
   spark: {
+    seoDescription:
+      "A fertility check for couples with hormone tests, a pelvic ultrasound and sperm analysis. Ideal for couples trying for a child.",
     description:
       "A fertility check for couples, covering the hormones and reproductive markers that matter when you're trying to conceive or tracking treatment along the way.",
     whoShouldTest: [
@@ -197,7 +213,7 @@ const details = {
     ],
     preparation: "Preparation varies by test. For sperm analysis, 2 to 5 days without ejaculation is recommended. Your clinician will time the female hormone tests to the right point in the cycle.",
     sampleType: "Blood + Semen + Ultrasound",
-    turnaround: "48-72 hours (ultrasound reviewed same day)",
+    turnaround: "24-48 hours (ultrasound reviewed same day)",
     testDetails: [
       { name: "Thyroid Function", measures: "TSH, Free T3, Free T4", why: "Thyroid imbalance is a common and treatable cause of trouble conceiving and of irregular cycles." },
       { name: "Progesterone", measures: "Progesterone hormone level", why: "Confirms whether ovulation happened and supports early pregnancy. Low progesterone is a common cause of cycle problems." },
@@ -212,6 +228,8 @@ const details = {
   },
 
   shield: {
+    seoDescription:
+      "Tests for malaria and typhoid, plus a full blood count and CRP for signs of inflammation. Ideal for checking common diseases in Ghana.",
     description:
       "A quick check for the common infections that leave you feeling unwell, like malaria and typhoid, along with your blood count and inflammation markers, so you know what's going on and get treated fast.",
     whoShouldTest: [

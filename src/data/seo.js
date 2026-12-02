@@ -6,11 +6,11 @@
 // registry, which statically imports all 67 post files (~1.2MB of prose). Import
 // ./seo-static.js instead; <Seo> reads that, and the two blog pages build their
 // own entries from ./blog/article-seo.js using the article they already hold.
-import { STATIC_ROUTE_SEO, SITE_URL, DEFAULT_OG_IMAGE, SITE_LASTMOD } from "./seo-static.js";
+import { HOME_SEO, STATIC_ROUTE_SEO, SITE_URL, DEFAULT_OG_IMAGE, SITE_LASTMOD } from "./seo-static.js";
 import { ARTICLES } from "./blog/index.js";
 import { blogRouteSeo, blogIndexSeo } from "./blog/article-seo.js";
 
-export { SITE_URL, DEFAULT_OG_IMAGE, SITE_LASTMOD };
+export { HOME_SEO, SITE_URL, DEFAULT_OG_IMAGE, SITE_LASTMOD };
 
 // Blog routes are derived entirely from the article registry. Each post becomes a
 // prerendered /blog/<slug> page carrying Article + BreadcrumbList (+ FAQPage when

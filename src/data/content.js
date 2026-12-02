@@ -140,9 +140,9 @@ export const singleTests = [
 ];
 
 export const heroStats = [
-  { value: "127", label: "Health indicators" },
+  { value: "69", label: "Health indicators" },
   { value: "Home", label: "Or lab collection" },
-  { value: "48-72h", label: "Results" },
+  { value: "24-48h", label: "Results" },
 ];
 
 export const trustedPartners = ["Lab Access Ghana", "M&G Medical Lab", "Paystack"];
@@ -165,7 +165,7 @@ export const conditions2 = [
 export const howItWorksSteps = [
   { num: "01", icon: "FlaskConical", title: "Book a test", desc: "Choose a single test, a package, or a condition program in the app or on the web. Pay with Mobile Money or card." },
   { num: "02", icon: "Home", title: "Get Tested", desc: "Visit a partner lab or book home sample collection anywhere in Ghana. It takes about 15 minutes." },
-  { num: "03", icon: "BarChart3", title: "Understand Your Results", desc: "A clinician reads your results and they arrive in the app within 48 to 72 hours, each one explained in plain language." },
+  { num: "03", icon: "BarChart3", title: "Understand Your Results", desc: "A clinician reads your results and they arrive in the app within 24 to 48 hours, each one explained in plain language." },
   { num: "04", icon: "HeartPulse", title: "Keep Going Every Day", desc: "Track the food, readings, medicines and activity that move those numbers, then retest to see what changed." },
 ];
 
@@ -354,7 +354,7 @@ export const testCategories = [
 ];
 
 export const comparisonRows = [
-  { feature: "127 health indicators in one visit", bh: true, hosp: false },
+  { feature: "69 health indicators in one visit", bh: true, hosp: false },
   { feature: "Home sample collection", bh: true, hosp: false },
   { feature: "Plain-language explanations", bh: true, hosp: false },
   { feature: "Detect and prevent diseases", bh: true, hosp: false },
@@ -644,7 +644,7 @@ export const faqs = [
   { q: "Is the BetterHealth app free?", a: "Yes. Food logging, home readings, medicine reminders, activity, period and mood tracking, meal plans and challenges are free. You pay only for the lab tests you book. The app is in beta on iPhone and Android, and you can join the beta from our Download App page." },
   { q: "How does home sample collection work?", a: "A certified phlebotomist from our partner Lab Access Ghana comes to your home at your scheduled time. The process takes about 15 minutes. You\u2019ll receive a confirmation SMS with your collector\u2019s name and estimated arrival time." },
   { q: "How do I pay?", a: "We accept Mobile Money (MTN MoMo, Vodafone Cash, AirtelTigo Money), debit/credit cards, and bank transfers. All payments are processed securely through Paystack, Ghana\u2019s leading payment platform." },
-  { q: "How long until I get my results?", a: "Most results are available within 48 to 72 hours after your sample is collected. You\u2019ll receive an SMS and email notification when your results are ready to view in your health dashboard." },
+  { q: "How long until I get my results?", a: "Most results are available within 24 to 48 hours after your sample is collected. You\u2019ll receive an SMS and email notification when your results are ready to view in your health dashboard." },
   { q: "Is my health data private and secure?", a: "Yes. BetterHealth Africa is certified by the Ghana Data Protection Commission (GDPC) under the Data Protection Act, 2012 (Act 843). You can verify our certification at https://app.dataprotection.org.gh/company/dpdZwcRth19j7oQFxmwoDj1ELCOABE. Your data is encrypted at rest and in transit. Only you and the healthcare providers you authorize can access your results. We never sell your data." },
   { q: "Do I need a doctor\u2019s referral?", a: "No referral needed. BetterHealth Africa is a direct-to-consumer health platform. You can choose a single test, a focused panel, or a condition program and book independently." },
   { q: "What if my results show something concerning?", a: "Our platform flags results outside the normal range. For critical findings, you\u2019ll receive an immediate notification. We recommend discussing concerning results with a healthcare provider. When you book a test you can add a call with a doctor to talk it through." },
@@ -658,7 +658,7 @@ export const founderStory = [
 ];
 
 export const footerColumns = [
-  { title: "Product", links: ["Download App", "Tests", "How It Works", "What We Test", "Stories", "Blog"] },
+  { title: "Product", links: ["Download App", "Tests", "How It Works", "What We Test", "Road to Remission", "Free Guides", "Free Tools", "Stories", "Blog"] },
   { title: "Partners", links: ["For Doctors", "For Nutritionists", "For Labs", "Foundation"] },
   { title: "Company", links: ["About Us", "Careers", "FAQ", "Contact", "WhatsApp", "Privacy Policy", "Terms of Service"] },
 ];
@@ -706,7 +706,7 @@ export const howItWorksPage = {
     proofPoints: [
       "Partner labs",
       "Doctor-reviewed results",
-      "Results in 48 to 72 hours",
+      "Results in 24 to 48 hours",
       "GDPC data protection",
     ],
   },
@@ -752,7 +752,7 @@ export const howItWorksPage = {
       heading: "See what your numbers mean",
       body: "Your dashboard does more than show a lab report. It explains your numbers, highlights what may need attention, and gives you doctor-reviewed context so you can understand what is happening inside your body.",
       expects: [
-        "Results are usually ready within 48 to 72 hours",
+        "Results are usually ready within 24 to 48 hours",
         "Get notified the moment your dashboard is ready",
         "See your health indicators grouped by body system where relevant",
         "Understand your value, reference range, status, and explanation",
@@ -809,7 +809,7 @@ export const howItWorksPage = {
 export const whatWeTestPage = {
   hero: {
     eyebrow: "Health intelligence starts with the right health indicators",
-    headline: "127 health indicators. 17 body systems. One clear picture.",
+    headline: "69 health indicators. 8 body systems. One clear picture.",
     subheadline: "BetterHealth tests the markers behind blood sugar, heart risk, liver, kidneys, hormones, fertility, nutrition, blood health, urine, stool, and more. Every result is explained in plain language and can be tracked over time.",
     cta: "Book a test",
     intro: "Start with the concern on your mind, then choose the test or panel that fits. If a number needs ongoing attention, you can book another check when it is time to follow the trend.",
@@ -1344,7 +1344,7 @@ export const faqSections = [
     items: [
       {
         q: "What is BetterHealth?",
-        a: "BetterHealth is a health app for iPhone and Android, built in Ghana. Use it every day to log your food (including Ghanaian dishes), record blood pressure, blood sugar and weight, get medicine reminders, and track your steps, workouts, period and mood. When you need a lab test, book it in the app. We partner with accredited labs in Ghana, and your results arrive in the app within 48 to 72 hours after a clinician has read them.",
+        a: "BetterHealth is a health app for iPhone and Android, built in Ghana. Use it every day to log your food (including Ghanaian dishes), record blood pressure, blood sugar and weight, get medicine reminders, and track your steps, workouts, period and mood. When you need a lab test, book it in the app. We partner with accredited labs in Ghana, and your results arrive in the app within 24 to 48 hours after a clinician has read them.",
       },
       {
         q: "Who is BetterHealth for?",
@@ -1369,7 +1369,7 @@ export const faqSections = [
     items: [
       {
         q: "How does the blood test work?",
-        a: "After you choose a test or panel, you book collection at one of our partner labs or at home where available. A certified phlebotomist draws a small blood sample, usually about 15 to 25 mL across 3 to 5 tubes. The sample goes to the lab, gets processed, and your results appear in your dashboard within 48 to 72 hours.",
+        a: "After you choose a test or panel, you book collection at one of our partner labs or at home where available. A certified phlebotomist draws a small blood sample, usually about 15 to 25 mL across 3 to 5 tubes. The sample goes to the lab, gets processed, and your results appear in your dashboard within 24 to 48 hours.",
       },
       {
         q: "Can I get my blood drawn at home?",
@@ -1402,7 +1402,7 @@ export const faqSections = [
     items: [
       {
         q: "How long until I get my results?",
-        a: "Most results are available within 48 to 72 hours after your sample is collected. You will get an SMS and email notification when your results are ready.",
+        a: "Most results are available within 24 to 48 hours after your sample is collected. You will get an SMS and email notification when your results are ready.",
       },
       {
         q: "How do I access my results?",

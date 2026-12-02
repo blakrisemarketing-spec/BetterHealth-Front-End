@@ -443,8 +443,8 @@ export const SESSIONS_LABEL = "Invite me to a free online information session";
 
 /** SEO strings. Plain text only: this object is read by vite.config.js. */
 export const ROAD_TO_REMISSION_SEO = {
-  title: "Road to Remission 2027: a 90-day sugar and blood pressure programme in Accra | BetterHealth Africa",
+  title: "Road to Remission 2027 | Diabetes & Hypertension Programme",
   description:
-    "A 13-week programme in Greater Accra for those diagnosed with Pre-Diabetes, Diabetes and/or Hypertension. 40 slots only, starting 18 January 2027. GHS 2,750 for one person, or GHS 5,000 for couples.",
+    "A 13-week programme in Greater Accra for people diagnosed with pre-diabetes, type 2 diabetes or hypertension. 40 slots only. Starts 18 January 2027.",
   imageAlt: "A morning walking group on a quiet road in Accra",
 };

@@ -20,8 +20,8 @@ const proofPoints = [
   },
   {
     icon: Clock3,
-    title: "Results in 48 to 72 hours",
-    body: "Most results are ready within 48 to 72 hours after sample collection.",
+    title: "Results in 24 to 48 hours",
+    body: "Most results are ready within 24 to 48 hours after sample collection.",
   },
   {
     icon: ShieldCheck,

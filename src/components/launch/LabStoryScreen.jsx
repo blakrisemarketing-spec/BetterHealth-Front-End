@@ -94,7 +94,7 @@ function BookScreen() {
         >
           Book test
         </motion.div>
-        <p className="text-center text-[11px] font-medium mt-2.5" style={{ color: C.muted }}>Results in 48 to 72 hours</p>
+        <p className="text-center text-[11px] font-medium mt-2.5" style={{ color: C.muted }}>Results in 24 to 48 hours</p>
       </div>
 
       {/* finger tap */}
@@ -245,7 +245,7 @@ const SCREENS = [BookScreen, CollectScreen, TrendScreen];
 export default function LabStoryScreen({ step }) {
   const Screen = SCREENS[step];
   return (
-    <div className="absolute inset-0" style={{ background: C.ground, fontFamily: "Quicksand, var(--font-sans, ui-sans-serif), system-ui, sans-serif" }}>
+    <div data-no-prerender className="absolute inset-0" style={{ background: C.ground, fontFamily: "Quicksand, var(--font-sans, ui-sans-serif), system-ui, sans-serif" }}>
       <AnimatePresence initial={false}>
         <Screen key={step} />
       </AnimatePresence>
