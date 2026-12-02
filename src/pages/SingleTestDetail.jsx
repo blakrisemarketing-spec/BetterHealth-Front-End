@@ -1,7 +1,7 @@
 import { useParams, Link } from "react-router-dom";
-import { Helmet } from "react-helmet-async";
 import { ArrowRight, ArrowLeft, Check, Clock, Droplets, ChevronDown, ChevronUp } from "lucide-react";
 import { useState } from "react";
+import Seo from "../components/Seo";
 import Nav from "../components/Nav";
 import Footer from "../components/Footer";
 import Reveal from "../components/ui/Reveal";
@@ -9,7 +9,7 @@ import GradientOrb from "../components/ui/GradientOrb";
 import { getSingleTestDetail } from "../data/single-test-details";
 import { joinUrl } from "../lib/app-links";
 import { testCode } from "../data/app-catalogue";
-import { SITE_URL, DEFAULT_OG_IMAGE } from "../data/seo-static";
+import { seoWithPrice } from "../data/seo-static";
 import {
   usePricingCatalogue,
   withBackendPanelPrices,
@@ -22,15 +22,15 @@ function FaqItem({ q, a }) {
     <div className="border-b border-border last:border-b-0">
       <button
         type="button"
+        aria-expanded={open}
         onClick={() => setOpen((v) => !v)}
         className="w-full flex items-center justify-between py-4 px-1 text-left cursor-pointer bg-transparent"
       >
         <span className="text-[15px] font-semibold text-text-primary pr-4">{q}</span>
         {open ? <ChevronUp size={18} className="text-text-muted shrink-0" /> : <ChevronDown size={18} className="text-text-muted shrink-0" />}
       </button>
-      {open && (
-        <p className="text-[14px] text-text-secondary leading-relaxed pb-4 px-1">{a}</p>
-      )}
+      {/* Hidden, not removed, so search engines can read the answer. */}
+      <p hidden={!open} className="text-[14px] text-text-secondary leading-relaxed pb-4 px-1">{a}</p>
     </div>
   );
 }
@@ -57,67 +57,14 @@ export default function SingleTestDetailPage() {
     );
   }
 
-  const pageTitle = `${test.name}: ${test.subtitle} | BetterHealth Africa`;
-  const pageDesc = test.description;
   const includedInPanels = withBackendPanelPrices(test.includedInPanels || [], backendPrices);
-  // Trailing slash matches what LiteSpeed serves as 200 (the no-slash form
-  // 301-redirects), keeping canonical/og:url off a redirect — same as pageUrl().
-  const pageUrl = `${SITE_URL}/test/${test.slug}/`;
 
-  const jsonld = {
-    "@context": "https://schema.org",
-    "@type": "MedicalTest",
-    name: test.name,
-    description: test.description,
-    url: pageUrl,
-    provider: {
-      "@type": "MedicalOrganization",
-      name: "BetterHealth Africa",
-      url: SITE_URL,
-    },
-    offers: {
-      "@type": "Offer",
-      priceCurrency: "GHS",
-      price: test.price.replace(/[^\d.]/g, ""),
-      url: pageUrl,
-      availability: "https://schema.org/InStock",
-    },
-  };
-
-  const faqJsonld = test.faqs?.length
-    ? {
-        "@context": "https://schema.org",
-        "@type": "FAQPage",
-        mainEntity: test.faqs.map((f) => ({
-          "@type": "Question",
-          name: f.q,
-          acceptedAnswer: { "@type": "Answer", text: f.a },
-        })),
-      }
-    : null;
+  const route = `test/${test.slug}`;
 
   return (
     <div className="bg-base min-h-screen overflow-x-hidden">
-      <Helmet>
-        <title>{pageTitle}</title>
-        <meta name="description" content={pageDesc} />
-        <link rel="canonical" href={pageUrl} />
-        <meta property="og:type" content="website" />
-        <meta property="og:url" content={pageUrl} />
-        <meta property="og:title" content={pageTitle} />
-        <meta property="og:description" content={pageDesc} />
-        <meta property="og:image" content={DEFAULT_OG_IMAGE} />
-        <meta property="og:image:alt" content={pageTitle} />
-        <meta property="og:site_name" content="BetterHealth Africa" />
-        <meta property="twitter:card" content="summary_large_image" />
-        <meta property="twitter:title" content={pageTitle} />
-        <meta property="twitter:description" content={pageDesc} />
-        <meta property="twitter:image" content={DEFAULT_OG_IMAGE} />
-        <script type="application/ld+json">{JSON.stringify(jsonld)}</script>
-        {faqJsonld && (
-          <script type="application/ld+json">{JSON.stringify(faqJsonld)}</script>
-        )}
-      </Helmet>
+      {/* The price can be fresher than the one baked at build time. */}
+      <Seo route={route} seo={seoWithPrice(route, test.price)} />
       <Nav />
       <main>
 

@@ -2,6 +2,8 @@ import { testPanels } from "./content";
 
 const details = {
   panorama: {
+    seoDescription:
+      "If you have to do one test a year, this is it. Covers all vital body organs and more. Get a full picture of your health in one affordable test.",
     description:
       "The most complete health screening we offer. Panorama checks your blood sugar, heart health, liver, kidneys, blood count, uric acid and more in a single visit. If you do only one lab test this year, make it this one.",
     whoShouldTest: [
@@ -32,6 +34,8 @@ const details = {
   },
 
   dialics: {
+    seoDescription:
+      "Three tests that show how your body is handling sugar: HbA1c, blood sugar and a urine test. Ideal for those with Pre-Diabetes or Diabetes.",
     description:
       "See how well your body is keeping sugar under control. Good for spotting diabetes early, and just as useful when you already have it and want to know your levels are holding steady.",
     whoShouldTest: [
@@ -55,6 +59,8 @@ const details = {
   },
 
   cardion: {
+    seoDescription:
+      "Five tests linked to heart health: cholesterol, blood sugar, uric acid, CRP and a full blood count. Ideal for adults aged 35+",
     description:
       "The key numbers behind your heart and circulation, cholesterol included. Whether you're checking your risk or living with a heart condition, it shows you exactly where you stand.",
     whoShouldTest: [
@@ -80,6 +86,8 @@ const details = {
   },
 
   metabolix: {
+    seoDescription:
+      "A routine check of your kidneys, liver, blood count and HbA1c. Ideal for those seeking a general overview of their key body functions.",
     description:
       "An everyday look at the organs doing the heavy lifting: your kidneys, liver, blood and sugar. A dependable routine check, and a simple way to keep tabs on a condition you're already managing.",
     whoShouldTest: [
@@ -104,6 +112,8 @@ const details = {
   },
 
   privara: {
+    seoDescription:
+      "A confidential check for HIV, syphilis, hepatitis B and C, chlamydia and gonorrhoea. Home sample collection available. Get your results discreetly.",
     description:
       "A confidential screen for the most common sexually transmitted infections. Get tested, or confirm you're in the clear after treatment. Private results, no judgment.",
     whoShouldTest: [
@@ -132,6 +142,8 @@ const details = {
   },
 
   alpha: {
+    seoDescription:
+      "An affordable men's health check with PSA, testosterone, cholesterol, HbA1c, blood count and more. Ideal for men aged 30+",
     description:
       "A full men's screen across prostate, hormones, heart and general wellbeing. Made to catch problems early and to help you stay on top of any you're already treating.",
     whoShouldTest: [
@@ -161,6 +173,8 @@ const details = {
   },
 
   empress: {
+    seoDescription:
+      "A women's health check with thyroid, HbA1c, cholesterol, calcium, blood count and urine tests. Ideal for women aged 30+",
     description:
       "A full women's screen across hormones, thyroid, blood health and general wellbeing, whether you're staying ahead of issues or managing ones you already know about.",
     whoShouldTest: [
@@ -187,6 +201,8 @@ const details = {
   },
 
   spark: {
+    seoDescription:
+      "A fertility check for couples with hormone tests, a pelvic ultrasound and sperm analysis. Ideal for couples trying for a child.",
     description:
       "A fertility check for couples, covering the hormones and reproductive markers that matter when you're trying to conceive or tracking treatment along the way.",
     whoShouldTest: [
@@ -212,6 +228,8 @@ const details = {
   },
 
   shield: {
+    seoDescription:
+      "Tests for malaria and typhoid, plus a full blood count and CRP for signs of inflammation. Ideal for checking common diseases in Ghana.",
     description:
       "A quick check for the common infections that leave you feeling unwell, like malaria and typhoid, along with your blood count and inflammation markers, so you know what's going on and get treated fast.",
     whoShouldTest: [

@@ -10,7 +10,7 @@ import {
   getFaqPageSchema,
   pageUrl,
 } from "../../components/structured-data.js";
-import { SITE_URL, DEFAULT_OG_IMAGE } from "../seo-static.js";
+import { SITE_URL, DEFAULT_OG_IMAGE, ogCard } from "../seo-static.js";
 
 // FAQ blocks an article opts into, used for FAQPage rich results.
 export function articleFaqItems(article) {
@@ -47,8 +47,9 @@ export function blogRouteSeo(article) {
   return {
     title: `${article.title} | BetterHealth Africa`,
     description: article.description,
-    image: article.image ? `${SITE_URL}${article.image}` : DEFAULT_OG_IMAGE,
-    imageAlt: article.imageAlt || article.title,
+    image: ogCard(`blog/${article.slug}`) ||
+      (article.image ? `${SITE_URL}${article.image}` : DEFAULT_OG_IMAGE),
+    imageAlt: ogCard(`blog/${article.slug}`) ? article.title : article.imageAlt || article.title,
     ogType: "article",
     lastmod: article.dateModified || article.datePublished,
     jsonld,

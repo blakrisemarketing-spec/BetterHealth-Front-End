@@ -245,7 +245,7 @@ const SCREENS = [BookScreen, CollectScreen, TrendScreen];
 export default function LabStoryScreen({ step }) {
   const Screen = SCREENS[step];
   return (
-    <div className="absolute inset-0" style={{ background: C.ground, fontFamily: "Quicksand, var(--font-sans, ui-sans-serif), system-ui, sans-serif" }}>
+    <div data-no-prerender className="absolute inset-0" style={{ background: C.ground, fontFamily: "Quicksand, var(--font-sans, ui-sans-serif), system-ui, sans-serif" }}>
       <AnimatePresence initial={false}>
         <Screen key={step} />
       </AnimatePresence>

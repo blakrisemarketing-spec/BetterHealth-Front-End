@@ -1,3 +1,5 @@
+import { APP_STORE_URL, PLAY_STORE_URL } from "../data/app.js";
+
 export const SITE_URL = "https://www.betterhealth.africa";
 export const ORGANIZATION_ID = `${SITE_URL}/#organization`;
 export const WEBSITE_ID = `${SITE_URL}/#website`;
@@ -28,7 +30,7 @@ export function getOrganizationSchema() {
     url: SITE_URL,
     logo: `${SITE_URL}/favicon-512x512.png`,
     description:
-      "BetterHealth Africa is Ghana's first health intelligence platform, helping people book lab tests, understand doctor-reviewed results, and track health indicators over time.",
+      "BetterHealth Africa is a health company in Ghana. Its app helps people log local meals, track blood pressure and blood sugar, and book lab tests.",
     areaServed: {
       "@type": "Country",
       name: "Ghana",
@@ -55,6 +57,27 @@ export function getOrganizationSchema() {
       "https://www.x.com/BetterHealthAfrica",
       "https://www.tiktok.com/@betterhealth.africa",
     ],
+  };
+}
+
+// The mobile app. No rating or review count: we have none to show, and Google
+// treats invented ones as spam. Each store link appears once it is set.
+export function getAppSchema() {
+  const stores = [APP_STORE_URL, PLAY_STORE_URL].filter(Boolean);
+  return {
+    "@context": "https://schema.org",
+    "@type": "MobileApplication",
+    "@id": `${SITE_URL}/#app`,
+    name: "BetterHealth",
+    url: pageUrl("download-app"),
+    description:
+      "A free health app built in Ghana for logging local meals, tracking blood pressure and blood sugar, medicine reminders and booking lab tests.",
+    operatingSystem: "Android, iOS",
+    applicationCategory: "HealthApplication",
+    isAccessibleForFree: true,
+    offers: { "@type": "Offer", price: "0", priceCurrency: "GHS" },
+    publisher: { "@id": ORGANIZATION_ID },
+    ...(stores.length ? { sameAs: stores } : { creativeWorkStatus: "Beta" }),
   };
 }
 

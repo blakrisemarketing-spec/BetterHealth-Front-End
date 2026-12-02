@@ -34,20 +34,20 @@ function FaqItem({ q, a }) {
     <div className="border-b border-border last:border-b-0">
       <button
         type="button"
+        aria-expanded={open}
         onClick={() => setOpen((v) => !v)}
         className="w-full flex items-center justify-between py-4 px-1 text-left cursor-pointer bg-transparent border-0"
       >
         <span className="text-[15px] font-semibold text-text-primary pr-4">{q}</span>
         {open ? <ChevronUp size={18} className="text-text-muted shrink-0" /> : <ChevronDown size={18} className="text-text-muted shrink-0" />}
       </button>
-      {open && (
-        <p className="text-[14px] text-text-secondary leading-relaxed pb-4 px-1">
-          {a}{" "}
-          {q.startsWith("Do you sell") && (
-            <Link to="/privacy" className="text-primary font-semibold">Read the privacy policy</Link>
-          )}
-        </p>
-      )}
+      {/* Hidden, not removed, so search engines can read the answer. */}
+      <p hidden={!open} className="text-[14px] text-text-secondary leading-relaxed pb-4 px-1">
+        {a}{" "}
+        {q.startsWith("Do you sell") && (
+          <Link to="/privacy" className="text-primary font-semibold">Read the privacy policy</Link>
+        )}
+      </p>
     </div>
   );
 }

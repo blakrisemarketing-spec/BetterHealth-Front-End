@@ -1,6 +1,7 @@
 import { useEffect, useMemo } from "react";
 import { Helmet } from "react-helmet-async";
 import { useLocation, useNavigate } from "react-router-dom";
+import Seo from "../components/Seo";
 import Nav from "../components/Nav";
 import Footer from "../components/Footer";
 import LaunchHero from "../components/launch/LaunchHero";
@@ -60,9 +61,8 @@ export default function Home() {
 
   return (
     <div data-look={variant.look} className="bg-l-bg text-l-ink min-h-screen overflow-x-hidden">
+      <Seo route="" />
       <Helmet>
-        <title>BetterHealth Africa | Your Everyday Health App, With Lab Tests Built In</title>
-        <meta name="description" content="The BetterHealth app for iPhone and Android: log Ghanaian meals by photo, track blood pressure and blood sugar, get medicine reminders, and book lab tests with results a clinician has read." />
         <meta name="theme-color" content={variant.look === "dark" ? "#0C110F" : "#FFFFFF"} />
       </Helmet>
       <Nav />

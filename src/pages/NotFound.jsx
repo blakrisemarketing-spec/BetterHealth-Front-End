@@ -1,15 +1,18 @@
 import { Link } from "react-router-dom";
-import { Helmet } from "react-helmet-async";
+import Seo from "../components/Seo";
 import Nav from "../components/Nav";
 import Footer from "../components/Footer";
+
+const NOT_FOUND_SEO = {
+  title: "Page Not Found | BetterHealth Africa",
+  description: "The page you are looking for does not exist or has been moved.",
+  noindex: true,
+};
 
 export default function NotFoundPage() {
   return (
     <div className="bg-base min-h-screen overflow-x-hidden">
-      <Helmet>
-        <title>Page Not Found | BetterHealth Africa</title>
-        <meta name="description" content="The page you are looking for does not exist. Head back to BetterHealth Africa to explore comprehensive health screening in Ghana." />
-      </Helmet>
+      <Seo seo={NOT_FOUND_SEO} />
       <Nav />
       <section className="min-h-[60vh] flex items-center justify-center pt-[80px] md:pt-[120px] pb-20 px-6">
         <div className="text-center max-w-[480px]">

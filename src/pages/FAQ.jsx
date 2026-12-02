@@ -1,11 +1,12 @@
 import Seo from "../components/Seo";
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion } from "framer-motion";
 import { ChevronDown, MessageCircle, Mail, Phone, ArrowRight } from "lucide-react";
 import Nav from "../components/Nav";
 import Footer from "../components/Footer";
 import PagePhoto from "../components/ui/PagePhoto";
+import Collapse from "../components/ui/Collapse";
 import Reveal from "../components/ui/Reveal";
 import GradientOrb from "../components/ui/GradientOrb";
 import { faqSections as FAQ_SECTIONS } from "../data/content";
@@ -16,6 +17,8 @@ function FaqItem({ item }) {
   return (
     <div className="border border-border rounded-card overflow-hidden">
       <button
+        type="button"
+        aria-expanded={open}
         onClick={() => setOpen(!open)}
         className="w-full flex items-center justify-between gap-4 px-6 py-4 text-left bg-white hover:bg-section-alt transition-colors"
       >
@@ -28,21 +31,11 @@ function FaqItem({ item }) {
           <ChevronDown size={16} className="text-text-muted" />
         </motion.span>
       </button>
-      <AnimatePresence>
-        {open && (
-          <motion.div
-            initial={{ height: 0, opacity: 0 }}
-            animate={{ height: "auto", opacity: 1 }}
-            exit={{ height: 0, opacity: 0 }}
-            transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
-            className="overflow-hidden"
-          >
-            <p className="px-6 py-5 text-[14px] text-text-secondary leading-relaxed border-t border-border/50 bg-section-alt whitespace-pre-line">
-              {item.a}
-            </p>
-          </motion.div>
-        )}
-      </AnimatePresence>
+      <Collapse open={open} duration={0.3}>
+        <p className="px-6 py-5 text-[14px] text-text-secondary leading-relaxed border-t border-border/50 bg-section-alt whitespace-pre-line">
+          {item.a}
+        </p>
+      </Collapse>
     </div>
   );
 }

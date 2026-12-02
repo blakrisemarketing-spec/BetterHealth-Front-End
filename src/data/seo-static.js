@@ -8,6 +8,7 @@
 // uses index.html directly.
 import { faqSections, testPanels, singleTests } from "./content.js";
 import {
+  getAppSchema,
   getMedicalWebPageSchema,
   getBreadcrumbSchema,
   pageUrl,
@@ -18,15 +19,28 @@ import { GUIDES } from "./guides/index.js";
 import { TOOLS } from "./tools/index.js";
 import { getTestDetail } from "./test-details.js";
 import { getSingleTestDetail } from "./single-test-details.js";
-import { SINGLE_TEST_CODES } from "./app-catalogue.js";
+import { PANEL_CODES, SINGLE_TEST_CODES } from "./app-catalogue.js";
 import pricingSnapshot from "./pricing-snapshot.json";
+import ogCards from "./og-images.json";
 
 export const SITE_URL = "https://www.betterhealth.africa";
 export const DEFAULT_OG_IMAGE = `${SITE_URL}/og-image.png`;
+
+// Each page's own 1200x630 link-preview card, rendered from its built H1 by
+// scripts/build-og-images.py. A route missing from og-images.json (a page added
+// since the script last ran) falls back to DEFAULT_OG_IMAGE. A page that sets
+// `keepImage: true` keeps its own hand-made `image`.
+const OG_CARD_ROUTES = new Set(ogCards.routes);
+export function ogCard(route) {
+  if (!OG_CARD_ROUTES.has(route)) return null;
+  return `${SITE_URL}/og/${route ? route.replaceAll("/", "--") : "home"}.jpg`;
+}
 // Stable lastmod for static pages so the sitemap doesn't churn every build.
 // Bump when the marketing pages get a meaningful content update. Blog routes
-// carry their own per-article dateModified instead.
-export const SITE_LASTMOD = "2026-06-20";
+// carry their own per-article dateModified instead, and a page can set its own
+// `lastmod`. The legal pages use the date their page file last changed in git,
+// which is not the date printed on the page.
+export const SITE_LASTMOD = "2026-12-01";
 
 // FAQ rich-results schema — built from the same Q&A the /faq page renders, so the
 // structured data always matches the visible content (a Google requirement).
@@ -86,11 +100,9 @@ const shortName = (title) => title.split(/[—|]/)[0].trim();
 
 // Panel detail pages (/book-tests/<slug>). Without a prerendered file the
 // LiteSpeed SPA fallback serves these with a 404 status, which Meta rejects as
-// an ad destination. Title, description and JSON-LD mirror what
-// src/pages/TestDetail.jsx renders through Helmet (MedicalTest with the static
-// offer price, plus FAQPage when the panel has FAQs), so the static <head> and
-// the live one agree. Prices here are the content.js fallbacks; the page swaps
-// in the live catalogue price after hydration, as it does for the price copy.
+// an ad destination. src/pages/TestDetail.jsx renders this same entry, with the
+// live price swapped in (seoWithPrice below). The price here is the baked
+// snapshot, which is also what the page shows first.
 const PANEL_ROUTE_SEO = Object.fromEntries(
   testPanels.flatMap((base) => {
     const panel = getTestDetail(base.slug);
@@ -115,7 +127,10 @@ const PANEL_ROUTE_SEO = Object.fromEntries(
           offers: {
             "@type": "Offer",
             priceCurrency: "GHS",
-            price: String(panel.price).replace(/[^\d.]/g, ""),
+            price: String(
+              pricingSnapshot.panelsByCode?.[PANEL_CODES[panel.slug] || panel.slug]?.amount ??
+                panel.price,
+            ).replace(/[^\d.]/g, ""),
             url,
             availability: "https://schema.org/InStock",
           },
@@ -140,7 +155,7 @@ const PANEL_ROUTE_SEO = Object.fromEntries(
         { name: `${panel.displayName} (${panel.name})`, url },
       ]),
     ];
-    return [[route, { title, description: panel.description, image: DEFAULT_OG_IMAGE, jsonld }]];
+    return [[route, { title, description: panel.seoDescription || panel.description, image: DEFAULT_OG_IMAGE, jsonld }]];
   }),
 );
 
@@ -148,12 +163,8 @@ const PANEL_ROUTE_SEO = Object.fromEntries(
 // above, on the other half of the catalogue: without a prerendered file the
 // LiteSpeed rewrite in public/.htaccess returns a real 404 for these URLs, so
 // crawlers, social scrapers and ad reviewers see a 404 even though React still
-// renders the page for humans. Title, description and JSON-LD mirror what
-// src/pages/SingleTestDetail.jsx renders through Helmet (MedicalTest with the
-// static offer price, plus FAQPage when the test has FAQs), so the static <head>
-// and the live one agree. Prices here are the content.js fallbacks; the page
-// swaps in the live catalogue price after hydration, as it does for the price
-// copy. The offer price is the baked catalogue snapshot (what the page shows on
+// renders the page for humans. src/pages/SingleTestDetail.jsx renders this same
+// entry, with the live price swapped in (seoWithPrice below). The offer price is the baked catalogue snapshot (what the page shows on
 // first paint), falling back to content.js only for a test the snapshot lacks:
 // the content.js fallbacks drift, and crawlers were reading FBC at GHS 150 when
 // it sells for GHS 49. The MedicalWebPage node is declared here rather than via MEDICAL_ROUTES
@@ -164,7 +175,9 @@ const SINGLE_TEST_ROUTE_SEO = Object.fromEntries(
     if (!test) return [];
     const route = `test/${test.slug}`;
     const url = pageUrl(route);
-    const title = `${test.name}: ${test.subtitle} | BetterHealth Africa`;
+    // The page's own description is too long for a search result, so each test
+    // has a short one written for search. The schema keeps the page's.
+    const title = `${test.seoTitle || `${test.name} in Ghana`} | BetterHealth Africa`;
     const jsonld = [
       getMedicalWebPageSchema({
         url,
@@ -211,7 +224,7 @@ const SINGLE_TEST_ROUTE_SEO = Object.fromEntries(
         { name: test.name, url },
       ]),
     ];
-    return [[route, { title, description: test.description, image: DEFAULT_OG_IMAGE, jsonld }]];
+    return [[route, { title, description: test.seoDescription || test.description, image: DEFAULT_OG_IMAGE, jsonld }]];
   }),
 );
 
@@ -227,6 +240,21 @@ const MEDICAL_ROUTES = new Set([
   ...GUIDES.map((g) => `guides/${g.slug}`),
   ...TOOLS.map((t) => `tools/${t.slug}`),
 ]);
+
+// The homepage has no route of its own in the map below: the build writes it
+// into index.html itself, and <Seo route=""> reads it in the browser.
+export const HOME_SEO = {
+  title: "BetterHealth Africa | AI Health App and Lab Tests in Ghana",
+  description:
+    "Track your calories with just a picture of your food. Book lab tests and monitor over 68 biomarkers, all in one app. Free to use. Built for Ghana.",
+  // Google's review of our sign-in screen needs the homepage to say what the
+  // app is for and how people sign in. Keep both in these two.
+  ogTitle: "BetterHealth Africa | Your Everyday Health App, With Lab Tests Built In",
+  ogDescription:
+    "An everyday health app built in Ghana: log local meals, track blood pressure and blood sugar, get medicine reminders, and book lab tests with results read by qualified clinicians. Sign in with email, phone, or Google at app.betterhealth.africa.",
+  image: ogCard("") || DEFAULT_OG_IMAGE,
+  jsonld: [getAppSchema()],
+};
 
 // Per-route SEO before auto-derived schema is layered on. Only the page-unique
 // schema (NGO/Product/FAQ/Blog) is declared here; MedicalWebPage and
@@ -245,9 +273,9 @@ const RAW_ROUTE_SEO = {
   // pages: unlike the consultation variants these are distinct pieces of
   // content, so they belong in the index and the sitemap.
   guides: {
-    title: "Free Health Guides | BetterHealth Africa",
+    title: "Free Health Guides for Ghana | BetterHealth Africa",
     description:
-      "Free plain-English health guides for Ghana: know your numbers, read your lab results, log your blood sugar or blood pressure, map your family history, and find the right test.",
+      "Free easy to understand health guides for Ghana.",
     image: DEFAULT_OG_IMAGE,
     noindex: false,
   },
@@ -266,9 +294,9 @@ const RAW_ROUTE_SEO = {
   // same reason as the guides: each one is a distinct piece of content that
   // answers a query on its own.
   tools: {
-    title: "Free Health Tools | BetterHealth Africa",
+    title: "Free Health Calculators | BetterHealth Africa",
     description:
-      "Five free calculators for Ghana: genotype compatibility odds, your FINDRISC diabetes risk score, a heart age estimate, BMI with waist, and a kidney check with eGFR. No sign-up.",
+      "Five free calculators: genotype compatibility, diabetes risk, heart age, BMI with waist, and a kidney check. No sign-up needed.",
     image: DEFAULT_OG_IMAGE,
     noindex: false,
   },
@@ -288,25 +316,26 @@ const RAW_ROUTE_SEO = {
     ]),
   ),
   foundation: {
-    title: "100 Healthy Years Foundation | Community Health Screening in Ghana",
+    title: "100 Healthy Years Foundation | A BetterHealth Africa NGO",
     description:
-      "Offer free health screening to your staff, members or community. You cover the lab tests; the 100 Healthy Years Foundation brings the doctors, logistics, platform and health education.",
+      "Offer free community health screening at your events, church or community. You cover the lab tests. We handle logistics, organisation and health education.",
     image: `${SITE_URL}/foundation-og.jpg`,
+    keepImage: true,
     imageAlt:
       "A volunteer runs a health screening for a smiling community member in Ghana.",
     jsonld: [FOUNDATION_JSONLD],
   },
   "how-it-works": {
-    title: "How BetterHealth Works | Health Intelligence Platform in Ghana",
+    title: "How Lab Testing Works | BetterHealth Africa",
     description:
-      "Start with a health concern, book a relevant test in Ghana, get doctor-reviewed results in 48 to 72 hours, and track the indicators that matter over time.",
-    image: `${SITE_URL}/how-it-works-og.jpg`,
+      "Choose a lab test in Ghana, visit a partner lab or book home collection where available, and get doctor-reviewed results, usually in 24 to 48 hours.",
+    image: DEFAULT_OG_IMAGE,
   },
   "what-we-test": {
-    title: "What We Test | Health Indicators & Intelligence | BetterHealth Africa",
+    title: "What Our Lab Tests Check | BetterHealth Africa",
     description:
-      "Explore the health indicators behind BetterHealth Africa's health intelligence platform: blood sugar, heart risk, liver, kidneys, hormones, fertility, nutrition, blood health, urine, stool, and more.",
-    image: `${SITE_URL}/what-we-test-og.jpg`,
+      "See what we test: blood sugar, heart risk, liver, kidneys, hormones, fertility, nutrition, blood health, urine, stool and 60+ health markers",
+    image: DEFAULT_OG_IMAGE,
   },
   stories: {
     title: "Member Stories | BetterHealth Africa",
@@ -315,15 +344,15 @@ const RAW_ROUTE_SEO = {
     image: DEFAULT_OG_IMAGE,
   },
   about: {
-    title: "About Us | BetterHealth Africa",
+    title: "About BetterHealth Africa | Our Story and Team",
     description:
-      "Meet the team building Ghana's first health intelligence platform for lab testing, doctor-reviewed results, clear explanations, and trend tracking.",
+      "Meet the founder, team and medical advisers behind BetterHealth Africa, the everyday health app made in Ghana, with lab tests built in.",
     image: DEFAULT_OG_IMAGE,
   },
   "book-tests": {
-    title: "Book Tests | Comprehensive Health Panels | BetterHealth Africa",
+    title: "Book Lab Tests in Ghana | BetterHealth Africa",
     description:
-      "Choose from 9 health test panels: Dialics (diabetes), Cardion (heart), Panorama (full body) and more. Fixed prices, doctor-reviewed results, home sample collection across Ghana.",
+      "Book a single lab test or one of our health check packages at affordable prices. You can visit a partner lab or choose home collection where available.",
     image: DEFAULT_OG_IMAGE,
     jsonld: [PRICING_JSONLD],
   },
@@ -338,71 +367,83 @@ const RAW_ROUTE_SEO = {
     image: DEFAULT_OG_IMAGE,
   },
   programs: {
-    title: "Condition Programs: Diabetes, Hypertension & More | BetterHealth Africa",
+    title: "Diabetes & Hypertension Programs | BetterHealth Africa",
     description:
-      "Join the waitlist for chronic-condition programs built around diabetes, hypertension, kidney, heart, liver, fertility, and PCOS, with doctor review and coaching.",
+      "Programs for managing diabetes, hypertension, kidney, heart, liver, fertility and PCOS. Join the waitlist.",
     image: DEFAULT_OG_IMAGE,
   },
   faq: {
-    title: "FAQ | BetterHealth Africa",
+    title: "FAQ | App, Lab Tests and Results | BetterHealth Africa",
     description:
       "Answers to common questions about BetterHealth Africa: the app, how lab testing works, what we test, pricing, sample collection, and your results.",
     image: DEFAULT_OG_IMAGE,
     jsonld: [FAQ_JSONLD],
   },
   contact: {
-    title: "Contact Us | BetterHealth Africa",
+    title: "Contact BetterHealth Africa | WhatsApp, Phone and Email",
     description:
       "Contact BetterHealth Africa for booking help, results questions, partnerships, privacy requests, or support by WhatsApp, email, or phone.",
     image: DEFAULT_OG_IMAGE,
   },
   blog: {
-    title: "Blog | BetterHealth Africa",
+    title: "Health Articles for Ghana | BetterHealth Africa Blog",
     description:
       "Plain-language health education for Ghanaians: result explainers, screening guides, and what early detection can catch before symptoms appear.",
     image: DEFAULT_OG_IMAGE,
   },
   careers: {
-    title: "Careers | BetterHealth Africa",
+    title: "Careers at BetterHealth Africa",
     description:
-      "Join the BetterHealth Africa team building Ghana's health intelligence platform for earlier testing, clearer results, and better health tracking.",
+      "Join the small team behind BetterHealth Africa, the everyday health app made in Ghana, with lab tests built in.",
     image: DEFAULT_OG_IMAGE,
   },
   "download-app": {
-    title: "The BetterHealth App for iPhone & Android | BetterHealth Africa",
+    title: "BetterHealth Africa | Free AI Health App",
     description:
-      "A free everyday health app built in Ghana: log local meals by photo, track blood pressure and blood sugar, get medicine reminders, and book lab tests with clinician-read results. Join the beta.",
+      "An AI powered health app built for Ghana. Log your meals with a photo, track blood pressure and blood sugar, get medicine reminders and book lab tests and more. Download the app.",
     image: DEFAULT_OG_IMAGE,
+    jsonld: [getAppSchema()],
   },
   "for-labs": {
     title: "For Labs | Free Lab Management Software | BetterHealth Africa",
     description:
-      "Free lab management software for labs in Ghana: samples, result entry with critical-value warnings, Westgard QC, branded PDF reports, financials, and bookings from BetterHealth patients.",
-    image: `${SITE_URL}/for-labs-og.jpg`,
+      "Free lab management software for labs in Ghana. Running a HeFRA compliant lab made easy.",
+    image: DEFAULT_OG_IMAGE,
   },
   "for-doctors": {
     title: "For Doctors | Partner with BetterHealth Africa",
     description:
-      "Follow patients between visits: see the meals they photograph, their steps and water in the BetterHealth app. Build test panels with your own fee and hold paid consultations. Free to partner.",
-    image: `${SITE_URL}/for-doctors-og.jpg`,
+      "Remote patient monitoring made easy. Track your patients' compliance from the comfort of their homes.",
+    image: DEFAULT_OG_IMAGE,
   },
   "for-nutritionists": {
     title: "For Nutritionists & Dieticians | Partner with BetterHealth Africa",
     description:
-      "Coach clients between appointments: review each meal they photograph in the BetterHealth app, send notes, and run group challenges for up to 50 people. Free to partner.",
-    image: `${SITE_URL}/for-nutritionists-og.jpg`,
+      "Remote nutritional coaching made easy. Run one-on-one or group diet challenges and track what your clients eat daily.",
+    image: DEFAULT_OG_IMAGE,
+  },
+  // A form, not something to find in search. `noindex` gives it its own head
+  // and link preview instead of the homepage's.
+  waitlist: {
+    title: "Join the Program Waitlist | BetterHealth Africa",
+    description:
+      "Join the BetterHealth condition program waitlist and tell us which program you want first: diabetes, hypertension, kidney, heart, liver, fertility, or PCOS.",
+    image: DEFAULT_OG_IMAGE,
+    noindex: true,
   },
   privacy: {
     title: "Privacy Policy | BetterHealth Africa",
     description:
       "How BetterHealth Africa collects, uses, and protects your personal and health data. Written in plain language, no legal jargon.",
     image: DEFAULT_OG_IMAGE,
+    lastmod: "2026-08-04",
   },
   terms: {
     title: "Terms of Service | BetterHealth Africa",
     description:
       "Read BetterHealth Africa's Terms of Service. Understand your rights, our service commitments, and how we operate.",
     image: DEFAULT_OG_IMAGE,
+    lastmod: "2026-07-12",
   },
 };
 
@@ -440,6 +481,24 @@ export const STATIC_ROUTE_SEO = Object.fromEntries(
       );
     }
 
-    return [route, { ...page, lastmod: SITE_LASTMOD, jsonld }];
+    const card = page.keepImage ? null : ogCard(route);
+    const image = card ? { image: card, imageAlt: page.title } : {};
+    return [route, { ...page, ...image, lastmod: page.lastmod || SITE_LASTMOD, jsonld }];
   })
 );
+
+// A test page's entry with the price the visitor is being shown. The pages
+// refresh prices from the app, so theirs can be newer than the baked one.
+export function seoWithPrice(route, price) {
+  const page = STATIC_ROUTE_SEO[route];
+  const amount = Number(String(price || "").replace(/[^\d.]/g, ""));
+  if (!page || !amount) return page;
+  return {
+    ...page,
+    jsonld: page.jsonld.map((block) =>
+      block["@type"] === "MedicalTest" && block.offers
+        ? { ...block, offers: { ...block.offers, price: String(amount) } }
+        : block,
+    ),
+  };
+}

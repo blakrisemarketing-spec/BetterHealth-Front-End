@@ -116,8 +116,10 @@ function getSnapshot() {
   return snapshot;
 }
 
+// Used when the build renders the pages. Without it they would show the
+// hardcoded fallback prices, which drift from the real ones.
 function getServerSnapshot() {
-  return null;
+  return STATIC_SNAPSHOT;
 }
 
 function subscribe(listener) {

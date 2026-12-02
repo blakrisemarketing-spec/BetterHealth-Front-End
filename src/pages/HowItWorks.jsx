@@ -10,6 +10,7 @@ import Seo from "../components/Seo";
 import Nav from "../components/Nav";
 import Footer from "../components/Footer";
 import TrustBar from "../components/TrustBar";
+import Collapse from "../components/ui/Collapse";
 import Reveal from "../components/ui/Reveal";
 import GradientOrb from "../components/ui/GradientOrb";
 import { howItWorksPage } from "../data/content";
@@ -138,8 +139,13 @@ function DashboardCarousel() {
 // ── FAQ Accordion ──────────────────────────────────────────────────────────────
 function FAQItem({ q, a, isOpen, onToggle }) {
   return (
-    <div className="border-b border-white/10 cursor-pointer" onClick={onToggle}>
-      <div className="flex justify-between items-center py-5 gap-4">
+    <div className="border-b border-white/10">
+      <button
+        type="button"
+        aria-expanded={isOpen}
+        onClick={onToggle}
+        className="w-full flex justify-between items-center py-5 gap-4 text-left bg-transparent border-none cursor-pointer"
+      >
         <span className="text-base font-semibold text-white font-heading">{q}</span>
         <motion.span
           animate={{ rotate: isOpen ? 180 : 0 }}
@@ -148,20 +154,10 @@ function FAQItem({ q, a, isOpen, onToggle }) {
         >
           <ChevronDown size={20} />
         </motion.span>
-      </div>
-      <AnimatePresence>
-        {isOpen && (
-          <motion.div
-            initial={{ height: 0, opacity: 0 }}
-            animate={{ height: "auto", opacity: 1 }}
-            exit={{ height: 0, opacity: 0 }}
-            transition={{ duration: 0.4, ease: [0.16, 1, 0.3, 1] }}
-            className="overflow-hidden"
-          >
-            <p className="pb-5 text-[15px] leading-relaxed text-text-muted-dark font-body m-0">{a}</p>
-          </motion.div>
-        )}
-      </AnimatePresence>
+      </button>
+      <Collapse open={isOpen}>
+        <p className="pb-5 text-[15px] leading-relaxed text-text-muted-dark font-body m-0">{a}</p>
+      </Collapse>
     </div>
   );
 }

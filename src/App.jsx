@@ -148,9 +148,11 @@ function LegacyConsultationRedirect() {
   return <Navigate to={`/consultation/${variant}${location.search}`} replace />;
 }
 
-export default function App() {
+// Everything inside the router, so the build can render the same pages with a
+// static one (src/entry-prerender.jsx).
+export function AppRoutes() {
   return (
-    <BrowserRouter>
+    <>
       <ScrollToTop />
       <AttributionCapture />
       <RouteAnalytics />
@@ -223,6 +225,14 @@ export default function App() {
         </Routes>
       </Suspense>
       </RoutedErrorBoundary>
+    </>
+  );
+}
+
+export default function App() {
+  return (
+    <BrowserRouter>
+      <AppRoutes />
     </BrowserRouter>
   );
 }

@@ -149,6 +149,8 @@ function FaqItem({ q, a }) {
   return (
     <div className="border border-border rounded-card overflow-hidden">
       <button
+        type="button"
+        aria-expanded={open}
         onClick={() => setOpen(!open)}
         className="w-full flex items-center justify-between gap-4 px-5 py-4 text-left bg-white hover:bg-section-alt transition-colors"
       >
@@ -160,11 +162,10 @@ function FaqItem({ q, a }) {
           className={`text-text-muted flex-shrink-0 transition-transform duration-200 ${open ? "rotate-180" : ""}`}
         />
       </button>
-      {open && (
-        <div className="px-5 pb-4 bg-white">
-          <p className="text-[13px] text-text-secondary leading-relaxed">{a}</p>
-        </div>
-      )}
+      {/* Hidden, not removed, so search engines can read the answer. */}
+      <div hidden={!open} className="px-5 pb-4 bg-white">
+        <p className="text-[13px] text-text-secondary leading-relaxed">{a}</p>
+      </div>
     </div>
   );
 }

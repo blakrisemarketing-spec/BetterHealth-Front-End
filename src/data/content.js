@@ -140,7 +140,7 @@ export const singleTests = [
 ];
 
 export const heroStats = [
-  { value: "127", label: "Health indicators" },
+  { value: "69", label: "Health indicators" },
   { value: "Home", label: "Or lab collection" },
   { value: "48-72h", label: "Results" },
 ];
@@ -354,7 +354,7 @@ export const testCategories = [
 ];
 
 export const comparisonRows = [
-  { feature: "127 health indicators in one visit", bh: true, hosp: false },
+  { feature: "69 health indicators in one visit", bh: true, hosp: false },
   { feature: "Home sample collection", bh: true, hosp: false },
   { feature: "Plain-language explanations", bh: true, hosp: false },
   { feature: "Detect and prevent diseases", bh: true, hosp: false },
@@ -658,7 +658,7 @@ export const founderStory = [
 ];
 
 export const footerColumns = [
-  { title: "Product", links: ["Download App", "Tests", "How It Works", "What We Test", "Stories", "Blog"] },
+  { title: "Product", links: ["Download App", "Tests", "How It Works", "What We Test", "Road to Remission", "Free Guides", "Free Tools", "Stories", "Blog"] },
   { title: "Partners", links: ["For Doctors", "For Nutritionists", "For Labs", "Foundation"] },
   { title: "Company", links: ["About Us", "Careers", "FAQ", "Contact", "WhatsApp", "Privacy Policy", "Terms of Service"] },
 ];
@@ -809,7 +809,7 @@ export const howItWorksPage = {
 export const whatWeTestPage = {
   hero: {
     eyebrow: "Health intelligence starts with the right health indicators",
-    headline: "127 health indicators. 17 body systems. One clear picture.",
+    headline: "69 health indicators. 8 body systems. One clear picture.",
     subheadline: "BetterHealth tests the markers behind blood sugar, heart risk, liver, kidneys, hormones, fertility, nutrition, blood health, urine, stool, and more. Every result is explained in plain language and can be tracked over time.",
     cta: "Book a test",
     intro: "Start with the concern on your mind, then choose the test or panel that fits. If a number needs ongoing attention, you can book another check when it is time to follow the trend.",
