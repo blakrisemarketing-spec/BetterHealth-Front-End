@@ -32,10 +32,10 @@ export const CONTACT_CONSENT = {
 export const SEATS = 40;
 
 export const PRICE = {
-  single: "GHS 2,750",
-  // 2,750 over 13 weeks is 211.5; "about" because it is rounded.
-  perWeek: "about GHS 212 a week",
-  couple: "GHS 5,000",
+  single: "GHS 3,570",
+  // 3,570 over 13 weeks is 274.6; "about" because it is rounded.
+  perWeek: "about GHS 275 a week",
+  couple: "GHS 6,140",
   deposit: "GHS 1,000",
   coupleDeposit: "GHS 2,000",
   balanceBy: "13 January",
