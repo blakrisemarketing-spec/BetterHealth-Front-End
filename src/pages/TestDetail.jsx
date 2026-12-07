@@ -1,6 +1,6 @@
 import { useParams, Link } from "react-router-dom";
 import { ArrowRight, ArrowLeft, Check, Clock, Droplets, FlaskConical, ChevronDown, ChevronUp, LineChart, TrendingUp, HeartPulse } from "lucide-react";
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import Seo from "../components/Seo";
 import Nav from "../components/Nav";
 import Footer from "../components/Footer";
@@ -9,6 +9,7 @@ import GradientOrb from "../components/ui/GradientOrb";
 import { getTestDetail } from "../data/test-details";
 import { testPanels, singleTests } from "../data/content";
 import { joinUrl } from "../lib/app-links";
+import { trackViewContent } from "../lib/analytics";
 import { panelCode } from "../data/app-catalogue";
 import { seoWithPrice } from "../data/seo-static";
 import {
@@ -65,6 +66,25 @@ export default function TestDetailPage() {
   const { slug } = useParams();
   const backendPrices = usePricingCatalogue();
   const panel = withBackendPanelPrice(getTestDetail(slug), backendPrices);
+  const found = Boolean(panel);
+
+  // Once per package page, for ad optimisation and retargeting.
+  useEffect(() => {
+    if (found) trackViewContent({ contentType: "panel" });
+  }, [slug, found]);
+
+  // On phones, keep a Book button in reach once the hero button scrolls away.
+  const heroCtaRef = useRef(null);
+  const [showStickyCta, setShowStickyCta] = useState(false);
+  useEffect(() => {
+    const el = heroCtaRef.current;
+    if (!el || typeof IntersectionObserver === "undefined") return undefined;
+    const io = new IntersectionObserver(([entry]) => {
+      setShowStickyCta(!entry.isIntersecting && entry.boundingClientRect.top < 0);
+    });
+    io.observe(el);
+    return () => io.disconnect();
+  }, [slug, found]);
 
   if (!panel) {
     return (
@@ -97,7 +117,7 @@ export default function TestDetailPage() {
   const route = `book-tests/${panel.slug}`;
 
   return (
-    <div className="bg-base min-h-screen overflow-x-hidden">
+    <div className="bg-base min-h-screen overflow-x-hidden pb-[84px] sm:pb-0">
       {/* The price can be fresher than the one baked at build time. */}
       <Seo route={route} seo={seoWithPrice(route, panel.price)} />
       <Nav />
@@ -145,7 +165,7 @@ export default function TestDetailPage() {
               </div>
             </Reveal>
             <Reveal delay={0.2}>
-              <div className="flex flex-col sm:flex-row items-start gap-3">
+              <div ref={heroCtaRef} className="flex flex-col sm:flex-row items-start gap-3">
                 <div>
                   <span className="text-[32px] font-extrabold text-primary font-heading">{panel.price}</span>
                   <span className="text-[12px] text-text-muted ml-2">You'll see the exact total before you pay.</span>
@@ -403,6 +423,26 @@ export default function TestDetailPage() {
         )}
       </main>
       <Footer />
+
+      {/* Mobile booking bar: most ad traffic is on phones. */}
+      <div
+        aria-hidden={!showStickyCta}
+        className={`sm:hidden fixed inset-x-0 bottom-0 z-40 border-t border-border bg-card/95 backdrop-blur px-4 pt-3 pb-[calc(12px+env(safe-area-inset-bottom))] flex items-center justify-between gap-3 transition-transform duration-300 ${
+          showStickyCta ? "translate-y-0" : "translate-y-full"
+        }`}
+      >
+        <div className="min-w-0">
+          <p className="text-[12px] text-text-muted leading-tight truncate">{panel.displayName}</p>
+          <p className="text-[18px] font-extrabold text-text-primary font-heading leading-tight">{panel.price}</p>
+        </div>
+        <a
+          href={joinUrl({ panel: panelCode(panel.slug) })}
+          tabIndex={showStickyCta ? 0 : -1}
+          className="shrink-0 inline-flex items-center gap-2 bg-primary hover:bg-primary-dark text-white rounded-btn px-5 py-3 text-[15px] font-bold font-heading no-underline"
+        >
+          Book now <ArrowRight size={16} />
+        </a>
+      </div>
     </div>
   );
 }

@@ -82,6 +82,24 @@ export function trackBookingIntent({ contentType } = {}) {
 }
 
 /**
+ * A package detail page was viewed. Meta needs this to optimise ad delivery
+ * beyond landing-page views and to build "viewed a package, did not book"
+ * retargeting audiences.
+ *
+ * Which package is NOT sent, for the same reason as trackBookingIntent: slugs
+ * like privara (STIs) or spark (fertility) name a health condition.
+ *
+ * @param {{ contentType?: 'panel'|'test' }} [opts]
+ */
+export function trackViewContent({ contentType } = {}) {
+  fbq("track", "ViewContent", {
+    currency: "GHS",
+    content_category: contentType || "lab_test",
+  });
+  dataLayerPush({ event: "view_item", currency: "GHS", content_type: contentType || null });
+}
+
+/**
  * Lead capture — a marketing-site form (waitlist, partner/doctor/nutritionist/
  * lab/foundation) submitted successfully.
  *
