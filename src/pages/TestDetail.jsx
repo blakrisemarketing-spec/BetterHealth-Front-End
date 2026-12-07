@@ -11,6 +11,7 @@ import { testPanels, singleTests } from "../data/content";
 import { joinUrl } from "../lib/app-links";
 import { trackViewContent } from "../lib/analytics";
 import { panelCode } from "../data/app-catalogue";
+import { PANEL_PHOTOS } from "../data/panel-photos";
 import { seoWithPrice } from "../data/seo-static";
 import {
   usePricingCatalogue,
@@ -115,6 +116,7 @@ export default function TestDetailPage() {
   );
 
   const route = `book-tests/${panel.slug}`;
+  const photo = PANEL_PHOTOS[panel.slug];
 
   return (
     <div className="bg-base min-h-screen overflow-x-hidden pb-[84px] sm:pb-0">
@@ -123,61 +125,68 @@ export default function TestDetailPage() {
       <Nav />
       <main>
 
-        {/* ── Hero ── */}
-        <section className="pt-[120px] pb-10 px-6 bg-base relative overflow-hidden">
-          <GradientOrb color="green" size="560px" className="top-[-10%] right-[-8%]" />
-          <GradientOrb color="blue" size="360px" className="bottom-[-10%] left-[-5%]" />
-          <div className="max-w-[720px] mx-auto relative z-10">
-            <Reveal>
-              <Link to="/book-tests" className="inline-flex items-center gap-1.5 text-[13px] text-primary font-semibold no-underline hover:text-primary-dark transition-colors mb-6">
-                <ArrowLeft size={14} /> All tests
-              </Link>
-            </Reveal>
-            <Reveal delay={0.05}>
-              <div className="mb-3">
-                <span className="block text-[13px] sm:text-[15px] font-bold text-primary uppercase tracking-[0.12em] mb-1.5">
-                  {panel.name}
-                </span>
-                <h1 className="text-[2rem] sm:text-[2.6rem] md:text-[3.2rem] font-extrabold font-heading leading-[1.08] text-text-primary">
-                  {panel.displayName}
-                </h1>
-              </div>
-            </Reveal>
-            <Reveal delay={0.1}>
-              <p className="text-[16px] sm:text-[18px] leading-relaxed text-text-secondary font-body max-w-[600px] mb-6">
-                {panel.description}
-              </p>
-            </Reveal>
-            <Reveal delay={0.15}>
-              <div className="flex flex-wrap gap-x-6 gap-y-3 mb-6">
-                <div className="flex items-center gap-2 text-[14px] text-text-secondary">
-                  <Droplets size={16} className="text-primary" />
-                  <span>{panel.sampleType}</span>
-                </div>
-                <div className="flex items-center gap-2 text-[14px] text-text-secondary">
-                  <Clock size={16} className="text-primary" />
-                  <span>{panel.turnaround}</span>
-                </div>
-                <div className="flex items-center gap-2 text-[14px] text-text-secondary">
-                  <FlaskConical size={16} className="text-primary" />
-                  <span>{panel.tests.length} tests included</span>
-                </div>
-              </div>
-            </Reveal>
-            <Reveal delay={0.2}>
-              <div ref={heroCtaRef} className="flex flex-col sm:flex-row items-start gap-3">
-                <div>
-                  <span className="text-[32px] font-extrabold text-primary font-heading">{panel.price}</span>
-                  <span className="text-[12px] text-text-muted ml-2">You'll see the exact total before you pay.</span>
-                </div>
-                <a
-                  href={joinUrl({ panel: panelCode(panel.slug) })}
-                  className="inline-flex items-center gap-2 bg-primary hover:bg-primary-dark text-white rounded-btn px-7 py-3.5 text-[15px] font-bold font-heading transition-all hover:-translate-y-0.5 no-underline"
+        {/* ── Hero: the package's photo, matching its card on /book-tests ── */}
+        <section className="px-2 sm:px-3 pt-[84px] sm:pt-[96px] pb-10 lg:pb-14">
+          <div className="relative">
+            <div className="relative overflow-hidden rounded-[28px] sm:rounded-[36px] bg-forest">
+              {photo && (
+                <img
+                  src={photo.src}
+                  alt={photo.alt}
+                  width="1280"
+                  height="720"
+                  loading="eager"
+                  fetchPriority="high"
+                  className="absolute inset-0 w-full h-full object-cover"
+                />
+              )}
+              <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-black/10" />
+              <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-r from-black/45 via-transparent to-transparent" />
+
+              <div className="relative max-w-[1180px] mx-auto px-5 sm:px-10 pt-6 sm:pt-8 pb-16 lg:pb-12 min-h-[400px] sm:min-h-[460px] lg:min-h-[580px] flex flex-col">
+                <Link
+                  to="/book-tests"
+                  className="self-start inline-flex items-center gap-1.5 rounded-pill bg-white/15 backdrop-blur px-3.5 py-2 text-[13px] text-white font-semibold no-underline hover:bg-white/25 transition-colors"
                 >
-                  Book {panel.name} <ArrowRight size={16} />
-                </a>
+                  <ArrowLeft size={14} /> All tests
+                </Link>
+                <div className="mt-auto lg:pr-[440px]">
+                  <p className="text-[13px] sm:text-[14px] font-bold text-[#7FD3A8] uppercase tracking-[0.14em] mb-2">
+                    {panel.name}
+                  </p>
+                  <h1 className="l-head text-white leading-[0.98] text-[40px] sm:text-[56px] lg:text-[72px]">
+                    {panel.displayName}
+                  </h1>
+                </div>
               </div>
-            </Reveal>
+            </div>
+
+                <div className="relative z-10 mx-3 sm:mx-6 -mt-10 lg:m-0 lg:absolute lg:right-10 lg:bottom-10 lg:w-[400px] rounded-[24px] bg-card border border-border lg:border-0 p-5 sm:p-6 shadow-[0_24px_60px_rgba(0,0,0,0.18)]">
+                  <p className="text-[15px] leading-relaxed text-text-secondary mb-4">{panel.description}</p>
+                  <div className="flex flex-wrap gap-x-5 gap-y-2 mb-5 text-[13px] text-text-secondary">
+                    <span className="inline-flex items-center gap-1.5">
+                      <Droplets size={15} className="text-primary" /> {panel.sampleType}
+                    </span>
+                    <span className="inline-flex items-center gap-1.5">
+                      <Clock size={15} className="text-primary" /> {panel.turnaround}
+                    </span>
+                    <span className="inline-flex items-center gap-1.5">
+                      <FlaskConical size={15} className="text-primary" /> {panel.tests.length} tests
+                    </span>
+                  </div>
+                  <div ref={heroCtaRef} className="pt-4 border-t border-border">
+                    <div className="flex items-baseline justify-between gap-3 mb-3">
+                      <span className="whitespace-nowrap text-[30px] font-extrabold text-text-primary font-heading leading-none">{panel.price}</span>
+                      <span className="text-[12px] text-text-muted text-right">Exact total shown before you pay</span>
+                    </div>
+                    <a
+                      href={joinUrl({ panel: panelCode(panel.slug) })}
+                      className="flex w-full items-center justify-center gap-2 bg-primary hover:bg-primary-dark text-white rounded-btn px-6 py-3.5 text-[15px] font-bold font-heading transition-colors no-underline"
+                    >
+                      Book {panel.name} <ArrowRight size={16} />
+                    </a>
+                  </div>
+                </div>
           </div>
         </section>
 
