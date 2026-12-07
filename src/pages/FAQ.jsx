@@ -168,7 +168,7 @@ export default function FAQPage() {
                   icon: Phone,
                   label: "Phone",
                   sub: "Mon-Fri, 8 AM - 6 PM",
-                  href: "tel:+233XXXXXXXXX",
+                  href: "tel:+233268596410",
                   cta: "Call us",
                   primary: false,
                 },
