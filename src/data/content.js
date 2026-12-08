@@ -641,7 +641,7 @@ export const diseasePrograms = {
 };
 
 export const faqs = [
-  { q: "Is the BetterHealth app free?", a: "Yes. Food logging, home readings, medicine reminders, activity, period and mood tracking, meal plans and challenges are free. You pay only for the lab tests you book. The app is in beta on iPhone and Android, and you can join the beta from our Download App page." },
+  { q: "Is the BetterHealth app free?", a: "Yes. Food logging, home readings, medicine reminders, activity, period and mood tracking, meal plans and challenges are free. You pay only for the lab tests you book. Get it on Google Play for Android. On iPhone, join the beta from our Download App page." },
   { q: "How does home sample collection work?", a: "A certified phlebotomist from our partner Lab Access Ghana comes to your home at your scheduled time. The process takes about 15 minutes. You\u2019ll receive a confirmation SMS with your collector\u2019s name and estimated arrival time." },
   { q: "How do I pay?", a: "We accept Mobile Money (MTN MoMo, Vodafone Cash, AirtelTigo Money), debit/credit cards, and bank transfers. All payments are processed securely through Paystack, Ghana\u2019s leading payment platform." },
   { q: "How long until I get my results?", a: "Most results are available within 24 to 48 hours after your sample is collected. You\u2019ll receive an SMS and email notification when your results are ready to view in your health dashboard." },
@@ -1319,7 +1319,7 @@ export const faqSections = [
       },
       {
         q: "How do I get the app?",
-        a: "The app is in beta on iPhone and Android while it waits for its public App Store and Google Play listings. Join the beta testing program from our Download App page and we will send you instructions to install it.",
+        a: "On Android, it's free on Google Play. The iPhone app is still in beta while it waits for its App Store listing: join the beta from our Download App page and we will send you instructions to install it.",
       },
       {
         q: "Can I log Ghanaian food?",

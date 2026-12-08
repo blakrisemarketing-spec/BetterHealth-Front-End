@@ -11,7 +11,7 @@ import AppLoop from "../components/app/AppLoop";
 import AppFeatures from "../components/app/AppFeatures";
 import StoreBadges from "../components/app/StoreBadges";
 import { APP_SCREENS, heroAppScreens } from "../components/app/screens";
-import { APP_BETA_URL, appDisclaimer, appIsLive } from "../data/app";
+import { APP_BETA_URL, appDisclaimer, appIsLive, iosIsLive, androidIsLive } from "../data/app";
 
 const DEEP_DIVES = [
   {
@@ -87,7 +87,11 @@ export default function DownloadAppPage() {
           <div className="max-w-[900px] mx-auto flex flex-col items-center text-center gap-12 relative z-10">
             <Reveal>
               <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-primary-bg border border-primary/20 text-primary text-xs font-semibold tracking-wide mb-6">
-                {appIsLive ? "NOW ON iPHONE & ANDROID" : "BETA ON iPHONE & ANDROID"}
+                {iosIsLive && androidIsLive
+                  ? "NOW ON iPHONE & ANDROID"
+                  : androidIsLive
+                    ? "NOW ON GOOGLE PLAY · iPHONE IN BETA"
+                    : "BETA ON iPHONE & ANDROID"}
               </div>
               <h1 className="text-5xl sm:text-[64px] font-bold font-heading leading-[1.05] mb-6">
                 One app for your<br />
@@ -102,6 +106,11 @@ export default function DownloadAppPage() {
               {!appIsLive && (
                 <p className="text-sm text-text-secondary mt-4 max-w-[460px] mx-auto">
                   The app is not in the public stores yet. Either button opens the beta sign-up, and we will send you instructions to install it.
+                </p>
+              )}
+              {androidIsLive && !iosIsLive && (
+                <p className="text-sm text-text-secondary mt-4 max-w-[460px] mx-auto">
+                  The iPhone app isn't in the App Store yet. Its button opens the beta sign-up, and we will send you instructions to install it.
                 </p>
               )}
             </Reveal>
@@ -186,7 +195,9 @@ export default function DownloadAppPage() {
               </h2>
               <p className="text-text-secondary mb-8">
                 {appIsLive
-                  ? "Download it free from the App Store or Google Play."
+                  ? iosIsLive && androidIsLive
+                    ? "Download it free from the App Store or Google Play."
+                    : "Download it free from Google Play. On iPhone, join the beta and we will send you instructions."
                   : "Join the beta testing program to use the app before it reaches the stores. Tell us what works and what does not, and we will use it to fix and improve the app."}
               </p>
               {appIsLive ? (
