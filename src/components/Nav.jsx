@@ -4,7 +4,7 @@ import { Menu, X, ChevronDown } from "lucide-react";
 import logo from "../assets/logo.png";
 import { loginUrl } from "../lib/app-links";
 import StoreButtons from "./launch/StoreButtons";
-import { GET_APP_URL, appIsLive } from "../data/app";
+import { GET_APP_URL, GET_APP_IS_EXTERNAL, appIsLive } from "../data/app";
 
 const PARTNERS = [
   { label: "For Doctors", route: "/for-doctors" },
@@ -129,8 +129,8 @@ export default function Nav({ dark = false }) {
           <div className="flex items-center gap-2">
             <a
               href={GET_APP_URL}
-              target="_blank"
-              rel="noopener noreferrer"
+              target={GET_APP_IS_EXTERNAL ? "_blank" : undefined}
+              rel={GET_APP_IS_EXTERNAL ? "noopener noreferrer" : undefined}
               className={`hidden sm:inline-flex items-center h-11 px-5 rounded-full text-[14.5px] font-bold no-underline transition-all hover:opacity-90 ${onDark ? "bg-white text-[#0A0A0A]" : "bg-l-btn text-l-btn-fg"}`}
             >
               {appIsLive ? "Download the app" : "Join the beta"}

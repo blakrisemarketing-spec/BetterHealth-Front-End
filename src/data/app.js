@@ -6,17 +6,32 @@
 // Connect (the store build leaves those permissions out), money challenges
 // (switched off 2026-10-28), and "we never use your data for advertising".
 
-// Neither store listing is public yet. Until they are, every "Get the app"
-// button sends people to the beta testing sign-up form. At launch, fill in the
-// two store URLs and the buttons switch to them.
+// Google Play is public (checked 2026-12-08). The App Store listing isn't, so
+// the iPhone buttons still open the beta testing sign-up form. When it goes
+// public, fill in APP_STORE_URL and the copy and buttons switch over.
 export const APP_BETA_URL = "https://forms.gle/KQSuVVHgv2wgt5nJ6";
 export const APP_STORE_URL = null;
-export const PLAY_STORE_URL = null;
+export const PLAY_STORE_URL = "https://play.google.com/store/apps/details?id=africa.betterhealth.app";
 
-export const appIsLive = Boolean(APP_STORE_URL || PLAY_STORE_URL);
+export const iosIsLive = Boolean(APP_STORE_URL);
+export const androidIsLive = Boolean(PLAY_STORE_URL);
+export const appIsLive = iosIsLive || androidIsLive;
 
-// Where a generic "Get the app" button goes right now.
-export const GET_APP_URL = APP_STORE_URL || PLAY_STORE_URL || APP_BETA_URL;
+// Where a generic "Get the app" button goes. Once any store is live it goes to
+// the download page, so each phone gets its own store (or the beta form) rather
+// than an iPhone landing on Google Play.
+export const GET_APP_URL = appIsLive ? "/download-app" : APP_BETA_URL;
+export const GET_APP_IS_EXTERNAL = /^https?:/.test(GET_APP_URL);
+
+// One line on where the app is available, for badges and small print.
+export const appAvailability =
+  iosIsLive && androidIsLive
+    ? "Now on iPhone and Android"
+    : androidIsLive
+      ? "Now on Google Play. iPhone in beta"
+      : iosIsLive
+        ? "Now on the App Store. Android in beta"
+        : "The BetterHealth app is in beta";
 
 export const appHeroStats = [
   { value: "Free", label: "To download and use" },

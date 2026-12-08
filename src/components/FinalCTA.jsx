@@ -1,7 +1,7 @@
 import { ArrowRight } from "lucide-react";
 import { Link } from "react-router-dom";
 import Reveal from "./ui/Reveal";
-import { appIsLive, GET_APP_URL } from "../data/app";
+import { appIsLive, iosIsLive, androidIsLive, GET_APP_URL, GET_APP_IS_EXTERNAL } from "../data/app";
 import GradientOrb from "./ui/GradientOrb";
 
 export default function FinalCTA() {
@@ -35,9 +35,11 @@ export default function FinalCTA() {
 
         <Reveal delay={0.15}>
           <p className="text-sm text-text-muted-dark mb-8 max-w-[400px] mx-auto font-body">
-            {appIsLive
+            {iosIsLive && androidIsLive
               ? "Free on iPhone and Android. Lab tests are available across Ghana."
-              : "The app is in beta on iPhone and Android. Join the beta and we will send you an invite."}
+              : androidIsLive
+                ? "Free on Google Play. On iPhone, join the beta and we will send you an invite."
+                : "The app is in beta on iPhone and Android. Join the beta and we will send you an invite."}
           </p>
         </Reveal>
 
@@ -45,8 +47,8 @@ export default function FinalCTA() {
           <div className="flex flex-col sm:flex-row gap-3 justify-center">
             <a
               href={GET_APP_URL}
-              target="_blank"
-              rel="noopener noreferrer"
+              target={GET_APP_IS_EXTERNAL ? "_blank" : undefined}
+              rel={GET_APP_IS_EXTERNAL ? "noopener noreferrer" : undefined}
               className="inline-flex items-center justify-center gap-2 rounded-btn px-8 py-4 text-[15px] font-bold font-heading bg-gradient-to-r from-primary to-primary-light text-white shadow-[0_4px_30px_rgba(13,148,136,0.35)] hover:shadow-[0_8px_40px_rgba(13,148,136,0.5)] hover:-translate-y-1 hover:scale-[1.02] transition-all no-underline"
             >
               {appIsLive ? "Get the app" : "Join the beta"} <ArrowRight size={18} />

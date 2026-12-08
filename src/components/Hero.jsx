@@ -5,7 +5,7 @@ import GradientOrb from "./ui/GradientOrb";
 import Badge from "./ui/Badge";
 import PhoneFrame from "./ui/PhoneFrame";
 import { trustedPartners } from "../data/content";
-import { appHeroStats, appIsLive, GET_APP_URL } from "../data/app";
+import { appHeroStats, appIsLive, appAvailability, GET_APP_URL, GET_APP_IS_EXTERNAL } from "../data/app";
 import { heroAppScreens } from "./app/screens";
 import GDPCBadge from "./ui/GDPCBadge";
 
@@ -22,7 +22,7 @@ export default function Hero() {
           <Reveal>
             <Badge variant="primary" className="mb-6">
               <div className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse-dot" />
-              {appIsLive ? "Now on iPhone and Android" : "The BetterHealth app is in beta"}
+              {appAvailability}
             </Badge>
           </Reveal>
 
@@ -46,8 +46,8 @@ export default function Hero() {
             <div className="flex flex-col sm:flex-row gap-3 mb-6">
               <a
                 href={GET_APP_URL}
-                target="_blank"
-                rel="noopener noreferrer"
+                target={GET_APP_IS_EXTERNAL ? "_blank" : undefined}
+                rel={GET_APP_IS_EXTERNAL ? "noopener noreferrer" : undefined}
                 className="inline-flex items-center justify-center gap-2 rounded-btn px-6 py-3.5 text-[15px] font-bold font-heading bg-primary hover:bg-primary-dark text-white hover:-translate-y-0.5 hover:shadow-glow-green transition-all no-underline"
               >
                 <Smartphone size={18} /> {appIsLive ? "Get the app" : "Join the beta"}
