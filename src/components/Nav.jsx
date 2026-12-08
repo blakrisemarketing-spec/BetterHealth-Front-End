@@ -18,7 +18,6 @@ const NAV_ITEMS = [
   { label: "Book a test", route: "/book-tests" },
   { label: "About", route: "/about" },
   { label: "Partners", children: PARTNERS },
-  { label: "Foundation", route: "/foundation" },
 ];
 
 function PartnersMenu({ item, linkClass }) {
