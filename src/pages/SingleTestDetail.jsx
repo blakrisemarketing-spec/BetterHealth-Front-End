@@ -1,6 +1,6 @@
 import { useParams, Link } from "react-router-dom";
 import { ArrowRight, ArrowLeft, Check, Clock, Droplets, ChevronDown, ChevronUp } from "lucide-react";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import Seo from "../components/Seo";
 import Nav from "../components/Nav";
 import Footer from "../components/Footer";
@@ -8,6 +8,8 @@ import Reveal from "../components/ui/Reveal";
 import GradientOrb from "../components/ui/GradientOrb";
 import { getSingleTestDetail } from "../data/single-test-details";
 import { joinUrl } from "../lib/app-links";
+import CallRequest from "../components/booking/CallRequest";
+import { CALL_COPY } from "../data/call-request";
 import { testCode } from "../data/app-catalogue";
 import {
   usePricingCatalogue,
@@ -39,6 +41,8 @@ export default function SingleTestDetailPage() {
   const backendPrices = usePricingCatalogue();
   const staticTest = getSingleTestDetail(slug);
   const test = withBackendSingleTestPrice(staticTest, backendPrices);
+  const [callOpen, setCallOpen] = useState(false);
+  const callRef = useRef(null);
 
   if (!test) {
     return (
@@ -117,6 +121,14 @@ export default function SingleTestDetailPage() {
                 >
                   Book this test <ArrowRight size={16} />
                 </a>
+              </div>
+              <div ref={callRef} className="max-w-[420px]">
+                <CallRequest
+                  product={{ kind: "test", code: testCode(test.slug) || test.slug, name: test.name }}
+                  idPrefix="call-hero"
+                  open={callOpen}
+                  onOpenChange={setCallOpen}
+                />
               </div>
             </Reveal>
           </div>
@@ -289,6 +301,16 @@ export default function SingleTestDetailPage() {
               >
                 Book {test.name} <ArrowRight size={16} />
               </a>
+              <button
+                type="button"
+                onClick={() => {
+                  setCallOpen(true);
+                  callRef.current?.scrollIntoView({ behavior: "smooth", block: "center" });
+                }}
+                className="mt-4 block w-full cursor-pointer border-none bg-transparent p-0 text-[14.5px] font-semibold text-white/90 underline underline-offset-4 hover:text-white"
+              >
+                {CALL_COPY.open}
+              </button>
             </Reveal>
           </div>
         </section>

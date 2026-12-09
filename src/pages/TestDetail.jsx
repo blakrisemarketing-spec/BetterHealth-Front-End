@@ -10,6 +10,8 @@ import { getTestDetail } from "../data/test-details";
 import { testPanels, singleTests } from "../data/content";
 import { joinUrl } from "../lib/app-links";
 import { trackViewContent } from "../lib/analytics";
+import CallRequest from "../components/booking/CallRequest";
+import { CALL_COPY } from "../data/call-request";
 import { panelCode } from "../data/app-catalogue";
 import { PANEL_PHOTOS } from "../data/panel-photos";
 import {
@@ -76,6 +78,13 @@ export default function TestDetailPage() {
   // On phones, keep a Book button in reach once the hero button scrolls away.
   const heroCtaRef = useRef(null);
   const [showStickyCta, setShowStickyCta] = useState(false);
+  // "Request a call" can be opened from the hero, the closing band or the
+  // phone's sticky bar; all three open the one form in the hero card.
+  const [callOpen, setCallOpen] = useState(false);
+  const openCall = () => {
+    setCallOpen(true);
+    heroCtaRef.current?.scrollIntoView({ behavior: "smooth", block: "center" });
+  };
   useEffect(() => {
     const el = heroCtaRef.current;
     if (!el || typeof IntersectionObserver === "undefined") return undefined;
@@ -184,6 +193,12 @@ export default function TestDetailPage() {
                     >
                       Book {panel.name} <ArrowRight size={16} />
                     </a>
+                    <CallRequest
+                      product={{ kind: "panel", code: panelCode(panel.slug), name: panel.displayName }}
+                      idPrefix="call-hero"
+                      open={callOpen}
+                      onOpenChange={setCallOpen}
+                    />
                   </div>
                 </div>
           </div>
@@ -381,6 +396,13 @@ export default function TestDetailPage() {
               >
                 Book {panel.name} <ArrowRight size={16} />
               </a>
+              <button
+                type="button"
+                onClick={openCall}
+                className="mt-4 block w-full cursor-pointer border-none bg-transparent p-0 text-[14.5px] font-semibold text-white/90 underline underline-offset-4 hover:text-white"
+              >
+                {CALL_COPY.open}
+              </button>
             </Reveal>
           </div>
         </section>
@@ -443,13 +465,23 @@ export default function TestDetailPage() {
           <p className="text-[12px] text-text-muted leading-tight truncate">{panel.displayName}</p>
           <p className="text-[18px] font-extrabold text-text-primary font-heading leading-tight">{panel.price}</p>
         </div>
-        <a
-          href={joinUrl({ panel: panelCode(panel.slug) })}
-          tabIndex={showStickyCta ? 0 : -1}
-          className="shrink-0 inline-flex items-center gap-2 bg-primary hover:bg-primary-dark text-white rounded-btn px-5 py-3 text-[15px] font-bold font-heading no-underline"
-        >
-          Book now <ArrowRight size={16} />
-        </a>
+        <div className="shrink-0 flex items-center gap-2">
+          <button
+            type="button"
+            onClick={openCall}
+            tabIndex={showStickyCta ? 0 : -1}
+            className="cursor-pointer inline-flex items-center rounded-btn border border-border bg-transparent px-3.5 py-3 text-[14px] font-semibold text-text-primary"
+          >
+            {CALL_COPY.stickyCall}
+          </button>
+          <a
+            href={joinUrl({ panel: panelCode(panel.slug) })}
+            tabIndex={showStickyCta ? 0 : -1}
+            className="inline-flex items-center gap-2 bg-primary hover:bg-primary-dark text-white rounded-btn px-5 py-3 text-[15px] font-bold font-heading no-underline"
+          >
+            Book now <ArrowRight size={16} />
+          </a>
+        </div>
       </div>
     </div>
   );
