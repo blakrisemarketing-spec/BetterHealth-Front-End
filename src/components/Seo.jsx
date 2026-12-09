@@ -1,7 +1,17 @@
-import { useLayoutEffect } from "react";
+import { useEffect, useLayoutEffect, useState } from "react";
 import { Helmet } from "react-helmet-async";
-import { HOME_SEO, STATIC_ROUTE_SEO, DEFAULT_OG_IMAGE } from "../data/seo-static";
 import { pageUrl } from "./structured-data.js";
+
+// The site-wide SEO table (src/data/seo-static.js) holds every page's entry, and
+// building it pulls in the free tools, the programme copy and the whole test
+// catalogue: about 110 KB gzipped, more than React. Imported up front, every
+// page waited for it before showing anything, which on a phone on mobile data
+// put the hero 8-9 s out. The pre-rendered HTML already carries the right tags
+// for the page a visitor lands on (vite.config.js), so the table loads after
+// the page has rendered and only matters once they move to another page.
+let table = null;
+const loadTable = () =>
+  import("../data/seo-static").then((module) => (table = module));
 
 /**
  * Single source of per-route SEO. Reads the same data the build-time pre-render
@@ -9,13 +19,36 @@ import { pageUrl } from "./structured-data.js";
  * HTML never drift apart. Every page renders exactly one of these.
  *
  * Usage: <Seo route="book-tests" />, or <Seo route="" /> for the homepage.
- * Pages with no public URL of their own (404, deleteme) pass `seo` and no
- * route, and get no canonical.
+ * Test pages pass `price` so the MedicalTest offer carries the price the visitor
+ * is shown. Pages with no public URL of their own (404, deleteme) pass `seo` and
+ * no route, and get no canonical.
  */
-export default function Seo({ route, seo }) {
+export default function Seo({ route, seo, price }) {
+  const [data, setData] = useState(table);
+
+  useEffect(() => {
+    if (data) return;
+    let live = true;
+    // A failed load leaves the pre-rendered tags in place, which are right for
+    // the page the visitor landed on.
+    loadTable()
+      .then((module) => live && setData(module))
+      .catch(() => {});
+    return () => {
+      live = false;
+    };
+  }, [data]);
+
   // Blog pages pass `seo` directly: their entries are built from the article
   // registry, which must not be reachable from the other pages' bundles.
-  const page = seo || (route === "" ? HOME_SEO : STATIC_ROUTE_SEO[route]);
+  const page = !data
+    ? null
+    : seo ||
+      (route === ""
+        ? data.HOME_SEO
+        : price
+          ? data.seoWithPrice(route, price)
+          : data.STATIC_ROUTE_SEO[route]);
 
   // React appends its own tags and never adopts the ones already in the HTML,
   // so without this every page ends up with two descriptions, two canonicals
@@ -30,7 +63,7 @@ export default function Seo({ route, seo }) {
   if (!page) return null;
 
   const url = route === undefined ? null : pageUrl(route);
-  const image = page.image || DEFAULT_OG_IMAGE;
+  const image = page.image || data.DEFAULT_OG_IMAGE;
   const ogTitle = page.ogTitle || page.title;
   const ogDescription = page.ogDescription || page.description;
   const jsonld = page.jsonld

@@ -185,14 +185,28 @@ async function loadPageRenderer() {
 const HOME_SIGN_IN =
   '<p class="text-[1.05rem] leading-[1.85] text-text-secondary font-body mb-6">Create an account or sign in with email, phone, or Google to book a test and access your results at <a href="https://app.betterhealth.africa">app.betterhealth.africa</a>.</p>'
 
-async function renderedBody(renderPage, route, page) {
+// The photo a page marks fetchPriority="high" is its hero. The pre-rendered
+// body has no images and React replaces it on mount, so without a preload the
+// phone only asks for the hero after the page's scripts have downloaded and run.
+// On mobile data that left the hero 8-9 s out on the ad landing pages.
+const heroImage = (rendered) => {
+  for (const img of rendered.match(/<img\b[^>]*>/gi) || []) {
+    if (!/\bfetchpriority="high"/i.test(img)) continue
+    const src = img.match(/\bsrc="([^"]+)"/)?.[1]
+    if (src && src.startsWith('/') && !src.startsWith('//')) return src
+  }
+  return null
+}
+
+async function renderedPage(renderPage, route, page) {
   try {
-    const content = pageToStaticHtml(await renderPage(`/${route}`))
+    const rendered = await renderPage(`/${route}`)
+    const content = pageToStaticHtml(rendered)
     if (!content.includes('<h1')) throw new Error('no <h1> in the rendered page')
-    return fallbackPage(route ? content : content + HOME_SIGN_IN)
+    return { body: fallbackPage(route ? content : content + HOME_SIGN_IN), hero: heroImage(rendered) }
   } catch (error) {
     console.warn(`[prerender] /${route}: using the short fallback. ${error.message}`)
-    return marketingFallback(page)
+    return { body: marketingFallback(page), hero: null }
   }
 }
 
@@ -276,8 +290,19 @@ function prerenderSeoPlugin() {
         return html.replace(re, (_, start, end) => start + esc(value) + end)
       }
 
+      // Only a file the build actually wrote: a preload of a missing file costs a
+      // request and a console warning on every visit.
+      const heroPreload = (route, hero) => {
+        if (!hero) return ''
+        if (!fs.existsSync(path.join(distDir, decodeURI(hero)))) {
+          console.warn(`[prerender] /${route}: hero ${hero} is not in dist, so no preload`)
+          return ''
+        }
+        return `    <link rel="preload" as="image" href="${esc(hero)}" fetchpriority="high" />`
+      }
+
       // The values must match what src/components/Seo.jsx renders.
-      const withHead = (route, page) => {
+      const withHead = (route, page, hero = null) => {
         const url = pageUrl(route)
         const image = page.image || DEFAULT_OG_IMAGE
         const ogTitle = page.ogTitle || page.title
@@ -303,6 +328,7 @@ function prerenderSeoPlugin() {
           // hydration is a noindex that may never be seen.
           page.noindex ? '    <meta name="robots" content="noindex, follow" data-static-seo />' : '',
           renderJsonLd(page),
+          heroPreload(route, hero),
         ].filter(Boolean).join('\n')
         return html.replace('</head>', () => `${extra}\n  </head>`)
       }
@@ -317,21 +343,25 @@ function prerenderSeoPlugin() {
         }
       }
 
-      fs.writeFileSync(indexPath, injectBody(withHead('', HOME_SEO), await renderedBody(renderPage, '', HOME_SEO)))
+      const home = await renderedPage(renderPage, '', HOME_SEO)
+      fs.writeFileSync(indexPath, injectBody(withHead('', HOME_SEO, home.hero), home.body))
 
       for (const [route, page] of Object.entries(ROUTE_SEO)) {
         const article = route.startsWith('blog/') && getArticle(route.slice('blog/'.length))
+        // noindex pages are paid-ad landing variants: they keep the short body
+        // but still get their hero preloaded, since ads are where speed counts.
+        const rendered = article || route === 'blog' ? null : await renderedPage(renderPage, route, page)
         const body = article
           ? articleToHtml(article)
           : route === 'blog'
             ? blogIndexFallback(page)
             : page.noindex
               ? marketingFallback(page)
-              : await renderedBody(renderPage, route, page)
+              : rendered.body
 
         const outDir = path.join(distDir, route)
         fs.mkdirSync(outDir, { recursive: true })
-        fs.writeFileSync(path.join(outDir, 'index.html'), injectBody(withHead(route, page), body))
+        fs.writeFileSync(path.join(outDir, 'index.html'), injectBody(withHead(route, page, rendered?.hero), body))
       }
 
       // Generate sitemap.xml + llms.txt / llms-full.txt from the same data.

@@ -52,35 +52,27 @@
     <!-- Google tag (gtag.js) + Google Tag Manager + Meta Pixel -->
     <script>
       if (window.__BH_TRACKING_ENABLED__) {
+        // The three tag scripts are about 400 KB. Requested with the page, they
+        // shared a phone's mobile data with the page's own scripts and photo and
+        // pushed the first view 8-9 s out on the ad landing pages. So the queues
+        // are set up here, and every call (the PageView included) is held in
+        // them; the scripts themselves are requested once the page has loaded or
+        // the visitor first touches it, whichever comes first, and then send
+        // what was queued. A visitor who leaves before either is not counted.
         window.dataLayer = window.dataLayer || [];
         window.gtag = function () { window.dataLayer.push(arguments); };
-
-        var gtagSrc = document.createElement('script');
-        gtagSrc.async = true;
-        gtagSrc.src = 'https://www.googletagmanager.com/gtag/js?id=G-1KTCH9TZLV';
-        document.head.appendChild(gtagSrc);
         window.gtag('js', new Date());
         window.gtag('config', 'G-1KTCH9TZLV');
+        window.dataLayer.push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
 
-        (function (w, d, s, l, i) {
-          w[l] = w[l] || [];
-          w[l].push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
-          var f = d.getElementsByTagName(s)[0],
-            j = d.createElement(s),
-            dl = l != 'dataLayer' ? '&l=' + l : '';
-          j.async = true;
-          j.src = 'https://www.googletagmanager.com/gtm.js?id=' + i + dl;
-          f.parentNode.insertBefore(j, f);
-        })(window, document, 'script', 'dataLayer', 'GTM-MS22RHNF');
-
-        !function(f,b,e,v,n,t,s)
-        {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-        n.callMethod.apply(n,arguments):n.queue.push(arguments)};
-        if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
-        n.queue=[];t=b.createElement(e);t.async=!0;
-        t.src=v;s=b.getElementsByTagName(e)[0];
-        s.parentNode.insertBefore(t,s)}(window,document,'script',
-        'https://connect.facebook.net/en_US/fbevents.js');
+        !function (f) {
+          if (f.fbq) return;
+          var n = f.fbq = function () {
+            n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments);
+          };
+          if (!f._fbq) f._fbq = n;
+          n.push = n; n.loaded = !0; n.version = '2.0'; n.queue = [];
+        }(window);
         // Meta's automatic events read button text and page metadata on every
         // page (a time slot on /consultation/wellness/ was sent as innerText),
         // which can carry a health concern past stripHealthConcern(). Off here,
@@ -89,6 +81,28 @@
         fbq('set', 'autoConfig', false, '2118966258986670');
         fbq('init', '2118966258986670');
         fbq('track', 'PageView');
+
+        (function () {
+          var done = false;
+          var events = ['pointerdown', 'keydown', 'scroll', 'touchstart'];
+          function add(src) {
+            var s = document.createElement('script');
+            s.async = true;
+            s.src = src;
+            document.head.appendChild(s);
+          }
+          function load() {
+            if (done) return;
+            done = true;
+            events.forEach(function (e) { removeEventListener(e, load, true); });
+            add('https://www.googletagmanager.com/gtag/js?id=G-1KTCH9TZLV');
+            add('https://www.googletagmanager.com/gtm.js?id=GTM-MS22RHNF');
+            add('https://connect.facebook.net/en_US/fbevents.js');
+          }
+          events.forEach(function (e) { addEventListener(e, load, { capture: true, passive: true }); });
+          if (document.readyState === 'complete') load();
+          else addEventListener('load', load);
+        })();
       }
     </script>
     <!-- End analytics -->

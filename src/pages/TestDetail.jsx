@@ -12,7 +12,6 @@ import { joinUrl } from "../lib/app-links";
 import { trackViewContent } from "../lib/analytics";
 import { panelCode } from "../data/app-catalogue";
 import { PANEL_PHOTOS } from "../data/panel-photos";
-import { seoWithPrice } from "../data/seo-static";
 import {
   usePricingCatalogue,
   withBackendPanelPrice,
@@ -121,7 +120,7 @@ export default function TestDetailPage() {
   return (
     <div className="bg-base min-h-screen overflow-x-hidden pb-[84px] sm:pb-0">
       {/* The price can be fresher than the one baked at build time. */}
-      <Seo route={route} seo={seoWithPrice(route, panel.price)} />
+      <Seo route={route} price={panel.price} />
       <Nav />
       <main>
 

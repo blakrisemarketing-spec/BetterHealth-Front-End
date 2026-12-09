@@ -9,7 +9,6 @@ import GradientOrb from "../components/ui/GradientOrb";
 import { getSingleTestDetail } from "../data/single-test-details";
 import { joinUrl } from "../lib/app-links";
 import { testCode } from "../data/app-catalogue";
-import { seoWithPrice } from "../data/seo-static";
 import {
   usePricingCatalogue,
   withBackendPanelPrices,
@@ -64,7 +63,7 @@ export default function SingleTestDetailPage() {
   return (
     <div className="bg-base min-h-screen overflow-x-hidden">
       {/* The price can be fresher than the one baked at build time. */}
-      <Seo route={route} seo={seoWithPrice(route, test.price)} />
+      <Seo route={route} price={test.price} />
       <Nav />
       <main>
 
