@@ -52,7 +52,7 @@ Use "show, not tell":
 - Background may be full-frame, patterned, or cinematic.
 - Slides should feel like one complete image, not icons pasted on cards.
 - Use labels, pills, cards, and CTAs sparingly as HTML overlays.
-- Keep the logo, Quicksand, safe zones, and medical disclaimer.
+- Keep the logo, Quicksand, and safe zones.
 
 ### Real-Life Human Story
 
@@ -77,7 +77,7 @@ Loosen normal brand restraint for attention:
 2. Classify the asset type and choose a visual mode.
 3. Read only the relevant reference:
    - `references/visual-modes.md` for design rules and layouts.
-   - `references/copy-rules.md` for BetterHealth copy guardrails.
+   - `references/copy-rules.md` for BetterHealth copy guardrails (non-marketing content only; not ads or social posts).
    - `references/image-prompts.md` before generating medical or lifestyle imagery.
 4. Locate the BetterHealth Media repo when rendering project assets:
    `/Users/greatdamzi/Documents/01. GitHub/BetterHealth-Media`
@@ -129,5 +129,5 @@ Do not imply a test diagnoses everything by itself. Use careful language:
 - "understand your results"
 - "with symptoms, history, medicines, and other tests where needed"
 
-Keep severe/urgent symptom disclaimers on health education assets:
+Severe/urgent symptom disclaimer, for non-marketing health education only (not ads or social posts):
 `General education only. For severe or urgent symptoms, seek medical care.`

@@ -9,7 +9,7 @@ Selected lenses:
 
 ### Tested Advertising Methods
 Hook diagnosis:
-Recommended opening:
+Recommended opening (with hook type):
 
 ### Breakthrough Advertising
 Audience awareness:
@@ -35,7 +35,9 @@ Proof gap and testable outcome:
 Chosen direction:
 Why this direction wins:
 Approved core message:
-Hook options ranked:
+Hook options ranked (each with its hook type):
+Reader of one:
+Share reason / save reason:
 Claims or proof to verify:
 Test hypothesis and metric:
 ```

@@ -9,4 +9,6 @@ For any BetterHealth social content task:
 3. Draft from the templates in `.agents/content-pipeline/templates/` and save durable content kits in `.agents/social-content/`.
 4. For image work, follow `.agents/skills/bh-social-visual-system/SKILL.md` and its references. Generate imagery without text, then compose and inspect the final asset.
 
-Health content is general education, not a diagnosis. Keep claims supportable and use the copy guardrails in `.agents/skills/bh-social-visual-system/references/copy-rules.md`.
+Every ad, marketing piece and social post follows `.agents/content-pipeline/marketing-copy-rules.md`: optimize the hook, give every title a named hook type, build curiosity, make it worth sharing and saving, and write for an audience of one.
+
+For non-marketing health content (education, app copy), keep claims supportable and use the copy guardrails in `.agents/skills/bh-social-visual-system/references/copy-rules.md`. Marketing, ads and social posts are not bound by those guardrails; they follow Ghana law and Meta's Advertising Standards.

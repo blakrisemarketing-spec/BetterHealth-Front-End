@@ -8,12 +8,18 @@ Audience:
 Primary job:
 Primary format:
 Primary CTA:
+Reader of one:
+Hook type:
+Share reason:
+Save reason:
 
 ## Council Synthesis
 
 ## Core Message
 
-## Clinical Guardrail
+## Hook
+Chosen:
+Other hooks tested (with types):
 
 ## Sources
 -
@@ -47,8 +53,9 @@ Source path:
 Rendered output path:
 
 ## QA
+- [ ] Marketing checklist in `../marketing-copy-rules.md` passed (marketing, ads, social)
 - [ ] Claims and sources checked
-- [ ] Forbidden / certainty language removed
+- [ ] Copy-rules language checked (non-marketing content only)
 - [ ] Council decision reflected in copy
 - [ ] Visual mode selected
 - [ ] Safe zones checked in final render

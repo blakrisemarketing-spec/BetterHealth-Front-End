@@ -130,19 +130,24 @@ Date:
 Platform(s):
 Pillar:
 Audience:
+Reader of one:
 Awareness stage:
 Post job:
 Core idea:
 Hook:
+Hook type:
+Share reason:
+Save reason:
 Proof:
 CTA:
-Clinical guardrail:
 Format:
 Creative notes:
 Metric to watch:
 ```
 
 ## Content Rules
+
+These apply to non-marketing content only. They do not apply to marketing, ads or social media (Damzi, 2026-12-09).
 
 - Do not revive the retired fallback formulations about panic and clearer next steps, or about symptoms and diagnosis.
 - Preferred phrasing: "Symptoms are signals. It's your body's way of telling you something is not right."

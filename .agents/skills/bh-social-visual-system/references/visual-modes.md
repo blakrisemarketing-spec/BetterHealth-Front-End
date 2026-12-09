@@ -8,7 +8,7 @@
 - Educational medical accent: restrained red `#9F3033`; do not use red by default when sage can carry the emphasis.
 - Cards: use only for content modules, CTAs, or repeated items; do not put cards inside cards.
 - Safe zones: keep important copy comfortably inside the frame.
-- Footer disclaimer: use for health education posts.
+- Footer disclaimer: non-marketing health education only; not for ads or social posts.
 
 ## Visual Clarity Check
 

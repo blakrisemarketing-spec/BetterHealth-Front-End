@@ -2,13 +2,16 @@
 
 Use this workflow for every post batch, carousel, Reel concept, static post, story sequence, or campaign asset. The output is a reusable content kit, not just a draft caption.
 
+Every ad, marketing piece and social post follows [`marketing-copy-rules.md`](marketing-copy-rules.md) (Damzi, 2026-12-09): optimize the hook, give every title a named hook type, build curiosity, make it worth sharing and worth saving, and write for an audience of one.
+
 ## 1. Frame the Brief
 
 Create `templates/content-brief.md` first. Decide:
 
-- one audience and one post job: awareness, education, trust, conversion, or engagement;
+- one reader of one (name, age, town, situation, the moment the post meets her) and one post job: awareness, education, trust, conversion, or engagement;
 - one core idea the audience should remember;
 - one practical action or CTA;
+- the share reason (who they send it to, and why) and the save reason (why they need it again);
 - the relevant test, process, or service claim;
 - evidence available and any clinical boundary.
 
@@ -35,11 +38,12 @@ Capture the review in `templates/council-review.md`. Keep disagreements that mat
 
 Use `templates/content-kit.md`. A complete kit includes:
 
-- approved core message and guardrail;
+- approved core message;
+- the chosen hook, its hook type, and the other hooks it beat;
 - every slide or frame in reading order;
 - caption and platform adaptations;
 - CTA, comments/DM prompt, and story sequence where relevant;
-- source links for medical or numerical claims;
+- source links for medical or numerical claims (non-marketing content);
 - visual mode and visual direction;
 - production paths and review status.
 
@@ -47,16 +51,17 @@ Save approved kits as `.agents/social-content/day-NNN-posting-kit.md`.
 
 ## 4. Pass the Health-Safety Gate
 
-For health education:
+For health education that is not marketing, advertising or social media. This gate does not apply to ads, marketing copy or social posts (Damzi, 2026-12-09); those follow Ghana law and Meta's Advertising Standards.
 
 - separate symptoms, risk factors, screening, and diagnosis;
 - say what a test can help with and where it needs clinical context;
 - do not turn a symptom list into a self-diagnosis;
-- do not invent prevalence numbers, proof, testimonials, or results;
 - include the standard urgent-symptom disclaimer on educational visual assets;
 - record the primary sources used.
 
-Read `../skills/bh-social-visual-system/references/copy-rules.md` before finalising the copy. It contains the current banned language and preferred BetterHealth phrasing.
+For non-marketing content, read `../skills/bh-social-visual-system/references/copy-rules.md` before finalising the copy.
+
+For all content, marketing included: never invent prevalence numbers, proof, testimonials, or results.
 
 ## 5. Choose the Visual Mode
 
@@ -87,7 +92,7 @@ Before approval, verify:
 
 ## 7. Publish and Learn
 
-Store the source, rendered output path, caption, and posting notes in the kit. After publishing, record saves, shares, comments, DMs, profile visits, link clicks, and booking clicks. Turn real audience questions into the next brief.
+Store the source, rendered output path, caption, and posting notes in the kit. After publishing, record saves, shares, comments, DMs, profile visits, link clicks, and booking clicks, and note which hook type won. Turn real audience questions into the next brief.
 
 ## Portable Prompt Starters
 

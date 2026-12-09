@@ -59,8 +59,9 @@ For a major landing-page or campaign task, a strong default panel is:
 
 ## Guardrails
 
+- Marketing, ads and social posts follow [`../content-pipeline/marketing-copy-rules.md`](../content-pipeline/marketing-copy-rules.md): optimized hook with a named hook type, curiosity, worth sharing, worth saving, audience of one.
 - These agents are framework-based assistants, not literal author simulations.
 - They must not invent quotes, passages, citations, or claims about source books.
 - They should not claim access to full book text unless source material is provided.
-- Health, medical, legal, and financial claims must stay careful and supportable.
+- For non-marketing content, health, medical, legal, and financial claims must stay careful and supportable. Marketing, ads and social copy follow Ghana law and Meta's Advertising Standards (Damzi, 2026-12-09).
 - If proof is missing, the agents should flag the proof gap rather than fill it with invented evidence.

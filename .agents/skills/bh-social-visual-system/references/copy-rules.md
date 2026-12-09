@@ -1,4 +1,6 @@
-# BetterHealth Social Copy Rules
+# BetterHealth Copy Rules (non-marketing content)
+
+**Scope (Damzi, 2026-12-09):** these rules apply only to content that is not marketing, advertising or social media, such as patient education, app copy and results explanations. They do not apply to ads, marketing copy or social posts. Those follow Ghana law and Meta's own Advertising Standards only.
 
 ## Voice
 

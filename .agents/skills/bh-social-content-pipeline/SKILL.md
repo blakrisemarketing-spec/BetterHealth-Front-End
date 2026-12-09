@@ -12,7 +12,8 @@ Produce reusable posting kits, not isolated captions or image prompts.
 1. Read `../../content-pipeline/PLAYBOOK.md`.
 2. Read `../../copywriting-council/README.md` when the request needs copy strategy, hooks, positioning, or a Council review.
 3. Read `../bh-social-visual-system/SKILL.md` when the request creates or changes a social visual.
-4. Read `../bh-social-visual-system/references/copy-rules.md` before approving health copy.
+4. Read `../../content-pipeline/marketing-copy-rules.md` for every ad, marketing piece or social post: optimized hook with a named hook type, curiosity, worth sharing, worth saving, audience of one (Damzi, 2026-12-09).
+5. Read `../bh-social-visual-system/references/copy-rules.md` before approving health copy that is not marketing, ads or social media. It does not apply to marketing, ads or social media (Damzi, 2026-12-09).
 
 ## Workflow
 
@@ -40,7 +41,8 @@ Use `../../content-pipeline/templates/council-review.md` to capture the review.
 
 ## Done Means
 
-- The kit has a clear brief, Council synthesis, copy, source links, guardrails, CTA, and platform adaptations.
+- The kit has a clear brief, Council synthesis, copy, CTA, and platform adaptations.
+- The title uses a named hook type, and the kit records the reader of one, the share reason and the save reason.
 - The visual brief identifies the correct mode and the one visual idea before design begins.
-- Health claims use careful language and retain unresolved proof gaps rather than inventing evidence.
+- Proof gaps stay visible rather than filled with invented evidence.
 - Rendered visual assets have passed the visual-system QA check.
