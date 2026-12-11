@@ -507,7 +507,7 @@ export const screeningBundles = {
       price: "from GHS 400",
     },
   ],
-  note: "Prices vary by location. You\u2019ll see the exact price for your area before you pay. Home collection is available as an add-on for GHS 300.",
+  note: "Prices vary by location. You\u2019ll see the exact price for your area before you pay. Home collection is available as an add-on for GHS 150.",
   cta: "Book a bundle",
 };
 
