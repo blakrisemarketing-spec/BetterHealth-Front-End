@@ -52,9 +52,9 @@ export function getOrganizationSchema() {
     // signals for search sitelinks/knowledge-panel association and AI-engine
     // citation. Kept in sync with the Foundation NGO sameAs in src/data/seo.js.
     sameAs: [
-      "https://www.facebook.com/betterhealth.africa",
+      "https://www.facebook.com/profile.php?id=61586528918760",
       "https://www.instagram.com/betterhealth.africa",
-      "https://www.x.com/BetterHealthAfrica",
+      "https://x.com/BHealth_africa",
       "https://www.tiktok.com/@betterhealth.africa",
     ],
   };

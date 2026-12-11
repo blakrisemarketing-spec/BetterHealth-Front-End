@@ -88,9 +88,9 @@ const FOUNDATION_JSONLD = {
     "Community health screening for working-age adults across Ghana, run with partner organisations. Partners cover the lab tests; the foundation provides the doctors, logistics, results platform and health education.",
   areaServed: { "@type": "Country", name: "Ghana" },
   sameAs: [
-    "https://www.facebook.com/betterhealth.africa",
+    "https://www.facebook.com/profile.php?id=61586528918760",
     "https://www.instagram.com/betterhealth.africa",
-    "https://www.x.com/BetterHealthAfrica",
+    "https://x.com/BHealth_africa",
     "https://www.tiktok.com/@betterhealth.africa",
   ],
 };
