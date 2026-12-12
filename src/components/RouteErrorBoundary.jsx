@@ -1,4 +1,5 @@
 import { Component } from "react";
+import { appReady } from "../lib/app-ready";
 
 /**
  * Catches a render error under the routed <Suspense> — in practice almost
@@ -29,6 +30,8 @@ export default class RouteErrorBoundary extends Component {
 
   componentDidCatch(error) {
     console.error("Route failed to render:", error);
+    // On a first load the app is still off-screen: show this message.
+    appReady();
   }
 
   componentDidUpdate(prevProps) {

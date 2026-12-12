@@ -12,15 +12,20 @@ export default function BookHero({ concerns, onConcern }) {
   return (
     <section data-track-section="hero" className="px-2 sm:px-3 pt-[84px] sm:pt-[96px]">
       <div className="relative overflow-hidden rounded-[28px] sm:rounded-[36px] min-h-[580px] sm:h-[calc(100svh-104px)] sm:max-h-[800px] flex items-end">
-        <img
-          src="/photos/page-book.webp"
-          alt="A BetterHealth phlebotomist taking a blood sample from a woman at her office desk"
-          width="1536"
-          height="1024"
-          loading="eager"
-          fetchPriority="high"
-          className="absolute inset-0 w-full h-full object-cover object-[70%_center] sm:object-center"
-        />
+        <picture>
+          {/* A phone shows only a strip 70% of the way across the photo
+              (scripts/phone-hero-crops.sh): a third of the download. */}
+          <source media="(max-width: 639px)" srcSet="/photos/page-book-phone.webp" />
+          <img
+            src="/photos/page-book.webp"
+            alt="A BetterHealth phlebotomist taking a blood sample from a woman at her office desk"
+            width="1536"
+            height="1024"
+            loading="eager"
+            fetchPriority="high"
+            className="absolute inset-0 w-full h-full object-cover object-[70%_center] sm:object-center"
+          />
+        </picture>
         <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent" />
         <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-r from-black/50 via-black/5 to-transparent" />
 

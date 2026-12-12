@@ -12,6 +12,8 @@ import CallRequest from "../components/booking/CallRequest";
 import { CALL_COPY } from "../data/call-request";
 import { testCode } from "../data/app-catalogue";
 import {
+  BAKED_PRICES,
+  singleTestPrice,
   usePricingCatalogue,
   withBackendPanelPrices,
   withBackendSingleTestPrice,
@@ -66,8 +68,9 @@ export default function SingleTestDetailPage() {
 
   return (
     <div className="bg-base min-h-screen overflow-x-hidden">
-      {/* The price can be fresher than the one baked at build time. */}
-      <Seo route={route} price={test.price} />
+      {/* The price can be fresher than the one baked at build time. Only then
+          does <Seo> need it: the pre-rendered HTML already has the baked one. */}
+      <Seo route={route} price={test.price !== singleTestPrice(BAKED_PRICES, staticTest.slug, staticTest.price) ? test.price : undefined} />
       <Nav />
       <main>
 

@@ -173,6 +173,10 @@ async function fetchPricingCatalogue() {
   };
 }
 
+// The prices baked into this build: what the pre-rendered HTML and its SEO tags
+// show, before any live refresh.
+export const BAKED_PRICES = STATIC_SNAPSHOT;
+
 export function usePricingCatalogue() {
   return useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
 }

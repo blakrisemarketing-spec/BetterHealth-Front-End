@@ -15,6 +15,8 @@ import { CALL_COPY } from "../data/call-request";
 import { panelCode } from "../data/app-catalogue";
 import { PANEL_PHOTOS } from "../data/panel-photos";
 import {
+  BAKED_PRICES,
+  panelPrice,
   usePricingCatalogue,
   withBackendPanelPrice,
   withBackendPanelPrices,
@@ -125,28 +127,40 @@ export default function TestDetailPage() {
 
   const route = `book-tests/${panel.slug}`;
   const photo = PANEL_PHOTOS[panel.slug];
+  // The pre-rendered HTML already carries the SEO tags with the baked price, so
+  // <Seo> only needs the price when the live catalogue has changed it.
+  const bakedPrice = panelPrice(BAKED_PRICES, panel.slug, getTestDetail(slug)?.price);
 
   return (
     <div className="bg-base min-h-screen overflow-x-hidden pb-[84px] sm:pb-0">
       {/* The price can be fresher than the one baked at build time. */}
-      <Seo route={route} price={panel.price} />
+      <Seo route={route} price={panel.price !== bakedPrice ? panel.price : undefined} />
       <Nav />
       <main>
 
-        {/* ── Hero: the package's photo, matching its card on /book-tests ── */}
-        <section className="px-2 sm:px-3 pt-[84px] sm:pt-[96px] pb-10 lg:pb-14">
+        {/* ── Hero: the package's photo, matching its card on /book-tests ──
+            data-prerender-hero: the build copies this section into the page's
+            HTML as it is, so a phone shows the photo, name and price before
+            the scripts arrive (vite.config.js). Keep it free of animations
+            that start hidden. */}
+        <section data-prerender-hero className="px-2 sm:px-3 pt-[84px] sm:pt-[96px] pb-10 lg:pb-14">
           <div className="relative">
             <div className="relative overflow-hidden rounded-[28px] sm:rounded-[36px] bg-forest">
               {photo && (
-                <img
-                  src={photo.src}
-                  alt={photo.alt}
-                  width="1280"
-                  height="720"
-                  loading="eager"
-                  fetchPriority="high"
-                  className="absolute inset-0 w-full h-full object-cover"
-                />
+                <picture>
+                  {/* Below sm the box is about square, so a phone only ever
+                      shows the middle of the photo: send just that part. */}
+                  <source media="(max-width: 639px)" srcSet={photo.phone} />
+                  <img
+                    src={photo.src}
+                    alt={photo.alt}
+                    width="1280"
+                    height="720"
+                    loading="eager"
+                    fetchPriority="high"
+                    className="absolute inset-0 w-full h-full object-cover"
+                  />
+                </picture>
               )}
               <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-black/10" />
               <div aria-hidden="true" className="absolute inset-0 bg-gradient-to-r from-black/45 via-transparent to-transparent" />

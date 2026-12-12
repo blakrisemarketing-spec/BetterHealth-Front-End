@@ -189,21 +189,68 @@ const HOME_SIGN_IN =
 // body has no images and React replaces it on mount, so without a preload the
 // phone only asks for the hero after the page's scripts have downloaded and run.
 // On mobile data that left the hero 8-9 s out on the ad landing pages.
+// A hero inside <picture> may name a smaller file for phones; the preload has
+// to follow the same media query, or phones fetch the big photo for nothing.
 const heroImage = (rendered) => {
+  const local = (src) => (src && src.startsWith('/') && !src.startsWith('//') ? src : null)
+  const pictures = rendered.match(/<picture\b[\s\S]*?<\/picture>/gi) || []
   for (const img of rendered.match(/<img\b[^>]*>/gi) || []) {
     if (!/\bfetchpriority="high"/i.test(img)) continue
-    const src = img.match(/\bsrc="([^"]+)"/)?.[1]
-    if (src && src.startsWith('/') && !src.startsWith('//')) return src
+    const src = local(img.match(/\bsrc="([^"]+)"/)?.[1])
+    if (!src) continue
+    const picture = pictures.find((p) => p.includes(img)) || ''
+    const sources = (picture.match(/<source\b[^>]*>/gi) || [])
+      .map((tag) => ({
+        media: tag.match(/\bmedia="([^"]+)"/)?.[1],
+        src: local(tag.match(/\bsrcset="([^"\s,]+)"/i)?.[1]),
+      }))
+      .filter((source) => source.media && source.src)
+    return { src, sources }
   }
   return null
+}
+
+// A page marks the part of its first screen that must show before the scripts
+// arrive with data-prerender-hero (the package pages our ads open). It goes
+// into the HTML as React rendered it, with the site's own classes, so the
+// phone paints the photo, name and price at once instead of after ~200 KB of
+// JavaScript. React then replaces it with the same markup. Forms are dropped:
+// one that shows before its script submits natively (see static-body.mjs).
+const splitHero = (rendered) => {
+  const start = rendered.search(/<section\b[^>]*\bdata-prerender-hero\b/)
+  if (start < 0) return { hero: null, rest: rendered }
+  const tags = /<\/?section\b[^>]*>/g
+  tags.lastIndex = start
+  let depth = 0
+  let match
+  while ((match = tags.exec(rendered))) {
+    depth += match[0].startsWith('</') ? -1 : 1
+    if (depth === 0) break
+  }
+  if (!match) return { hero: null, rest: rendered }
+  const end = match.index + match[0].length
+  const hero = rendered
+    .slice(start, end)
+    .replace(/<!--[\s\S]*?-->/g, '')
+    .replace(/<form\b[\s\S]*?<\/form>/g, '')
+  return { hero, rest: rendered.slice(0, start) + rendered.slice(end) }
 }
 
 async function renderedPage(renderPage, route, page) {
   try {
     const rendered = await renderPage(`/${route}`)
-    const content = pageToStaticHtml(rendered)
-    if (!content.includes('<h1')) throw new Error('no <h1> in the rendered page')
-    return { body: fallbackPage(route ? content : content + HOME_SIGN_IN), hero: heroImage(rendered) }
+    const { hero, rest } = splitHero(rendered)
+    const content = pageToStaticHtml(rest)
+    if (!(hero || content).includes('<h1')) throw new Error('no <h1> in the rendered page')
+    const body = hero
+      ? '<div class="bg-base min-h-screen overflow-x-hidden">' +
+        hero +
+        '<main class="max-w-[720px] mx-auto px-6 pt-8 pb-16">' +
+        content +
+        FALLBACK_NAV +
+        '</main></div>'
+      : fallbackPage(route ? content : content + HOME_SIGN_IN)
+    return { body, hero: heroImage(rendered) }
   } catch (error) {
     console.warn(`[prerender] /${route}: using the short fallback. ${error.message}`)
     return { body: marketingFallback(page), hero: null }
@@ -294,11 +341,22 @@ function prerenderSeoPlugin() {
       // request and a console warning on every visit.
       const heroPreload = (route, hero) => {
         if (!hero) return ''
-        if (!fs.existsSync(path.join(distDir, decodeURI(hero)))) {
-          console.warn(`[prerender] /${route}: hero ${hero} is not in dist, so no preload`)
+        const files = [hero.src, ...hero.sources.map((source) => source.src)]
+        const missing = files.find((file) => !fs.existsSync(path.join(distDir, decodeURI(file))))
+        if (missing) {
+          console.warn(`[prerender] /${route}: hero ${missing} is not in dist, so no preload`)
           return ''
         }
-        return `    <link rel="preload" as="image" href="${esc(hero)}" fetchpriority="high" />`
+        const link = (href, media) =>
+          `    <link rel="preload" as="image" href="${esc(href)}"${media ? ` media="${esc(media)}"` : ''} fetchpriority="high" />`
+        if (!hero.sources.length) return link(hero.src)
+        // The <img> is the fallback for every width no <source> claims. Only
+        // the phone breakpoint is used today, so "not that" is enough.
+        if (hero.sources.length > 1) {
+          console.warn(`[prerender] /${route}: hero has ${hero.sources.length} <source>s; preloading the first only`)
+        }
+        const [first] = hero.sources
+        return [link(first.src, first.media), link(hero.src, `not all and ${first.media}`)].join('\n')
       }
 
       // The values must match what src/components/Seo.jsx renders.
@@ -385,20 +443,31 @@ export default defineConfig({
     },
   },
   build: {
-    rollupOptions: {
+    rolldownOptions: {
       output: {
-        manualChunks: (id) => {
-          if (id.includes('node_modules')) {
-            if (id.includes('react')) {
-              return 'vendor-react';
-            }
-            if (id.includes('framer-motion')) {
-              return 'vendor-motion';
-            }
-            if (id.includes('lucide-react') || id.includes('react-helmet-async')) {
-              return 'vendor-ui';
-            }
-          }
+        // Explicit groups with priorities. The old manualChunks function ran
+        // through Vite 8's compatibility layer, which pulls each group's
+        // dependencies in with it: React itself ended up inside vendor-motion,
+        // so every page had to download framer-motion (~38 KB gzipped) before
+        // it could start, including pages that never animate anything.
+        codeSplitting: {
+          groups: [
+            {
+              name: 'vendor-react',
+              test: /node_modules[\\/](react|react-dom|scheduler|react-router|react-router-dom|react-helmet-async|react-fast-compare|invariant|shallowequal|cookie|set-cookie-parser)[\\/]/,
+              priority: 30,
+            },
+            {
+              name: 'vendor-motion',
+              test: /node_modules[\\/](framer-motion|motion-dom|motion-utils)[\\/]/,
+              priority: 20,
+            },
+            {
+              name: 'vendor-ui',
+              test: /node_modules[\\/]lucide-react[\\/]/,
+              priority: 10,
+            },
+          ],
         },
       },
     },

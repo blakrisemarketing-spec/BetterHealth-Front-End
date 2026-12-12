@@ -1,8 +1,9 @@
-import { lazy, Suspense, useEffect, useRef } from "react";
+import { lazy, Suspense, useEffect, useLayoutEffect, useRef } from "react";
 import { BrowserRouter, Routes, Route, useLocation, useParams, Navigate } from "react-router-dom";
 import { captureReferralFromUrl } from "./lib/partner-signup";
 import { captureAttributionFromUrl } from "./lib/attribution";
 import { trackPageView, trackBookingIntent } from "./lib/analytics";
+import { appReady } from "./lib/app-ready";
 import ScrollToTop from "./components/ScrollToTop";
 import SiteAnalytics from "./components/SiteAnalytics";
 import RouteErrorBoundary from "./components/RouteErrorBoundary";
@@ -124,6 +125,13 @@ function BookingClickTracker() {
   return null;
 }
 
+// Commits together with the routed page, never with the Suspense spinner, so
+// its layout effect means the real page is in the DOM (src/lib/app-ready.js).
+function AppReady() {
+  useLayoutEffect(() => appReady(), []);
+  return null;
+}
+
 function RoutedErrorBoundary({ children }) {
   const { pathname } = useLocation();
   return <RouteErrorBoundary resetKey={pathname}>{children}</RouteErrorBoundary>;
@@ -223,6 +231,7 @@ export function AppRoutes() {
           <Route path="/ref/:code/:partnerType" element={<ReferralRedirectPage />} />
           <Route path="*" element={<NotFoundPage />} />
         </Routes>
+        <AppReady />
       </Suspense>
       </RoutedErrorBoundary>
     </>
