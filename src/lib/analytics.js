@@ -1,7 +1,8 @@
 // Thin analytics layer shared by every conversion touchpoint on the marketing
 // site. One call fans out to BOTH ad/measurement stacks:
 //   - Meta Pixel  (window.fbq)  — base code lives in index.html
-//   - Google      (window.dataLayer) — GTM (GTM-MS22RHNF) + GA4 (G-1KTCH9TZLV)
+//   - Google      (window.dataLayer) — GTM (GTM-MS22RHNF), which loads GA4
+//                 (G-1KTCH9TZLV) and forwards the events it has tags for
 //
 // The dataLayer pushes below only reach GA4 if a GTM tag forwards them. Until
 // 2026-08-30 index.html loaded GTM-KMH4QTML, which is a *server* container:
@@ -46,13 +47,17 @@ function dataLayerPush(payload) {
 }
 
 /**
- * SPA page view. The Meta base code and GTM already fire once on the initial
- * document load, so callers must only invoke this on subsequent client-side
- * route changes to avoid double-counting the first view.
+ * SPA page view, for Meta. The Meta base code already fires once on the
+ * initial document load, so callers must only invoke this on subsequent
+ * client-side route changes to avoid double-counting the first view.
+ *
+ * GA4 counts route changes itself (enhanced measurement, "page changes based
+ * on browser history events"), so nothing is pushed for Google. A
+ * page_view_spa push used to be forwarded by GTM as well, which counted every
+ * route change twice in GA4.
  */
-export function trackPageView(path) {
+export function trackPageView() {
   fbq("track", "PageView");
-  dataLayerPush({ event: "page_view_spa", page_path: path });
 }
 
 /**
@@ -303,11 +308,11 @@ export function trackExperimentView({ experiment, variant } = {}) {
 /* -------------------------------------------------------------------------
  * App clicks, contact clicks and page-optimisation events.
  *
- * These go to GA4 through gtag, not a dataLayer event push. GTM-MS22RHNF only
- * forwards five events
- * (schedule_consultation, booking_step, generate_lead, begin_checkout,
- * page_view_spa), so any other pushed event never reaches GA4. Do not also add
- * GTM tags for the names below, or they will be counted twice.
+ * GA4 only. Pushed to the dataLayer like the events above; in GTM-MS22RHNF one
+ * GA4 event tag ("GA4 - site events") fires on these seven names and sends the
+ * five parameters below. A new event here needs its name added to that tag's
+ * trigger, or it never reaches GA4. A new parameter needs a Data Layer
+ * Variable and a row in that tag.
  *
  * The parameter names are ones GA4 already reports on (method, content_type,
  * content_id, percent_scrolled) or that are already registered (lead_source),
@@ -319,11 +324,18 @@ export function trackExperimentView({ experiment, variant } = {}) {
  * Which pages may send them is decided in src/lib/site-tracking.js.
  * ---------------------------------------------------------------------- */
 
-const GA4_ID = "G-1KTCH9TZLV";
+// GTM keeps every pushed key until it is pushed again, so a parameter one
+// event leaves out would otherwise be sent with the previous event's value.
+const GA4_EVENT_PARAMS = {
+  method: undefined,
+  content_type: undefined,
+  content_id: undefined,
+  percent_scrolled: undefined,
+  lead_source: undefined,
+};
 
 function ga4Event(name, params) {
-  if (!trackingEnabled() || typeof window.gtag !== "function") return;
-  window.gtag("event", name, { ...params, send_to: GA4_ID });
+  dataLayerPush({ ...GA4_EVENT_PARAMS, ...params, event: name });
 }
 
 /**
