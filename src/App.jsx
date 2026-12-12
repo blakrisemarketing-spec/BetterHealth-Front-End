@@ -86,7 +86,7 @@ function RouteAnalytics() {
       firstRender.current = false;
       return;
     }
-    trackPageView(location.pathname + location.search);
+    trackPageView();
   }, [location.pathname, location.search]);
   return null;
 }
