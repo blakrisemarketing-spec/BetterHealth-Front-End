@@ -7,11 +7,18 @@ import { pageUrl } from "./structured-data.js";
 // catalogue: about 110 KB gzipped, more than React. Imported up front, every
 // page waited for it before showing anything, which on a phone on mobile data
 // put the hero 8-9 s out. The pre-rendered HTML already carries the right tags
-// for the page a visitor lands on (vite.config.js), so the table loads after
-// the page has rendered and only matters once they move to another page.
+// for the page a visitor lands on (vite.config.js), so the table is only
+// fetched once they move to another page, or when a test page's live price
+// differs from the baked one (its caller then passes `price`). Most ad visitors
+// read one page and leave, and on mobile data the table is ~75 KB they never use.
 let table = null;
 const loadTable = () =>
   import("../data/seo-static").then((module) => (table = module));
+
+const landingPath = typeof window === "undefined" ? null : window.location.pathname;
+const trimSlash = (path) => path.replace(/\/+$/, "") || "/";
+const isLandingPage = (route) =>
+  route !== undefined && landingPath !== null && trimSlash(landingPath) === trimSlash(`/${route}`);
 
 /**
  * Single source of per-route SEO. Reads the same data the build-time pre-render
@@ -25,9 +32,11 @@ const loadTable = () =>
  */
 export default function Seo({ route, seo, price }) {
   const [data, setData] = useState(table);
+  // Nothing to change on the page the visitor landed on unless the price moved.
+  const needed = !(isLandingPage(route) && !price);
 
   useEffect(() => {
-    if (data) return;
+    if (data || !needed) return;
     let live = true;
     // A failed load leaves the pre-rendered tags in place, which are right for
     // the page the visitor landed on.
@@ -37,7 +46,7 @@ export default function Seo({ route, seo, price }) {
     return () => {
       live = false;
     };
-  }, [data]);
+  }, [data, needed]);
 
   // Blog pages pass `seo` directly: their entries are built from the article
   // registry, which must not be reachable from the other pages' bundles.
