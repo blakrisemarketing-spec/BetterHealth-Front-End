@@ -20,7 +20,31 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Quicksand:wght@300..700&display=swap" />
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Quicksand:wght@300..700&display=swap" media="print" onload="this.media='all'" />
+    <!-- A pre-rendered headline marked data-hero-font (the homepage's) stays
+         hidden until its font has loaded, for at most 3 s, or until the app
+         swaps in (src/main.jsx). Painted in the fallback font first, it would
+         be smaller than the app's copy, and the browser would then count the
+         app's copy, after all the JavaScript, as the Largest Contentful Paint. -->
+    <script>
+      (function () {
+        var html = document.documentElement;
+        var show = function () { html.classList.remove('hero-font-wait'); };
+        html.classList.add('hero-font-wait');
+        setTimeout(show, 3000);
+        window.__bhFontsLoaded = function () {
+          // A frame only runs once the site's own stylesheet applies, so the
+          // headline's computed font is the real one, not the browser default.
+          requestAnimationFrame(function check() {
+            var h = document.querySelector('[data-hero-font]');
+            if (!h && document.readyState === 'loading') return requestAnimationFrame(check);
+            if (!h || !document.fonts || !document.fonts.load) return show();
+            var s = getComputedStyle(h);
+            document.fonts.load(s.fontWeight + ' ' + s.fontSize + ' ' + s.fontFamily, h.textContent).then(show, show);
+          });
+        };
+      })();
+    </script>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Quicksand:wght@300..700&display=swap" media="print" onload="this.media='all'; window.__bhFontsLoaded && window.__bhFontsLoaded()" />
     <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Quicksand:wght@300..700&display=swap" /></noscript>
     <!--
       Analytics host gate — tracking is PRODUCTION ONLY.

@@ -131,7 +131,8 @@ export function ScanStage({ size = "full", className = "" }) {
         </svg>
         <div className="absolute left-[420px] top-0 rotate-[5deg]">
           <Phone label="BetterHealth meal page: ampesi and kontomire stew, 1,591 kcal, with protein, carbs, fat and fibre">
-            <img src="/app-screens/food-meal-v2.webp" alt="" className="absolute inset-0 w-full h-full object-cover object-top" width="600" height="1304" />
+            {/* fetchPriority marks the hero photo the build preloads (vite.config.js). */}
+            <img src="/app-screens/food-meal-v2.webp" alt="" fetchPriority="high" className="absolute inset-0 w-full h-full object-cover object-top" width="600" height="1304" />
           </Phone>
         </div>
         {SCAN_LABELS.map((l) => (

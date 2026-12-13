@@ -39,14 +39,18 @@ function Checks({ className = "" }) {
   );
 }
 
-/* Variant A: centred headline, one big phone with two more fanned behind it. */
+/* Variant A: centred headline, one big phone with two more fanned behind it.
+   data-prerender-hero: the build copies this section into the homepage's HTML
+   as it is, so a phone shows the headline before the scripts arrive
+   (vite.config.js). Keep it free of animations that start hidden. */
 function CentredHero() {
   return (
-    <section data-track-section="hero" className="relative overflow-hidden pt-[124px] md:pt-[150px] px-4 sm:px-6">
+    <section data-prerender-hero data-track-section="hero" className="relative overflow-hidden pt-[124px] md:pt-[150px] px-4 sm:px-6">
       <Sky />
       <div className="relative max-w-[1100px] mx-auto text-center">
         <Pill />
-        <h1 className="l-head text-l-ink leading-[0.96] text-[48px] sm:text-[72px] lg:text-[84px] xl:text-[96px] mb-7"><Title /></h1>
+        {/* data-hero-font: hidden until its font loads, see index.html. */}
+        <h1 data-hero-font className="l-head text-l-ink leading-[0.96] text-[48px] sm:text-[72px] lg:text-[84px] xl:text-[96px] mb-7"><Title /></h1>
         <p className="text-[18px] sm:text-[20px] leading-[1.55] text-l-muted font-medium max-w-[540px] mx-auto mb-9">{COPY.sub}</p>
         <StoreButtons size="lg" className="justify-center mb-6" />
         <Checks className="justify-center" />

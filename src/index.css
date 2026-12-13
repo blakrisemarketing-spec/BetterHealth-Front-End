@@ -62,6 +62,11 @@ h1, h2, h3, .font-heading {
   }
 }
 
+/* See the script next to the font stylesheet in index.html. */
+.hero-font-wait [data-hero-font] {
+  visibility: hidden;
+}
+
 /* ── Launch homepage looks (src/lib/home-experiment.js) ──
    :root holds the white look, which every page uses. The homepage can still
    show the others with ?look=. */

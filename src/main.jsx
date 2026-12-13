@@ -29,13 +29,31 @@ window.addEventListener('vite:preloadError', () => {
 
 // See src/lib/app-ready.js. The 15 s cap is a backstop for a page that never
 // reports ready; until the swap, the pre-rendered page and its links still work.
+const heroAnimations = (el) => {
+  const hero = el.querySelector('[data-prerender-hero]')
+  return hero && typeof hero.getAnimations === 'function' ? hero.getAnimations({ subtree: true }) : []
+}
+
 const root = document.getElementById('root')
 let container = root
 if (root.firstElementChild) {
   container = document.createElement('div')
   container.id = 'root'
   const show = () => {
-    if (root.isConnected) root.replaceWith(container)
+    if (!root.isConnected) return
+    const before = heroAnimations(root).map((a) => [a.animationName, a.currentTime])
+    root.replaceWith(container)
+    // The app's headline shows at once, font or not (see index.html).
+    document.documentElement.classList.remove('hero-font-wait')
+    // CSS animations in the new copy start from zero. Give each the progress of
+    // its twin in the static hero (the homepage's floating labels and sky), in
+    // the same frame, so nothing jumps. Only when both copies match exactly.
+    const after = heroAnimations(container)
+    if (after.length !== before.length) return
+    if (after.some((a, i) => a.animationName !== before[i][0])) return
+    after.forEach((a, i) => {
+      if (before[i][1] != null) a.currentTime = before[i][1]
+    })
   }
   whenAppReady(show)
   setTimeout(show, 15000)

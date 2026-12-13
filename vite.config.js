@@ -236,6 +236,14 @@ const splitHero = (rendered) => {
   return { hero, rest: rendered.slice(0, start) + rendered.slice(end) }
 }
 
+// The element around the hero. A page whose hero needs its own page-level
+// classes or attributes (the homepage's data-look sets its colours and font)
+// marks its outer element data-prerender-page, and the hero is wrapped in a
+// copy of that element's opening tag. The package pages use the default.
+const heroWrapper = (rendered) =>
+  rendered.match(/<div\b[^>]*\bdata-prerender-page\b[^>]*>/)?.[0] ??
+  '<div class="bg-base min-h-screen overflow-x-hidden">'
+
 async function renderedPage(renderPage, route, page) {
   try {
     const rendered = await renderPage(`/${route}`)
@@ -243,10 +251,11 @@ async function renderedPage(renderPage, route, page) {
     const content = pageToStaticHtml(rest)
     if (!(hero || content).includes('<h1')) throw new Error('no <h1> in the rendered page')
     const body = hero
-      ? '<div class="bg-base min-h-screen overflow-x-hidden">' +
+      ? heroWrapper(rendered) +
         hero +
         '<main class="max-w-[720px] mx-auto px-6 pt-8 pb-16">' +
         content +
+        (route ? '' : HOME_SIGN_IN) +
         FALLBACK_NAV +
         '</main></div>'
       : fallbackPage(route ? content : content + HOME_SIGN_IN)

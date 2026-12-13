@@ -60,7 +60,9 @@ export default function Home() {
   useEffect(() => reportHomeVariant(variant), [variant]);
 
   return (
-    <div data-look={variant.look} className="bg-l-bg text-l-ink min-h-screen overflow-x-hidden">
+    // data-prerender-page: the build wraps the pre-rendered hero in this
+    // element, so it has the look's colours and font before the scripts load.
+    <div data-prerender-page data-look={variant.look} className="bg-l-bg text-l-ink min-h-screen overflow-x-hidden">
       <Seo route="" />
       <Helmet>
         <meta name="theme-color" content={variant.look === "dark" ? "#0C110F" : "#FFFFFF"} />
