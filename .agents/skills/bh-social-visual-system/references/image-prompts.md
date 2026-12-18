@@ -1,6 +1,6 @@
 # BetterHealth Image Prompt Patterns
 
-Generate backgrounds without text. Add copy in HTML/CSS.
+Generate backgrounds without text. For original casting use references for setting, light and mood. Avoid close likenesses of reference people. Check both crops for action, anatomy, appropriate clothing and local context. See [Photo campaigns](photo-campaigns.md). Add copy in HTML/CSS.
 
 ## Photorealistic Medical Explainer Background
 

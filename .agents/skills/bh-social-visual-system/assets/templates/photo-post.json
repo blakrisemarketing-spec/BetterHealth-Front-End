@@ -1,0 +1,11 @@
+{
+  "photo": "photo.png",
+  "logo": "logo.png",
+  "headline": ["So you think you can walk?", "Prove it."],
+  "sizes": [65, 115],
+  "support": "10,000 steps a day for 31 days.",
+  "invitation": ["Join the BetterHealth", "January Walk Challenge."],
+  "cta": "Download the app",
+  "feed": {"corner": "bottom-right", "focus": [0.5, 0.5], "top": "sky"},
+  "vertical": {"corner": "bottom-right", "focus": [0.5, 0.5], "top": "sky"}
+}

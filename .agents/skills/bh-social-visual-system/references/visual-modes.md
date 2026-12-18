@@ -2,7 +2,7 @@
 
 ## Shared Brand Rules
 
-- Logo: use BetterHealth Africa logo, usually top-left.
+- Logo: use BetterHealth Africa logo, in whichever corner has the most room. Never centre it. Use white over dark areas and the colour logo on light areas.
 - Type: Quicksand only, weights 300-700.
 - Core colours: warm cream `#F5F3EE`, sage `#6B8E7F`, deep text `#2B3A3A`.
 - Educational medical accent: restrained red `#9F3033`; do not use red by default when sage can carry the emphasis.
@@ -38,7 +38,7 @@ If the answer to question 3 is no, simplify the visual. If the answer to questio
 Use for single-image posts and brand-led messages.
 
 Layout patterns:
-- Logo top-left, badge/top-right if campaign-coded.
+- Choose an open corner for the logo. Keep any campaign badge clear of it.
 - Large type-led headline.
 - One supporting paragraph or CTA block.
 - Plain cream background or subtle brand texture.

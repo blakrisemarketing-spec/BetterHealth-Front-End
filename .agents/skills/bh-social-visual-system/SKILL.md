@@ -1,6 +1,6 @@
 ---
 name: bh-social-visual-system
-description: BetterHealth Africa social visual production system. Use when creating or improving BetterHealth social media images, Instagram feed posts, Instagram stories, carousels, educational explainers, health-test visuals, carousel hero slides, CTA graphics, announcement graphics, or lifestyle/patient-scene social assets. Covers visual-mode selection, brand rules, photorealistic medical imagery, Ghana-market realism, safe zones, copy guardrails, HTML/CSS composition, and render verification.
+description: BetterHealth Africa social visual production system. Use when creating or improving BetterHealth social media images, paid ads, campaign creatives, Reels covers, Instagram feed posts, Instagram stories, carousels, educational explainers, health-test visuals, carousel hero slides, CTA graphics, announcement graphics, or lifestyle/patient-scene social assets. Covers visual-mode selection, brand rules, photorealistic medical imagery, Ghana-market realism, safe zones, copy guardrails, HTML/CSS composition, and render verification.
 ---
 
 # BetterHealth Social Visual System
@@ -11,8 +11,13 @@ Choose the visual mode before designing. Do not force every BetterHealth image i
 
 Keep generated imagery and text separate:
 - Generate or select bitmap imagery for the scene/background.
-- Add all important copy, badges, logos, disclaimers, and CTAs in HTML/CSS.
+- Add all important copy, badges, logos, disclaimers, and CTAs in HTML/CSS or the photo renderer.
 - Render to final PNG only after checking safe zones and readability.
+
+## Campaign routing
+
+For paid ads, photographic posts and campaign adaptations, read [Photo campaigns](references/photo-campaigns.md). Use the original logo in the clearest corner, never centred. Preserve approved copy. Use full-bleed photography, translucent gradients, distinct subjects and generous spacing between copy groups.
+For multi-placement Instagram campaigns, prepare both Feed and vertical layouts unless the brief specifies a single format. Use [the photo template](assets/templates/photo-post.json) with [the paired renderer](scripts/render-photo.cjs) for short photo-led designs. Inspect both exports.
 
 ## Visual Mode Decision
 
@@ -25,7 +30,8 @@ Use **Real-Life Human Story** for patient moments, phone searches, booking, home
 Use **Scroll-Stopping Hero** for first carousel slides or campaign openers whose job is to make someone stop in the feed.
 
 If unsure:
-- Single post -> Strict Brand Image.
+- Photo-led post or ad -> Real-Life Human Story when the action carries the message.
+- Single brand-led post -> Strict Brand Image.
 - First slide of carousel -> Scroll-Stopping Hero.
 - Middle explainer slide -> Explainer / Educational Carousel.
 - Human behavior or phone scene -> Real-Life Human Story.
@@ -82,9 +88,9 @@ Loosen normal brand restraint for attention:
 4. Locate the BetterHealth Media repo when rendering project assets:
    `/Users/greatdamzi/Documents/01. GitHub/BetterHealth-Media`
 5. Generate or select background imagery if the mode needs it. Save project-bound assets under the relevant Media `content/social-images/.../assets/` folder.
-6. Create or update the HTML source using an existing nearby slide/post as the first pattern, or use `assets/templates/social-slide.html` as a starting template.
+6. For photo templates use the paired renderer above. For HTML, create or update the source using an existing nearby slide/post as the first pattern, or use `assets/templates/social-slide.html` as a starting template.
 7. Before rendering, run the visual clarity check from `references/visual-modes.md`.
-8. Render with `scripts/render-bh-social-still.mjs` or the Media renderer directly.
+8. For HTML, render with `scripts/render-bh-social-still.mjs` or the Media renderer directly.
 9. Inspect the PNG visually. Check:
    - important text is inside safe zones;
    - text does not overlap cells, people, or UI;
